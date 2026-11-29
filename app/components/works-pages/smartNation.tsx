@@ -40,11 +40,11 @@ const SwitchStatesSection = () => {
     <div className="relative overflow-visible px-6 md:px-10 py-8 border-t border-gray-200 bg-white">
       <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
         <div>
-          <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Switch States</p>
-          <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>Switch States</p>
+          <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             <strong className="text-gray-700 font-medium">On</strong> glows and asserts. <strong className="text-gray-700 font-medium">Off</strong> steps back. <strong className="text-gray-700 font-medium">Offline</strong> warns before you try, so you never tap a device that isn&apos;t listening.
           </p>
-          <p className="text-[10px] text-gray-400 mt-3 italic" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Try tapping the switches →</p>
+          <p className="text-[10px] text-gray-400 mt-3 italic" style={{ fontFamily: 'geistPixel, sans-serif' }}>Try tapping the switches →</p>
         </div>
         <div className="flex gap-8 md:gap-12 shrink-0">
           {/* On */}
@@ -54,7 +54,7 @@ const SwitchStatesSection = () => {
               alt="Switch On"
               className="h-14 md:h-20 mx-auto object-contain mb-3 transition-all duration-300 pointer-events-none"
             />
-            <p className="text-xs text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{lightOn ? 'On' : 'Off'}</p>
+            <p className="text-xs text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>{lightOn ? 'On' : 'Off'}</p>
           </div>
           {/* Off */}
           <div className="text-center cursor-pointer select-none" onClick={() => setLightOn(false)}>
@@ -63,7 +63,7 @@ const SwitchStatesSection = () => {
               alt="Switch Off"
               className="h-14 md:h-20 mx-auto object-contain mb-3 transition-all duration-300 pointer-events-none"
             />
-            <p className="text-xs text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{lightOn ? 'Off' : 'On'}</p>
+            <p className="text-xs text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>{lightOn ? 'Off' : 'On'}</p>
           </div>
           {/* Offline */}
           <div
@@ -78,7 +78,7 @@ const SwitchStatesSection = () => {
                 className="h-14 md:h-20 mx-auto object-contain mb-3 pointer-events-none"
               />
             </div>
-            <p className="text-xs text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Offline</p>
+            <p className="text-xs text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>Offline</p>
           </div>
         </div>
       </div>
@@ -284,7 +284,7 @@ const SmartNation = () => {
                     const el = document.getElementById(s.id);
                     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif' }}
                   className="cursor-pointer flex items-center gap-3 py-[6px] text-left group relative"
                 >
                   {/* Marker: + for inactive, filled square for active */}
@@ -346,17 +346,17 @@ const SmartNation = () => {
               { label: 'Deliverable', value: 'Zero to V1' },
             ].map((item, i) => (
               <div key={item.label} className={`flex items-center gap-2 px-6 md:px-8 py-3 ${i === 1 ? 'border-l border-gray-200' : ''} ${i === 2 ? 'w-full md:w-auto border-t md:border-t-0 md:border-l border-gray-200' : ''}`}>
-                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.label}</span>
-                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.value}</span>
+                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.label}</span>
+                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.value}</span>
               </div>
             ))}
             {/* Scope marquee - full row on mobile, inline on desktop */}
             <div className="flex items-center gap-2 w-full md:w-auto pl-6 md:pl-8 pr-6 py-3 border-t md:border-t-0 md:border-l border-gray-200 overflow-hidden min-w-0 md:flex-1">
-              <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Scope</span>
+              <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>Scope</span>
               <div className="overflow-hidden flex-1" style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%)' }}>
                 <div className="flex gap-2 w-max" style={{ animation: 'marquee 12s linear infinite' }}>
                   {['Brand Identity', 'Motion', 'Web', 'Packaging', 'Brochures', 'User Research', 'Application UI/UX', 'Brand Identity', 'Motion', 'Web', 'Packaging', 'Brochures', 'User Research', 'Application UI/UX'].map((tag, i) => (
-                    <span key={i} className="text-[9px] px-2 py-0.5 border border-gray-200 text-gray-500 whitespace-nowrap" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{tag}</span>
+                    <span key={i} className="text-[9px] px-2 py-0.5 border border-gray-200 text-gray-500 whitespace-nowrap" style={{ fontFamily: 'geistPixel, sans-serif' }}>{tag}</span>
                   ))}
                 </div>
               </div>
@@ -376,7 +376,7 @@ const SmartNation = () => {
 
           {/* Brief heading - full width */}
           <div className="px-6 md:px-10 pt-8 md:pt-10 pb-4">
-            <p className="text-[11px] uppercase tracking-widest text-gray-400 mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>The Brief</p>
+            <p className="text-[11px] uppercase tracking-widest text-gray-400 mb-4" style={{ fontFamily: 'geistPixel, sans-serif' }}>The Brief</p>
             <h2 className="text-3xl md:text-4xl font-light leading-tight text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>
               Your entire home, automated. Every switch controlled from one app.
             </h2>
@@ -385,7 +385,7 @@ const SmartNation = () => {
           <div className="relative overflow-visible grid grid-cols-1 md:grid-cols-2 gap-0">
             <PlusAt x="50%" desktop />
             <div className="px-6 md:px-10 py-8 md:py-10 flex flex-col justify-center">
-              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                 In a typical Indian home there are 20–30 switches controlling lights, fans, and appliances. Instead of replacing every device, the idea was to make the switchboard smart.
                 <br /><br />
                 Smart Nation&apos;s hardware fits into existing switchboards, enabling control of any connected device through one app, no rewiring, no replacing appliances. The goal was to create a simple experience with full control, reliable automations, and technology that works effortlessly in everyday life.
@@ -437,7 +437,7 @@ const SmartNation = () => {
                     transition: 'color 0.3s ease',
                   }}
                 >{item.stat}</p>
-                <p className="text-sm text-gray-400 leading-snug max-w-[260px]" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.label}</p>
+                <p className="text-sm text-gray-400 leading-snug max-w-[260px]" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.label}</p>
                 {/* Icon */}
                 <div
                   className="absolute pointer-events-none"
@@ -467,7 +467,7 @@ const SmartNation = () => {
           </div>
 
           <div className="px-6 md:px-10 pt-2 pb-3">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               A home has rooms, rooms have devices, devices have states. Most smart home apps bury this under layers of menus. I designed around how people actually think: room first, device second. One screen shows everything that matters. Tap once to control. A 10-year-old and a 70-year-old should both get it without anyone explaining anything.
             </p>
           </div>
@@ -490,7 +490,7 @@ const SmartNation = () => {
             <Plus h="right" />
           </div>
           <div className="px-6 md:px-10 pt-2 pb-3">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               IoT setup is where trust breaks. Most users assume the product is broken the moment it takes more than five seconds. I redesigned provisioning into a linear flow: detect, connect, name, assign, confirm. Every step tells you exactly what's happening. The screen stays calm so the user does too.
             </p>
           </div>
@@ -631,7 +631,7 @@ const SmartNation = () => {
             <Plus h="right" />
           </div>
           <div className="px-6 md:px-10 pt-2 pb-3">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Once the hardware is in the wall, the homeowner should own it completely, no dependency on the installer after day one. I designed this flow to be fully self-serve: pick the board, pick the module, give it a name. Four taps and any family member can map a new switch themselves.
             </p>
           </div>
@@ -757,7 +757,7 @@ const SmartNation = () => {
             <Plus h="right" />
           </div>
           <div className="px-6 md:px-10 pt-2 pb-3">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Two modes, not one, because the use cases are fundamentally different. <strong className="text-gray-700 font-medium">Routine</strong> handles fixed daily habits: lights on at 6am, geyser at 6:30, fans off at bedtime. <strong className="text-gray-700 font-medium">Timer</strong> handles spontaneous needs: run the AC for 90 minutes, then off. Merging them would have confused both. Kept visually separate, each with its own logic.
             </p>
           </div>
@@ -778,7 +778,7 @@ const SmartNation = () => {
 
           {/* Colour palette */}
           <div className="relative overflow-visible px-6 md:px-10 py-10 border-b border-gray-200">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Brand Colours</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'geistPixel, sans-serif' }}>Brand Colours</p>
             <div className="flex flex-wrap gap-3">
               {brandColors.map((c) => (
                 <div
@@ -788,7 +788,7 @@ const SmartNation = () => {
                 >
                   <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: c.hex, display: 'block', flexShrink: 0, border: c.hex === '#FFFFFF' ? '1px solid #E5E7EB' : 'none' }} />
                   <div>
-                    <p className="text-[10px] text-gray-500 leading-tight" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{c.name}</p>
+                    <p className="text-[10px] text-gray-500 leading-tight" style={{ fontFamily: 'geistPixel, sans-serif' }}>{c.name}</p>
                     <p className="text-[10px] text-gray-400" style={{ fontFamily: 'monospace' }}>{c.hex}</p>
                   </div>
                 </div>
@@ -801,7 +801,7 @@ const SmartNation = () => {
 
           {/* Typography */}
           <div className="relative overflow-visible px-6 md:px-10 py-10 border-b border-gray-200">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Typography</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'geistPixel, sans-serif' }}>Typography</p>
             <div className="flex flex-col md:flex-row gap-10 md:gap-16 items-start">
               {/* Specimen */}
               <div className="shrink-0">
@@ -821,7 +821,7 @@ const SmartNation = () => {
                   { label: 'Body Small',     size: '12px', weight: 'Regular', sample: 'Your home, automated.' },
                 ].map((t) => (
                   <div key={t.label} className="flex items-baseline gap-4 border-b border-gray-100 pb-2">
-                    <p className="text-[10px] text-gray-400 w-32 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{t.label}</p>
+                    <p className="text-[10px] text-gray-400 w-32 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.label}</p>
                     <p
                       className="text-gray-800 leading-snug flex-1"
                       style={{ fontFamily: 'Poppins, sans-serif', fontSize: t.size, fontWeight: t.weight === 'Bold' ? 700 : 400 }}
@@ -839,8 +839,8 @@ const SmartNation = () => {
           <div className="relative overflow-visible grid grid-cols-1 md:grid-cols-2 border-b border-gray-200">
             <PlusAt x="50%"  desktop />
             <div className="px-6 md:px-10 py-10 md:py-14 flex flex-col justify-center md:border-r border-gray-200 order-2 md:order-1">
-              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Appliance Icons</p>
-              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>Appliance Icons</p>
+              <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                 Material Icons covered the basics, but Indian homes needed more: ceiling fans, geysers, inverter ACs. I extended the library by drawing the missing appliances and altering existing icons to match, keeping the same grid and stroke weight across all 40+ types.
               </p>
             </div>
@@ -853,7 +853,7 @@ const SmartNation = () => {
 
           {/* Navigation icons */}
           <div className="relative overflow-visible border-b border-gray-200">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 px-6 md:px-10 pt-10 pb-8" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Navigation Icons, Idle to Active</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 px-6 md:px-10 pt-10 pb-8" style={{ fontFamily: 'geistPixel, sans-serif' }}>Navigation Icons, Idle to Active</p>
 
             {/* 4-col grid - label + idle + active all aligned */}
             <div className="grid grid-cols-4 px-6 md:px-10 pb-10 md:pb-14 gap-2 md:gap-4">
@@ -864,7 +864,7 @@ const SmartNation = () => {
                 { label: 'Profile',    raw: '/images/WorkImages/smartNationImages/profileIcon-raw.png', act: '/images/WorkImages/smartNationImages/profileIcon-act.png' },
               ].map((icon) => (
                 <div key={icon.label} className="flex flex-col items-center gap-3">
-                  <span className="text-xs text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{icon.label}</span>
+                  <span className="text-xs text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>{icon.label}</span>
                   <Image src={icon.raw} alt={`${icon.label} idle`}   width={64} height={64} className="w-10 h-10 md:w-16 md:h-16 object-contain" />
                   <Image src={icon.act} alt={`${icon.label} active`} width={64} height={64} className="w-10 h-10 md:w-16 md:h-16 object-contain" />
                 </div>
@@ -884,7 +884,7 @@ const SmartNation = () => {
           <div className="relative overflow-visible border-b border-gray-200">
             {/* Top strip - label + slide indicator */}
             <div className="px-6 md:px-10 py-4 border-b border-gray-200 flex items-center justify-between">
-              <p className="text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Logo Making Process</p>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>Logo Making Process</p>
               <div className="flex gap-1.5 items-center">
                 {processSessions.map((_, i) => (
                   <button
@@ -948,10 +948,10 @@ const SmartNation = () => {
                       pointerEvents: i === processSlide ? 'auto' : 'none',
                     }}
                   >
-                    <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-2" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       {session.label}
                     </p>
-                    <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       {session.body}
                     </p>
                   </div>
@@ -992,8 +992,8 @@ const SmartNation = () => {
 
           {/* App Icons */}
           <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>App Icon</p>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-2" style={{ fontFamily: 'geistPixel, sans-serif' }}>App Icon</p>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The icon changes with context: festivals, launches, seasons. The brand stays recognisable, the moment feels considered. Tap to preview on device.
             </p>
             <Plus h="left" />
@@ -1006,14 +1006,14 @@ const SmartNation = () => {
             <div className="flex flex-col md:hidden px-6 pt-0 pb-8 items-center gap-6">
               <Image src={selectedIcon.mockup} alt={`${selectedIcon.name} mockup`} width={340} height={550} className="w-72 h-auto object-contain object-top" style={{ marginTop: '-2px' }} />
               <Image src={selectedIcon.src} alt="Selected icon" width={160} height={160} className="w-36 h-36 object-contain" style={{ filter: 'drop-shadow(0 8px 24px rgba(0,0,0,0.2))' }} />
-              <p className="text-sm text-gray-500" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{selectedIcon.name}</p>
+              <p className="text-sm text-gray-500" style={{ fontFamily: 'geistPixel, sans-serif' }}>{selectedIcon.name}</p>
             </div>
             <div className="hidden md:flex items-center justify-center py-14 md:border-r border-gray-200">
               <Image src={selectedIcon.src} alt="Selected icon" width={280} height={280} className="w-64 h-64 object-contain" style={{ filter: 'drop-shadow(0 12px 28px rgba(0,0,0,0.2))' }} />
             </div>
             <div className="hidden md:flex flex-col items-center justify-start pt-0 pb-6 gap-4 overflow-hidden">
               <Image src={selectedIcon.mockup} alt={`${selectedIcon.name} mockup`} width={400} height={650} className="w-full max-w-sm h-auto object-contain object-top" style={{ marginTop: '-2px' }} />
-              <p className="text-sm text-gray-400 text-center" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{selectedIcon.name}</p>
+              <p className="text-sm text-gray-400 text-center" style={{ fontFamily: 'geistPixel, sans-serif' }}>{selectedIcon.name}</p>
             </div>
           </div>
 
@@ -1141,10 +1141,10 @@ const SmartNation = () => {
           </div>
 
           <div className="relative overflow-visible px-6 md:px-10 py-8 flex flex-col gap-6">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               I designed and developed Abhiyantrik Solutions&apos; complete website experience, from initial sketches to a fully interactive platform. The site showcases Smart Nation&apos;s innovative home automation products through immersive product demonstrations, allowing visitors to experience the technology before they buy.
             </p>
-            <a href="https://www.smartnation.online/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-black border border-gray-200 w-fit hover:bg-gray-50 transition-colors" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <a href="https://www.smartnation.online/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center text-xs text-black border border-gray-200 w-fit hover:bg-gray-50 transition-colors" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               <span className="px-4 py-2 border-r border-gray-200">Visit website ↗</span>
               <span className="px-4 py-2 text-gray-400">smartnation.online</span>
             </a>
@@ -1163,7 +1163,7 @@ const SmartNation = () => {
               <Image src="/images/WorkImages/abhiyantrikImages/flow.png" alt="Development Flow" width={1400} height={600} className="w-full md:w-2/3 max-w-2xl h-auto mx-auto" />
             </div>
             <h3 className="text-xl md:text-2xl font-light mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>From Concept to Deployment</h3>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Started with the idea of bringing an interactive product experience into the website itself, so users could feel the product before they buy. Concept got confirmed, then moved into full Figma design for the entire site. Created all 3D assets and visuals in Blender and Photoshop. Moved into development using Claude AI to vibe-code and complete the build, then deployed live.
             </p>
           </div>
@@ -1177,7 +1177,7 @@ const SmartNation = () => {
             <Plus h="left" /><Plus h="right" />
           </div>
           <div className="px-6 md:px-10 py-5 pb-10 md:pb-5">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Traditional product pages tell. Interactive experiences sell. I built two core product demonstrations that let users actually feel the Smart Nation ecosystem right in their browser.
             </p>
           </div>
@@ -1186,8 +1186,8 @@ const SmartNation = () => {
             <div style={{ background: 'linear-gradient(160deg,#e8e8e8 0%,#c8c8c8 20%,#d8d8d8 40%,#b0b0b0 60%,#d0d0d0 80%,#e4e4e4 100%)', borderRadius: '999px', padding: '5px', boxShadow: '0 6px 20px rgba(0,0,0,0.35),0 2px 6px rgba(0,0,0,0.25),inset 0 1px 1px rgba(255,255,255,0.9),inset 0 -1px 1px rgba(0,0,0,0.15)', border: '1px solid rgba(90,90,90,0.35)' }}>
               <div className="relative flex items-center" style={{ background: 'linear-gradient(180deg,#787878 0%,#929292 50%,#888888 100%)', borderRadius: '999px', boxShadow: 'inset 0 3px 8px rgba(0,0,0,0.55),inset 0 1px 3px rgba(0,0,0,0.4),inset 0 -1px 2px rgba(255,255,255,0.08)', padding: '4px' }}>
                 <div className="absolute transition-all duration-300 ease-in-out" style={{ top: '4px', bottom: '4px', width: 'calc(50% - 4px)', left: activeDemo === 'switch' ? '4px' : 'calc(50%)', borderRadius: '999px', background: 'linear-gradient(160deg,#f8f8f8 0%,#e0e0e0 30%,#f2f2f2 55%,#c8c8c8 80%,#dedede 100%)', boxShadow: '0 3px 8px rgba(0,0,0,0.45),0 1px 3px rgba(0,0,0,0.3),inset 0 1px 2px rgba(255,255,255,1),inset 0 -1px 2px rgba(0,0,0,0.1)', border: '1px solid rgba(100,100,100,0.2)' }} />
-                <button onClick={() => setActiveDemo('switch')} className="relative z-10 flex-1 whitespace-nowrap transition-all duration-300 cursor-pointer" style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '8px 20px', color: activeDemo === 'switch' ? '#1a1a1a' : 'rgba(230,230,230,0.9)', textShadow: activeDemo === 'switch' ? '0 1px 0 rgba(255,255,255,0.7)' : '0 1px 2px rgba(0,0,0,0.4)', fontWeight: activeDemo === 'switch' ? '600' : '500' }}>Smart Switch</button>
-                <button onClick={() => setActiveDemo('mcb')} className="relative z-10 flex-1 whitespace-nowrap transition-all duration-300 cursor-pointer" style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '8px 20px', color: activeDemo === 'mcb' ? '#1a1a1a' : 'rgba(230,230,230,0.9)', textShadow: activeDemo === 'mcb' ? '0 1px 0 rgba(255,255,255,0.7)' : '0 1px 2px rgba(0,0,0,0.4)', fontWeight: activeDemo === 'mcb' ? '600' : '500' }}>Smart MCB</button>
+                <button onClick={() => setActiveDemo('switch')} className="relative z-10 flex-1 whitespace-nowrap transition-all duration-300 cursor-pointer" style={{ fontFamily: 'geistPixel, sans-serif', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '8px 20px', color: activeDemo === 'switch' ? '#1a1a1a' : 'rgba(230,230,230,0.9)', textShadow: activeDemo === 'switch' ? '0 1px 0 rgba(255,255,255,0.7)' : '0 1px 2px rgba(0,0,0,0.4)', fontWeight: activeDemo === 'switch' ? '600' : '500' }}>Smart Switch</button>
+                <button onClick={() => setActiveDemo('mcb')} className="relative z-10 flex-1 whitespace-nowrap transition-all duration-300 cursor-pointer" style={{ fontFamily: 'geistPixel, sans-serif', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', padding: '8px 20px', color: activeDemo === 'mcb' ? '#1a1a1a' : 'rgba(230,230,230,0.9)', textShadow: activeDemo === 'mcb' ? '0 1px 0 rgba(255,255,255,0.7)' : '0 1px 2px rgba(0,0,0,0.4)', fontWeight: activeDemo === 'mcb' ? '600' : '500' }}>Smart MCB</button>
               </div>
             </div>
           </div>
@@ -1200,18 +1200,18 @@ const SmartNation = () => {
               <div className="flex-1 w-full order-1 md:order-1 flex flex-col gap-3">
                 {activeDemo === 'switch' ? (
                   <>
-                    <p className="text-center text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Click any switch to toggle</p>
+                    <p className="text-center text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>Click any switch to toggle</p>
                     <SmartTouchSwitchBoard switchState={switchState} onSwitchToggle={toggleSwitch} fanSpeed={fanSpeed} onFanSpeedChange={handleFanSpeedChange} />
                   </>
                 ) : (
                   <>
-                    <p className="text-center text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Click the MCB to toggle power</p>
+                    <p className="text-center text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>Click the MCB to toggle power</p>
                     <SmartMCB mcbState={mcbState} onMCBToggle={toggleMCB} />
                   </>
                 )}
               </div>
               <div className="shrink-0 order-2 md:order-2 flex flex-col gap-3 items-center">
-                <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor"/></svg>
                   Synced mobile app
                 </p>
@@ -1251,8 +1251,8 @@ const SmartNation = () => {
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" strokeWidth="2"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>
                 </div>
               </div>
-              <span className="absolute bottom-3 left-4 text-[9px] uppercase tracking-widest text-white border border-white px-2 py-0.5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Rendered</span>
-              <span className="absolute bottom-3 right-4 text-[9px] uppercase tracking-widest text-white border border-white px-2 py-0.5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Raw</span>
+              <span className="absolute bottom-3 left-4 text-[9px] uppercase tracking-widest text-white border border-white px-2 py-0.5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Rendered</span>
+              <span className="absolute bottom-3 right-4 text-[9px] uppercase tracking-widest text-white border border-white px-2 py-0.5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Raw</span>
             </div>
           </div>
           <Plus h="left" /><Plus h="right" />
@@ -1266,7 +1266,7 @@ const SmartNation = () => {
             <Plus h="right" />
           </div>
           <div className="px-6 md:px-10 pt-2 pb-3">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Simple and minimal. The packaging stays out of its own way: clean surfaces, restrained typography, and just enough brand presence to feel intentional without being loud.
             </p>
           </div>
@@ -1286,14 +1286,14 @@ const SmartNation = () => {
         {/* ── 08 · Brochures ─────────────────────────────────────────── */}
         <div id="sn-08" className="relative overflow-visible border-b border-gray-200">
           <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
-            <span className="text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>08</span>
+            <span className="text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>08</span>
             <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Brochures & User Guides</h2>
             <Plus h="left" />
             <Plus h="right" />
           </div>
           {/* SWB brochure */}
           <div className="border-t border-gray-200">
-            <p className="px-6 md:px-10 py-4 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>SWB</p>
+            <p className="px-6 md:px-10 py-4 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>SWB</p>
             {/* Mobile: live-drag pan */}
             <div
               className="md:hidden relative overflow-hidden w-full"
@@ -1351,7 +1351,7 @@ const SmartNation = () => {
 
           {/* MCB brochure */}
           <div className="border-t border-gray-200">
-            <p className="px-6 md:px-10 py-4 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>MCB</p>
+            <p className="px-6 md:px-10 py-4 text-[10px] uppercase tracking-widest text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>MCB</p>
             {/* Mobile: live-drag pan */}
             <div
               className="md:hidden relative overflow-hidden w-full"
@@ -1420,12 +1420,12 @@ const SmartNation = () => {
         <Plus h="left" />
         <Plus h="right" />
         <div>
-          <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Let's Work Together</p>
+          <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>Let's Work Together</p>
           <Image src="/images/logo.png" alt="Satish" width={56} height={56} className="w-12 h-12 mb-4" />
           <h3 className="text-3xl md:text-4xl font-light text-gray-900 leading-snug" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Great products happen<br />when the right people meet.
           </h3>
-          <p className="text-sm text-gray-400 mt-3 max-w-md" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-sm text-gray-400 mt-3 max-w-md" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             If you're building something and need a designer who goes all in, let's talk.
           </p>
         </div>
@@ -1433,7 +1433,7 @@ const SmartNation = () => {
           <button
             onClick={() => handleCopy('email', 'satishdezn@gmail.com')}
             className="w-full flex items-center gap-3 px-5 py-3 border border-gray-900 text-gray-900 text-xs tracking-wide hover:bg-gray-900 hover:text-white transition-colors duration-200"
-            style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+            style={{ fontFamily: 'geistPixel, sans-serif' }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
             {copied === 'email' ? 'Copied!' : 'satishdezn@gmail.com'}
@@ -1443,7 +1443,7 @@ const SmartNation = () => {
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center gap-3 px-5 py-3 border border-gray-200 text-gray-500 text-xs tracking-wide hover:border-gray-400 hover:text-gray-700 transition-colors duration-200"
-            style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+            style={{ fontFamily: 'geistPixel, sans-serif' }}
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             LinkedIn

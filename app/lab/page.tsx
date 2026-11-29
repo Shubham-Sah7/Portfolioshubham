@@ -30,7 +30,7 @@ const ArrowBtn = ({ light = false }: { light?: boolean }) => (
 export default function Lab() {
   return (
     <div className="bg-white min-h-screen px-8 pt-28 md:pt-36 pb-16 max-w-5xl mx-auto"
-      style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+      style={{ fontFamily: 'geistPixel, sans-serif' }}>
       ...grid of Color Memo / YT Walkman / QR Device / Playground cards...
     </div>
   )

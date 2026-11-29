@@ -153,7 +153,7 @@ export default function CreationOfAdam() {
         <Link 
           href="/" 
           className="flex items-center gap-1 text-[11px] font-semibold text-zinc-500 hover:text-black uppercase tracking-widest transition-colors duration-300"
-          style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+          style={{ fontFamily: "geistPixel, sans-serif" }}
         >
           ← Back to Portfolio
         </Link>
@@ -171,7 +171,7 @@ export default function CreationOfAdam() {
         {!hasInteracted && (
           <div 
             className="absolute top-1/6 text-center animate-bounce z-40 bg-white px-4 py-1.5 border border-zinc-200 text-zinc-500 text-xs tracking-widest uppercase font-light shadow-sm"
-            style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+            style={{ fontFamily: "geistPixel, sans-serif" }}
           >
             Move Cursor or Drag horizontally to align fingers
           </div>
@@ -233,7 +233,7 @@ export default function CreationOfAdam() {
             className={`text-sm tracking-[0.2em] font-semibold transition-all duration-300 ${
               isSparked ? "fill-zinc-900 font-bold" : "fill-zinc-300"
             }`}
-            style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+            style={{ fontFamily: "geistPixel, sans-serif" }}
           >
             {isSparked ? "⚡ SPARK LIFE ⚡" : "SPARK LIFE"}
           </text>

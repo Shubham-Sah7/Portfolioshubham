@@ -764,10 +764,10 @@ export default function RidgelineDitherScene({
                     activeHoverRef.current = null
                     setActivePeakId(null)
                   }}
-                  className={`shrink-0 flex items-center gap-1.5 px-2 py-1 rounded bg-white/90 shadow-sm border transition-all duration-150 cursor-pointer ${
+                  className={`shrink-0 flex items-center gap-1.5 px-2 py-1 rounded bg-[#FEFBF4] shadow-sm border transition-all duration-150 cursor-pointer ${
                     isActive
-                      ? "border-zinc-400 bg-zinc-100 text-zinc-950"
-                      : "border-zinc-200 hover:border-zinc-300 text-zinc-800"
+                      ? "border-zinc-400 bg-zinc-200/80 text-zinc-950"
+                      : "border-zinc-200/80 hover:border-zinc-300 text-zinc-800"
                   }`}
                   style={{
                     font: `500 10.5px/1 ${MONO_STACK}`,
@@ -867,7 +867,7 @@ export default function RidgelineDitherScene({
 
                     {/* Peak Label Box - EXACT style as the reference box */}
                     <span
-                      className={`absolute whitespace-nowrap px-2 py-1 rounded bg-white/90 shadow-sm border border-zinc-200 backdrop-blur text-zinc-800 transition-all duration-150 ${
+                      className={`absolute whitespace-nowrap px-2 py-1 rounded bg-[#FEFBF4] shadow-sm border border-zinc-200/80 backdrop-blur text-zinc-800 transition-all duration-150 ${
                         pos.align === 'right'
                           ? 'right-0 translate-x-2'
                           : pos.align === 'left'
@@ -905,7 +905,7 @@ export default function RidgelineDitherScene({
           <i className="absolute left-[-4px] top-[-4px] w-[8px] h-[8px] rounded-full bg-white shadow-[0_0_0_1.5px_currentColor]" />
           <span
             ref={altTextRef}
-            className="absolute left-0 bottom-[34px] -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded bg-white/90 shadow-sm border border-zinc-200 backdrop-blur text-zinc-800"
+            className="absolute left-0 bottom-[34px] -translate-x-1/2 whitespace-nowrap px-2 py-1 rounded bg-[#FEFBF4] shadow-sm border border-zinc-200/80 backdrop-blur text-zinc-800"
           />
         </div>
       </div>

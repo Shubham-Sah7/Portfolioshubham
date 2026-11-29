@@ -28,13 +28,13 @@ export default function LifeCarousel() {
   const trackRef  = useRef<HTMLDivElement>(null)
 
   return (
-    <section className="relative overflow-visible bg-white" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+    <section className="relative overflow-visible bg-[#FEFBF4]" style={{ fontFamily: 'geistPixel, sans-serif' }}>
 
       {/* ── Section header ──────────────────────────────────────── */}
       <div className="px-6 md:px-10 pb-8 md:pb-12 overflow-hidden max-w-5xl mx-auto">
         <div className="relative flex items-center justify-center">
           <div className="absolute inset-x-0 border-t border-gray-200" style={{ top: '50%' }} />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
             <span>
               <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>T</span>
               <span style={{ fontFamily: 'SatishSans, sans-serif' }}>he</span>
@@ -52,7 +52,7 @@ export default function LifeCarousel() {
       </div>
 
       {/* ── Full bleed marquee wrapper (no borders, no background color) ──────── */}
-      <div className="relative w-full pt-10 md:pt-12 pb-6 md:pb-8 overflow-hidden bg-white">
+      <div className="relative w-full pt-10 md:pt-12 pb-6 md:pb-8 overflow-hidden bg-[#FEFBF4]">
 
         <div className="relative overflow-visible w-full life-track-container">
           <div
@@ -112,14 +112,14 @@ function Polaroid({ label, sub, url, imgClass }: { label: string; sub?: string; 
         {/* Label below */}
         <p
           className="mt-4 text-zinc-700 group-hover/polaroid:text-black text-sm font-light text-center tracking-wide select-text cursor-text"
-          style={{ fontFamily: 'FunnelDisplay, sans-serif', userSelect: 'text', WebkitUserSelect: 'text' }}
+          style={{ fontFamily: 'geistPixel, sans-serif', userSelect: 'text', WebkitUserSelect: 'text' }}
         >
           {label}
         </p>
         {sub && (
           <p
             className="mt-1 text-zinc-400 text-[10px] font-light text-center tracking-wide leading-snug select-text cursor-text"
-            style={{ fontFamily: 'FunnelDisplay, sans-serif', userSelect: 'text', WebkitUserSelect: 'text' }}
+            style={{ fontFamily: 'geistPixel, sans-serif', userSelect: 'text', WebkitUserSelect: 'text' }}
           >
             {sub}
           </p>

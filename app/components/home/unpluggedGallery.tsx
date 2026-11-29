@@ -29,7 +29,7 @@ export default function UnpluggedGallery() {
             className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: '50%' }}
           />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap">
             <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>U</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>nplugged</span>
           </h2>
         </div>
@@ -58,7 +58,7 @@ export default function UnpluggedGallery() {
                 </h3>
                 <p
                   className="text-sm text-gray-400 leading-relaxed max-w-sm"
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif' }}
                 >
                   {item.description}
                 </p>
@@ -67,7 +67,7 @@ export default function UnpluggedGallery() {
               <div className="mt-8 flex items-end justify-between">
                 <span
                   className="text-xs text-gray-400"
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif' }}
                 >
                   {item.year}
                 </span>
@@ -75,7 +75,7 @@ export default function UnpluggedGallery() {
                   <Link
                     href={item.href}
                     className="px-4 py-2 border border-gray-900 text-xs text-gray-900 hover:bg-gray-900 hover:text-white transition-colors duration-200 shrink-0"
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                   >
                     View Project
                   </Link>
@@ -97,7 +97,7 @@ export default function UnpluggedGallery() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <span
                     className="text-white/70 text-xs tracking-widest uppercase"
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                   >
                     Posting soon
                   </span>

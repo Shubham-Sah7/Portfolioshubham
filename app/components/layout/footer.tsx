@@ -24,7 +24,7 @@ export default function Footer() {
   if (pathname === '/lab/playground') return null
 
   return (
-    <footer className={`mt-16 relative overflow-hidden bg-white w-full${isUnpluggedPage ? ' md:hidden' : ''}`}>
+    <footer className={`mt-16 relative overflow-hidden bg-[#FEFBF4] w-full${isUnpluggedPage ? ' md:hidden' : ''}`}>
       <div className="max-w-5xl mx-auto px-6 md:px-10">
 
         {/* Big name with interactive halftone particle effect */}
@@ -59,7 +59,7 @@ export default function Footer() {
 
             <p
               className="mt-3 text-sm text-gray-400 select-text"
-              style={{ fontFamily: 'FunnelDisplay, sans-serif', fontWeight: 300 }}
+              style={{ fontFamily: 'geistPixel, sans-serif', fontWeight: 300 }}
             >
               Product Designer · Builder · IIT Patna
             </p>
@@ -80,7 +80,7 @@ export default function Footer() {
 
         </div>
 
-        <div className="border-t border-gray-100" />
+        <div className="border-t border-zinc-200/50" />
 
         {/* Bottom row */}
         <div className="py-5 flex flex-col md:grid md:grid-cols-3 items-center gap-6 w-full relative z-10">
@@ -89,7 +89,7 @@ export default function Footer() {
           <div className="flex justify-center md:justify-start items-center w-full">
             <span
               className="text-xs text-gray-400"
-              style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+              style={{ fontFamily: 'geistPixel, sans-serif' }}
             >
               © {new Date().getFullYear()} Shubham Sah
             </span>
@@ -109,7 +109,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-gray-400 hover:text-black transition-colors duration-200"
-                style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                style={{ fontFamily: 'geistPixel, sans-serif' }}
               >
                 {l.label}
               </a>
@@ -120,7 +120,7 @@ export default function Footer() {
       </div>
 
       {/* ── Bottom Mountain Ridgeline Dither Scene with 14 Peaks ──────────────── */}
-      <div className="w-full relative overflow-hidden select-none pt-6 bg-gradient-to-b from-white via-[#FAF8F5] to-[#FAF8F5] border-t border-zinc-100">
+      <div className="w-full relative overflow-hidden select-none pt-6 bg-[#FEFBF4] border-t border-zinc-200/40">
         <RidgelineDitherScene
           height="360px"
           seed={23}
@@ -133,13 +133,13 @@ export default function Footer() {
           altimeter={true}
           showPeaks={true}
           palette={{
-            paper: "#FAF8F5",
+            paper: "#FEFBF4",
             ink: "#18181b",
             muted: "#78716c",
             line: "#e7e5e4",
             heart: "#e5484d",
             tones: [
-              "#FAF8F5",
+              "#FEFBF4",
               "#E7E4E0",
               "#CBC7C1",
               "#9E9992",

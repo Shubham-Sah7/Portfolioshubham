@@ -32,7 +32,7 @@ export default function About() {
   };
 
   return (
-    <div className="bg-white min-h-screen pt-24 pb-12" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+    <div className="bg-white min-h-screen pt-24 pb-12" style={{ fontFamily: "geistPixel, sans-serif" }}>
       <div className="max-w-3xl mx-auto px-6 md:px-10">
 
         {/* ── Logo ─────────────────────────────────────────────── */}
@@ -48,7 +48,7 @@ export default function About() {
 
         {/* ── Manifesto lines ──────────────────────────────────── */}
         <div className="mb-10">
-          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-xs uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             Currently striving toward
           </p>
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
@@ -111,7 +111,7 @@ export default function About() {
                   borderRadius: "6px",
                   padding: "3px 9px",
                   fontSize: "10px",
-                  fontFamily: "FunnelDisplay, sans-serif",
+                  fontFamily: "geistPixel, sans-serif",
                   fontWeight: 400,
                   color: "#111827",
                   whiteSpace: "nowrap",
@@ -181,7 +181,7 @@ export default function About() {
                           borderRadius: "20px",
                           padding: "3px 8px",
                           fontSize: "10px",
-                          fontFamily: "FunnelDisplay, sans-serif",
+                          fontFamily: "geistPixel, sans-serif",
                           color: "#374151",
                           whiteSpace: "nowrap",
                           pointerEvents: "none",
@@ -214,8 +214,8 @@ export default function About() {
                     </div>
                   </div>
 
-                  <span className="text-[11px] text-gray-500" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>{co.name}</span>
-                  <span className="text-[10px] text-gray-300 text-center" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>{co.year}</span>
+                  <span className="text-[11px] text-gray-500" style={{ fontFamily: "geistPixel, sans-serif" }}>{co.name}</span>
+                  <span className="text-[10px] text-gray-300 text-center" style={{ fontFamily: "geistPixel, sans-serif" }}>{co.year}</span>
                 </div>
               );
             })}
@@ -230,7 +230,7 @@ export default function About() {
           >
             My Toolkit
           </p>
-          <p className="text-sm text-gray-400 mb-10" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+          <p className="text-sm text-gray-400 mb-10" style={{ fontFamily: "geistPixel, sans-serif" }}>
             Tools I use to design, build, and ship every day.
           </p>
 
@@ -238,7 +238,7 @@ export default function About() {
 
             {/* Design & Animations */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>Design & Animations</p>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "geistPixel, sans-serif" }}>Design & Animations</p>
               <div className="flex flex-col gap-4">
                 {[
                   { name: "Figma",         src: "/images/ToolsIcons/figma-icon.svg" },
@@ -251,10 +251,10 @@ export default function About() {
                     <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center">
                       <Image src={tool.src} alt={tool.name} width={36} height={36} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-sm text-gray-700" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>{tool.name}</span>
+                    <span className="text-sm text-gray-700" style={{ fontFamily: "geistPixel, sans-serif" }}>{tool.name}</span>
                   </div>
                 ))}
-                <p className="text-xs text-gray-400 mt-1" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+                <p className="text-xs text-gray-400 mt-1" style={{ fontFamily: "geistPixel, sans-serif" }}>
                   + dozens of online tools
                 </p>
               </div>
@@ -264,7 +264,7 @@ export default function About() {
             <div className="flex flex-col gap-10 md:contents">
 
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>Development</p>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "geistPixel, sans-serif" }}>Development</p>
               <div className="flex flex-col gap-4">
                 {[
                   { name: "Cursor", src: "/images/ToolsIcons/cursor-ai-code-icon.svg" },
@@ -274,7 +274,7 @@ export default function About() {
                     <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center">
                       <Image src={tool.src} alt={tool.name} width={36} height={36} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-sm text-gray-700" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>{tool.name}</span>
+                    <span className="text-sm text-gray-700" style={{ fontFamily: "geistPixel, sans-serif" }}>{tool.name}</span>
                   </div>
                 ))}
               </div>
@@ -282,7 +282,7 @@ export default function About() {
 
             {/* AI & Assistive */}
             <div>
-              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>AI & Assistive Tools</p>
+              <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: "geistPixel, sans-serif" }}>AI & Assistive Tools</p>
               <div className="flex flex-col gap-4">
                 {[
                   { name: "Claude Code",   src: "/images/ToolsIcons/claude-ai-icon.svg" },
@@ -293,7 +293,7 @@ export default function About() {
                     <div className="w-9 h-9 flex-shrink-0 flex items-center justify-center">
                       <Image src={tool.src} alt={tool.name} width={36} height={36} className="w-full h-full object-contain" />
                     </div>
-                    <span className="text-sm text-gray-700" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>{tool.name}</span>
+                    <span className="text-sm text-gray-700" style={{ fontFamily: "geistPixel, sans-serif" }}>{tool.name}</span>
                   </div>
                 ))}
               </div>
@@ -316,7 +316,7 @@ export default function About() {
             <a
               href="mailto:sahshubham953@gmail.com"
               className="inline-flex items-center gap-2 px-6 py-3 border border-gray-200 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-all duration-200"
-              style={{ fontFamily: "FunnelDisplay, sans-serif", letterSpacing: "0.05em" }}
+              style={{ fontFamily: "geistPixel, sans-serif", letterSpacing: "0.05em" }}
             >
               say hello
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -325,7 +325,7 @@ export default function About() {
             </a>
             <div
               className="flex items-center px-5 border border-l-0 border-gray-200 text-sm text-gray-400 select-all cursor-pointer"
-              style={{ fontFamily: "FunnelDisplay, sans-serif", letterSpacing: "0.03em" }}
+              style={{ fontFamily: "geistPixel, sans-serif", letterSpacing: "0.03em" }}
             >
               sahshubham953@gmail.com
               <button

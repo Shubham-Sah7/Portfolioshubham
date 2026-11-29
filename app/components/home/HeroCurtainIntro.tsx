@@ -4,6 +4,9 @@ import React, { useEffect, useRef, useState, useCallback } from "react"
 import Image from "next/image"
 import { gsap } from "gsap"
 import EmailCopy from "./EmailCopy"
+import HalftoneTouchCanvas from "./HalftoneTouchCanvas"
+import HeroDitherGrain from "./HeroDitherGrain"
+import CreationHandsInteractive from "./CreationHandsInteractive"
 
 interface HeroCurtainIntroProps {
   onIntroComplete?: () => void
@@ -271,40 +274,49 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
 
   return (
     <div ref={containerRef} className="relative w-full overflow-hidden select-none">
-      {/* ── Classical Pillars Hero Background (The authentic original) ─── */}
+      {/* Classical Pillars Hero Background */}
       <div
         ref={bgRef}
         className="absolute top-0 inset-x-0 h-[100dvh] md:h-screen pointer-events-none select-none overflow-hidden will-change-transform"
         style={{ zIndex: 0 }}
       >
-        {/* Desktop authentic classical pillars & hands background */}
+        {/* Desktop authentic classical pillars pristine background */}
         <Image
-          src="/images/HomeImages/hero-pillars-hands-bg.jpg"
-          alt="Classical pillars background"
+          src="/images/HomeImages/hero-pillars-pristine-bg.jpg"
+          alt="Classical pillars halftone background"
           fill
           priority
           sizes="100vw"
           quality={95}
           className="hidden md:block object-cover object-top select-none pointer-events-none"
         />
-        {/* Mobile authentic background */}
+        {/* Mobile authentic halftone background */}
         <Image
-          src="/images/HomeImages/hero-pillars-hands-mobile-bg.jpg"
-          alt="Classical background"
+          src="/images/HomeImages/hero-pillars-pristine-mobile-bg.jpg"
+          alt="Classical halftone background"
           fill
           priority
           sizes="100vw"
           quality={95}
           className="block md:hidden object-cover object-top select-none pointer-events-none"
         />
+        {/* Authentic motion grain on pillars & clouds */}
+        <HeroDitherGrain
+          desktopImage="/images/HomeImages/hero-pillars-pristine-bg.jpg"
+          mobileImage="/images/HomeImages/hero-pillars-pristine-mobile-bg.jpg"
+        />
+        {/* Interactive WebGL Creation Hands with Spring Dispersal Physics & Tracking HUD (Inspired by Om Hindlekar) */}
+        <div className="absolute inset-0 pointer-events-auto" style={{ zIndex: 5 }}>
+          <CreationHandsInteractive />
+        </div>
         {/* Soft bottom fade to blend with page sections */}
-        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-white to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#FEFBF4] to-transparent pointer-events-none" />
       </div>
 
-      {/* ── Center Content (Editorial Staggered Reveal) ────────────── */}
-      <div className="relative min-h-[100dvh] md:min-h-screen flex flex-col justify-center items-center text-center gap-6 overflow-visible" style={{ zIndex: 20 }}>
+      {/* Center Content Reveal */}
+      <div className="relative min-h-[100dvh] md:min-h-screen flex flex-col justify-center items-center text-center gap-6 overflow-visible pointer-events-none" style={{ zIndex: 20 }}>
         <div
-          className="relative flex flex-col items-center gap-3 md:gap-6 md:px-6 md:py-4 select-text will-change-transform"
+          className="relative flex flex-col items-center gap-3 md:gap-6 md:px-6 md:py-4 select-text will-change-transform pointer-events-auto"
           style={{ zIndex: 30 }}
         >
           {/* SCR7 Crest Logo */}
@@ -360,7 +372,7 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
           <div ref={subheadingRef} className="flex flex-col items-center will-change-transform">
             <p
               className="text-sm md:text-base text-gray-400 leading-relaxed max-w-2xl flex flex-col items-center text-center gap-y-1 md:gap-y-0.5 select-text cursor-text"
-              style={{ fontFamily: "FunnelDisplay, sans-serif", fontWeight: "300", userSelect: "text", WebkitUserSelect: "text" }}
+              style={{ fontFamily: "geistPixel, sans-serif", fontWeight: "300", userSelect: "text", WebkitUserSelect: "text" }}
             >
               <span className="block select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
                 Building Products for Global Companies & Startups

@@ -28,7 +28,7 @@ export default function VisualIdentityGallery() {
             className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: '50%' }}
           />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
             <span>
               <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>V</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>isual</span>
             </span>

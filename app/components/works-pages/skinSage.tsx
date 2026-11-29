@@ -9,7 +9,7 @@ const ACCENT = '#3098FF';
 const Plus = (_props?: any) => null;
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif', color: '#9ca3af' }}>
+  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'geistPixel, sans-serif', color: '#9ca3af' }}>
     {children}
   </p>
 );
@@ -106,7 +106,7 @@ export default function SkinSage() {
                       const el = document.getElementById(s.id);
                       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                     className="cursor-pointer flex items-center gap-3 py-[6px] text-left group relative"
                   >
                     <span
@@ -181,8 +181,8 @@ export default function SkinSage() {
                 key={item.label}
                 className={`flex items-center gap-2 px-6 md:px-8 py-3 ${i > 0 ? 'border-l border-gray-200' : ''} ${i === 2 || i === 3 ? 'w-full md:w-auto border-t md:border-t-0' : ''}`}
               >
-                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.label}</span>
-                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.value}</span>
+                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.label}</span>
+                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.value}</span>
               </div>
             ))}
           </div>
@@ -202,10 +202,10 @@ export default function SkinSage() {
           <div className="border-b border-gray-200 px-6 md:px-10 py-8 md:py-12">
             <SectionLabel>The Brief</SectionLabel>
             <SectionHeading>Your skin, understood. Your routine, built for you.</SectionHeading>
-            <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Most skincare advice is generic. SkinSage set out to change that by asking the right questions upfront and building a fully personalised routine from the answers. The brief was to design an experience that felt expert, not clinical, and personal, not overwhelming.
             </p>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Scope covered the onboarding assessment, personalised product recommendations, routine tracker, and the public-facing landing page. The focus was on clarity and trust at every step.
             </p>
           </div>
@@ -228,13 +228,13 @@ export default function SkinSage() {
                 </span>
                 <span
                   className="text-[10px] uppercase tracking-widest transition-colors duration-200"
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif', color: hoveredStat === s.label ? 'rgba(255,255,255,0.85)' : '#9ca3af' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif', color: hoveredStat === s.label ? 'rgba(255,255,255,0.85)' : '#9ca3af' }}
                 >
                   {s.label}
                 </span>
                 <span
                   className="text-[10px] transition-colors duration-200"
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif', color: hoveredStat === s.label ? 'rgba(255,255,255,0.7)' : '#c4c4c4' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif', color: hoveredStat === s.label ? 'rgba(255,255,255,0.7)' : '#c4c4c4' }}
                 >
                   {s.sub}
                 </span>
@@ -251,7 +251,7 @@ export default function SkinSage() {
           <div className="px-6 md:px-10 pt-10 pb-6">
             <SectionLabel>Skin Assessment</SectionLabel>
             <SectionHeading>Know your skin before building your routine.</SectionHeading>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The assessment guides users through a short series of questions about their skin, lifestyle, and concerns. Based on the responses, SkinSage generates a skin health diagnosis. If an issue is detected, the app creates a case and surfaces the best-matched doctors on the platform for that specific condition.
             </p>
           </div>
@@ -280,7 +280,7 @@ export default function SkinSage() {
 
           {/* SS-04 */}
           <div id="ss-search" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Search across 100+ dermatologist-verified doctors. Filter by specialty, price per session, and availability to find the right fit.
             </p>
           </div>
@@ -296,7 +296,7 @@ export default function SkinSage() {
 
           {/* SS-05 */}
           <div id="ss-booking" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               View a doctor's full profile, then book a session by selecting a date and time that works.
             </p>
           </div>
@@ -312,7 +312,7 @@ export default function SkinSage() {
 
           {/* SS-06 */}
           <div id="ss-checkout" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Checkout screen and terms confirmation before the session is confirmed.
             </p>
           </div>
@@ -328,7 +328,7 @@ export default function SkinSage() {
 
           {/* SS-07 */}
           <div id="ss-appointment" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Your upcoming appointment, with a pre-consultation summary generated by AI to help the doctor prepare.
             </p>
           </div>
@@ -344,7 +344,7 @@ export default function SkinSage() {
 
           {/* SS-08 */}
           <div id="ss-doctor" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The doctor's side: view patient appointments, record session outcomes, and track earnings.
             </p>
           </div>
@@ -360,7 +360,7 @@ export default function SkinSage() {
 
           {/* SSL-1 & SSL-2 - Landing page */}
           <div id="ss-landing" className="border-t border-gray-200 px-6 md:px-10 pt-6 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Landing page designed to communicate the product promise and convert visitors.
             </p>
           </div>
@@ -395,7 +395,7 @@ export default function SkinSage() {
 
           {/* Color */}
           <div className="px-6 md:px-10 pb-8">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Color</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Color</p>
             <div className="flex flex-wrap gap-3">
               {[
                 { hex: '#3A7D7D' },
@@ -422,7 +422,7 @@ export default function SkinSage() {
 
           {/* Typography */}
           <div className="px-6 md:px-10 pb-10 border-t border-gray-200 pt-8">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-8" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Typography &mdash; Montserrat</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-8" style={{ fontFamily: 'geistPixel, sans-serif' }}>Typography &mdash; Montserrat</p>
             <div className="flex flex-col divide-y divide-gray-100">
               {[
                 { size: '2.5rem',  weight: 300, sample: 'Your skin, understood.',      label: 'Display',    usage: 'Landing page hero' },
@@ -448,8 +448,8 @@ export default function SkinSage() {
                     {t.sample}
                   </p>
                   <div className="flex items-center gap-4 shrink-0 mt-1 md:mt-0">
-                    <span className="text-[10px] uppercase tracking-widest text-gray-400 w-20 text-right hidden md:block" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{t.label}</span>
-                    <span className="text-[11px] text-gray-400 w-44 text-right" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{t.usage}</span>
+                    <span className="text-[10px] uppercase tracking-widest text-gray-400 w-20 text-right hidden md:block" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.label}</span>
+                    <span className="text-[11px] text-gray-400 w-44 text-right" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.usage}</span>
                   </div>
                 </div>
               ))}

@@ -11,7 +11,7 @@ const Plus = (_props?: any) => null;
 
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif', color: '#9ca3af' }}>
+  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'geistPixel, sans-serif', color: '#9ca3af' }}>
     {children}
   </p>
 );
@@ -118,7 +118,7 @@ export default function BlumeHealth() {
                       const el = document.getElementById(s.id);
                       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                     className="cursor-pointer flex items-center gap-3 py-[6px] text-left group relative"
                   >
                     <span
@@ -180,15 +180,15 @@ export default function BlumeHealth() {
               { label: 'Deliverable', value: 'Zero to V1' },
             ].map((item, i) => (
               <div key={item.label} className={`flex items-center gap-2 px-6 md:px-8 py-3 ${i === 1 ? 'border-l border-gray-200' : ''} ${i === 2 ? 'w-full md:w-auto border-t md:border-t-0 md:border-l border-gray-200' : ''}`}>
-                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.label}</span>
-                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.value}</span>
+                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.label}</span>
+                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.value}</span>
               </div>
             ))}
             <div className="flex items-center gap-2 w-full md:w-auto pl-6 md:pl-8 pr-6 py-3 border-t md:border-t-0 md:border-l border-gray-200">
-              <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Scope</span>
+              <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>Scope</span>
               <div className="flex gap-2">
                 {['End to End Product UI/UX', 'Logo Design', 'Visual Design'].map((tag) => (
-                  <span key={tag} className="text-[9px] px-2 py-0.5 border border-gray-200 text-gray-500 whitespace-nowrap" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{tag}</span>
+                  <span key={tag} className="text-[9px] px-2 py-0.5 border border-gray-200 text-gray-500 whitespace-nowrap" style={{ fontFamily: 'geistPixel, sans-serif' }}>{tag}</span>
                 ))}
               </div>
             </div>
@@ -209,7 +209,7 @@ export default function BlumeHealth() {
           <div className="px-6 md:px-10 py-6 md:py-8">
             <SectionLabel>The Brief</SectionLabel>
             <SectionHeading>One profile. Everywhere patients search.</SectionHeading>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Blume Health is a subscription SaaS built for independent US physicians: doctors who are clinically excellent but completely invisible online.
               Most solo practitioners have no presence across the 40+ platforms patients use to find care, and the manual fix is brutal. Create an account on each platform, upload credentials, write a bio. Dozens of hours they don&apos;t have, repeated every time something changes.
               <br /><br />
@@ -225,7 +225,7 @@ export default function BlumeHealth() {
               onMouseLeave={() => setHoveredLink(null)}
               className="inline-flex items-center gap-2 mt-4 text-[11px] px-3 py-1.5 border"
               style={{
-                fontFamily: 'FunnelDisplay, sans-serif',
+                fontFamily: 'geistPixel, sans-serif',
                 background: hoveredLink === 'brief' ? ACCENT : 'transparent',
                 borderColor: hoveredLink === 'brief' ? ACCENT : '#e5e7eb',
                 color: hoveredLink === 'brief' ? 'white' : '#6b7280',
@@ -268,8 +268,8 @@ export default function BlumeHealth() {
                     >
                       {s.value}
                     </p>
-                    <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{s.label}</p>
-                    <p className="text-[10px] text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{s.sub}</p>
+                    <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>{s.label}</p>
+                    <p className="text-[10px] text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>{s.sub}</p>
                   </div>
                 </div>
               );
@@ -295,7 +295,7 @@ export default function BlumeHealth() {
             />
           </div>
           <div className="border-t border-gray-200 px-6 md:px-10 py-4 md:py-5">
-            <p className="text-xs text-gray-400 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-xs text-gray-400 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Doctors fill in their license details, insurance types, and specialty step by step. Each section is simple and focused, so nothing feels overwhelming.
             </p>
           </div>
@@ -358,7 +358,7 @@ export default function BlumeHealth() {
           <Plus h="left"  v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 py-4 md:py-5">
-            <p className="text-xs text-gray-400 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-xs text-gray-400 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Once all sections are done, the doctor reviews everything in one place before submitting. After submission, the Blume team verifies the profile within 48 hours.
             </p>
           </div>
@@ -436,7 +436,7 @@ export default function BlumeHealth() {
           <div className="px-6 md:px-10 py-4 md:py-6">
             <SectionLabel>Channel Dashboard</SectionLabel>
             <SectionHeading>Pick your channels. We handle the rest.</SectionHeading>
-            <p className="text-xs text-gray-400 leading-relaxed max-w-2xl" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-xs text-gray-400 leading-relaxed max-w-2xl" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Choose a plan, select the channels you want to appear on, and Blume creates your profiles across each one automatically, sending you a live link for each as it goes live.
             </p>
           </div>
@@ -484,7 +484,7 @@ export default function BlumeHealth() {
               onMouseLeave={() => setHoveredLink(null)}
               className="inline-flex items-center gap-2 mt-3 text-[11px] px-3 py-1.5 border"
               style={{
-                fontFamily: 'FunnelDisplay, sans-serif',
+                fontFamily: 'geistPixel, sans-serif',
                 background: hoveredLink === 'landing' ? ACCENT : 'transparent',
                 borderColor: hoveredLink === 'landing' ? ACCENT : '#e5e7eb',
                 color: hoveredLink === 'landing' ? 'white' : '#6b7280',
@@ -571,7 +571,7 @@ export default function BlumeHealth() {
 
           {/* Type scale */}
           <div className="border-t border-gray-200 px-6 md:px-10 py-6 md:py-8">
-            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Type Scale</p>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Type Scale</p>
             <div className="flex flex-col gap-4">
               {[
                 { label: 'H1',    size: 'text-5xl',                          sample: 'Grow your practice',          tracking: '-0.02em' },

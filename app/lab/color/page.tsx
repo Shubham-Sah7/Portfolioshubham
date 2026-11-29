@@ -410,7 +410,7 @@ export default function ColorGame() {
   })
 
   return (
-    <div style={{ height: '100vh', overflow: 'hidden', background: 'white', fontFamily: 'FunnelDisplay, sans-serif', position: 'relative' }}>
+    <div style={{ height: '100vh', overflow: 'hidden', background: 'white', fontFamily: 'geistPixel, sans-serif', position: 'relative' }}>
 
 
       {/* Leaderboard button - fixed, centered, always above the card, never moves */}
@@ -426,7 +426,7 @@ export default function ColorGame() {
             style={{
               pointerEvents: 'auto',
               padding: '7px 18px', border: `1px solid ${borderFlash ? '#111' : '#e5e7eb'}`, background: 'white', width: '148px', justifyContent: 'center',
-              color: '#6b7280', fontSize: '11px', fontFamily: 'FunnelDisplay, sans-serif',
+              color: '#6b7280', fontSize: '11px', fontFamily: 'geistPixel, sans-serif',
               cursor: 'pointer', borderRadius: showLeaderboard ? '0 6px 0 6px' : '6px 0 6px 0', letterSpacing: '0.04em',
               display: 'flex', alignItems: 'center', gap: '6px',
               transition: 'border-color 0.35s ease, color 0.2s, border-radius 0.4s cubic-bezier(0.77, 0, 0.175, 1)',
@@ -452,7 +452,7 @@ export default function ColorGame() {
         <div style={{ height: `${CARD_H}px`, width: '100%', maxWidth: '560px' }} />
         {/* Back to Lab link below card */}
         <div style={{ marginTop: '24px', pointerEvents: 'auto' }}>
-          <a href="/lab" style={{ fontSize: '11px', color: '#9ca3af', letterSpacing: '0.04em', textDecoration: 'none', fontFamily: 'FunnelDisplay, sans-serif', transition: 'color 0.2s', display: 'flex', alignItems: 'center', gap: '6px' }}
+          <a href="/lab" style={{ fontSize: '11px', color: '#9ca3af', letterSpacing: '0.04em', textDecoration: 'none', fontFamily: 'geistPixel, sans-serif', transition: 'color 0.2s', display: 'flex', alignItems: 'center', gap: '6px' }}
             onMouseEnter={e => (e.currentTarget.style.color = '#111')}
             onMouseLeave={e => (e.currentTarget.style.color = '#9ca3af')}
           >
@@ -501,7 +501,7 @@ export default function ColorGame() {
                 <button className="start-btn" onClick={startGame} style={{
                   width: 'calc(100% + 32px)', marginLeft: '-32px', padding: '13px 13px 13px 32px', borderRadius: '0 9999px 9999px 0', border: 'none',
                   background: `repeating-linear-gradient(88deg, transparent 0px, rgba(255,255,255,0.13) 1px, transparent 2px, transparent 5px), linear-gradient(160deg, #c4c4c4 0%, #f4f4f4 18%, #a8a8a8 34%, #ececec 50%, #b0b0b0 65%, #f2f2f2 80%, #c8c8c8 100%)`,
-                  color: '#1a1a1a', fontFamily: 'FunnelDisplay, sans-serif', fontSize: '13px', fontWeight: 700,
+                  color: '#1a1a1a', fontFamily: 'geistPixel, sans-serif', fontSize: '13px', fontWeight: 700,
                   cursor: 'pointer', letterSpacing: '0.04em',
                   boxShadow: '0 4px 16px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.65)',
                   display: 'flex', alignItems: 'center', gap: '10px',
@@ -557,7 +557,7 @@ export default function ColorGame() {
                     </div>
                     <button
                       onClick={() => { setFlipped(true); setStep('guess') }}
-                      style={{ alignSelf: 'flex-end', background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.5)', fontSize: '11px', cursor: 'pointer', fontFamily: 'FunnelDisplay, sans-serif' }}
+                      style={{ alignSelf: 'flex-end', background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '50%', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'rgba(255,255,255,0.5)', fontSize: '11px', cursor: 'pointer', fontFamily: 'geistPixel, sans-serif' }}
                     >
                       Go
                     </button>
@@ -663,7 +663,7 @@ export default function ColorGame() {
                       style={{
                         flex: 1, padding: '10px 12px', background: 'rgba(255,255,255,0.07)',
                         border: '1px solid rgba(255,255,255,0.12)', borderRadius: '8px',
-                        color: 'white', fontSize: '13px', fontFamily: 'FunnelDisplay, sans-serif', outline: 'none',
+                        color: 'white', fontSize: '13px', fontFamily: 'geistPixel, sans-serif', outline: 'none',
                       }}
                     />
                     <button onClick={submitScore} disabled={submitting || !playerName.trim()} style={{
@@ -671,7 +671,7 @@ export default function ColorGame() {
                       background: playerName.trim() ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.15)',
                       color: playerName.trim() ? '#111' : 'rgba(255,255,255,0.3)',
                       fontSize: '12px', fontWeight: 700, cursor: playerName.trim() ? 'pointer' : 'default',
-                      fontFamily: 'FunnelDisplay, sans-serif', transition: 'all 0.2s',
+                      fontFamily: 'geistPixel, sans-serif', transition: 'all 0.2s',
                     }}>
                       {submitting ? '...' : 'Submit'}
                     </button>
@@ -682,7 +682,7 @@ export default function ColorGame() {
               <button className="start-btn" onClick={startGame} style={{
                 width: '100%', padding: '12px', borderRadius: '9999px', border: 'none',
                 background: `repeating-linear-gradient(88deg, transparent 0px, rgba(255,255,255,0.13) 1px, transparent 2px, transparent 5px), linear-gradient(160deg, #c4c4c4 0%, #f4f4f4 18%, #a8a8a8 34%, #ececec 50%, #b0b0b0 65%, #f2f2f2 80%, #c8c8c8 100%)`,
-                color: '#1a1a1a', fontFamily: 'FunnelDisplay, sans-serif', fontSize: '13px', fontWeight: 700,
+                color: '#1a1a1a', fontFamily: 'geistPixel, sans-serif', fontSize: '13px', fontWeight: 700,
                 cursor: 'pointer', letterSpacing: '0.04em',
                 boxShadow: '0 4px 16px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.65)',
               }}>

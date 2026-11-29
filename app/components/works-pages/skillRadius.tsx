@@ -9,7 +9,7 @@ const ACCENT = '#4E6CFF';
 const Plus = (_props?: any) => null;
 
 const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif', color: '#9ca3af' }}>
+  <p className="text-[10px] uppercase tracking-widest mb-2" style={{ fontFamily: 'geistPixel, sans-serif', color: '#9ca3af' }}>
     {children}
   </p>
 );
@@ -98,7 +98,7 @@ export default function SkillRadius() {
                       const el = document.getElementById(s.id);
                       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                     className="cursor-pointer flex items-center gap-3 py-[6px] text-left group relative"
                   >
                     <span
@@ -169,8 +169,8 @@ export default function SkillRadius() {
                 key={item.label}
                 className={`flex flex-row md:flex-col items-center md:items-start gap-2 md:gap-1 px-6 md:px-8 py-3 w-full md:w-auto ${i > 0 ? 'border-t border-gray-200 md:border-t-0 md:border-l' : ''}`}
               >
-                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.label}</span>
-                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{item.value}</span>
+                <span className="text-[9px] uppercase tracking-widest text-gray-400 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.label}</span>
+                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'geistPixel, sans-serif' }}>{item.value}</span>
               </div>
             ))}
             {/* Ongoing indicator */}
@@ -180,7 +180,7 @@ export default function SkillRadius() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: '#22c55e' }} />
                   <span className="relative inline-flex rounded-full w-2 h-2" style={{ background: '#22c55e' }} />
                 </span>
-                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Ongoing Project</span>
+                <span className="text-[11px] text-gray-700" style={{ fontFamily: 'geistPixel, sans-serif' }}>Ongoing Project</span>
               </span>
             </div>
           </div>
@@ -200,10 +200,10 @@ export default function SkillRadius() {
           <div className="px-6 md:px-10 py-8 md:py-12">
             <SectionLabel>The Brief</SectionLabel>
             <SectionHeading>An LMS where the structure of every lesson is the guarantee that you will actually master the skill.</SectionHeading>
-            <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed mb-4" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Most learning platforms are built around content volume. SkillRadius is built around outcomes. The platform targets college students and early-career job seekers who need to learn a real, in-demand skill end-to-end, not just watch a few videos and hope for the best.
             </p>
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The brief covered the full student experience: course discovery, structured lesson modules (video, notes, and quiz), progress tracking, and a public landing page. Certifications and a proctored exam platform are in progress and not included in this case study.
             </p>
           </div>
@@ -214,7 +214,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The course detail page reflects what you will learn, resources available in the course, certification details, all module and subunit breakdowns, and instructor info. Enrolment is integrated with Razorpay.
             </p>
           </div>
@@ -234,7 +234,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Each module is a complete unit combining video lessons, notes, resources, and a quiz. The quiz at the end of every module validates what the learner just covered, so they master one module fully before moving to the next. No skipping ahead, no gaps.
             </p>
           </div>
@@ -254,7 +254,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Notes lesson view. Written content alongside the video so students can read, reference, and revisit key concepts without rewatching.
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               End-of-module quiz to reinforce and validate what was just learned. Immediate feedback keeps students engaged rather than guessing.
             </p>
           </div>
@@ -294,7 +294,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Student dashboard showing enrolled courses, completion progress, and upcoming modules. A clear view of how far you have come and what is left.
             </p>
           </div>
@@ -314,7 +314,7 @@ export default function SkillRadius() {
           <Plus h="left" v="top" />
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
-            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               Auth screens with custom artwork. Sign up and login designed to feel welcoming rather than transactional.
             </p>
           </div>
@@ -344,7 +344,7 @@ export default function SkillRadius() {
           <Plus h="right" v="top" />
           <div className="px-6 md:px-10 pt-8 pb-4">
             <SectionLabel>Logo Design</SectionLabel>
-            <p className="text-sm text-gray-500 leading-relaxed mt-2" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            <p className="text-sm text-gray-500 leading-relaxed mt-2" style={{ fontFamily: 'geistPixel, sans-serif' }}>
               The mark is built on a circle, the geometric form of a radius, anchoring the brand name in shape. Within it, the negative space traces an R, but the stem breaks into an upward arrow, a trajectory rather than a letter. The circle is never closed at the top: a deliberate opening that reads as potential, not completion. Together the form says the same thing the platform does: you are somewhere on the radius of your skill, and the direction is up.
             </p>
           </div>
@@ -370,7 +370,7 @@ export default function SkillRadius() {
 
           {/* Color */}
           <div className="px-6 md:px-10 pb-8">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Color</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Color</p>
             <div className="flex flex-wrap gap-3 justify-center">
               {[
                 { hex: '#3C5AC7' },
@@ -394,7 +394,7 @@ export default function SkillRadius() {
 
           {/* Typography */}
           <div className="px-6 md:px-10 pb-10 border-t border-gray-200 pt-8">
-            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-8" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>Typography &mdash; Instrument Sans</p>
+            <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-8" style={{ fontFamily: 'geistPixel, sans-serif' }}>Typography &mdash; Instrument Sans</p>
             <div className="flex flex-col divide-y divide-gray-100">
               {[
                 { size: '2.5rem',   mobileSize: '1.5rem',   weight: 600, sample: 'Learn the skill. Get the job.',      label: 'Display',   usage: 'Landing page hero' },
@@ -420,8 +420,8 @@ export default function SkillRadius() {
                     {t.sample}
                   </p>
                   <div className="flex items-center gap-4 shrink-0 mt-1 md:mt-0">
-                    <span className="text-[10px] uppercase tracking-widest text-gray-400 w-20 text-right hidden md:block" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{t.label}</span>
-                    <span className="text-[11px] text-gray-400 md:w-44 text-right" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>{t.usage}</span>
+                    <span className="text-[10px] uppercase tracking-widest text-gray-400 w-20 text-right hidden md:block" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.label}</span>
+                    <span className="text-[11px] text-gray-400 md:w-44 text-right" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.usage}</span>
                   </div>
                 </div>
               ))}

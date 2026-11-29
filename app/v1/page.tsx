@@ -67,7 +67,7 @@ export default function HomeV1() {
             </h1>
             <p
               className="text-sm md:text-base text-gray-400 leading-relaxed max-w-2xl flex flex-col items-center text-center gap-y-1 md:gap-y-0.5"
-              style={{ fontFamily: 'FunnelDisplay, sans-serif', fontWeight: '300' }}
+              style={{ fontFamily: 'geistPixel, sans-serif', fontWeight: '300' }}
             >
               <span className="block">Building Products for Global Companies & Startups</span>
               <span className="flex flex-wrap justify-center gap-x-1.5 mt-0.5 md:mt-0">

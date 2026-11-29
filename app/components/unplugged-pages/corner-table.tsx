@@ -184,7 +184,7 @@ const CornerTable = () => {
           <h2 className="text-3xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Reason for this project
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             My desk setup had become a nightmare of tangled wires, scattered extensions, and a woofer box sitting awkwardly on the floor. It looked messy and felt chaotic every time I sat down to work.
           </p>
           <div className="w-full">
@@ -203,7 +203,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             First of all the Design
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             I sketched out a simple corner table design - one that could hide all the wires, give my woofer a proper home, and add some storage shelves for my daily essentials like phone, watch, and earphones.
           </p>
           <div className="w-full">
@@ -222,7 +222,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Unplanned Arm Day💪
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             I had some wood strips lying around for months, so this project cost me nothing but time. Measured twice, cut once - carefully cutting each piece to exact dimensions.
           </p>
           <div className="w-full">
@@ -241,7 +241,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Assembly Time
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             The satisfying part - watching separate pieces come together into something functional. A bit of wood glue and some strategic nailing did the trick.
           </p>
           <div className="w-full">
@@ -260,7 +260,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Adding Character
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             Cut the shelves from an old plywood sheet I had stored away. Added rounded corners because details matter - it&apos;s these small touches that make something look intentional rather than thrown together.
           </p>
           <div className="w-full">
@@ -279,7 +279,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             The Finishing Touch
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             A coat of dark brown wood stain brought out the natural grain and gave it that rich, finished look. Sometimes the simplest finishes work best.
           </p>
           <div className="flex items-end gap-3">
@@ -309,7 +309,7 @@ const CornerTable = () => {
           <h2 className="text-4xl font-light text-white leading-tight" style={{ fontFamily: 'SatishSans, sans-serif' }}>
             Problem Solved!
           </h2>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             Set it up in the corner, tucked away all those messy wires, gave my woofer a proper spot, and suddenly my workspace felt organized again. Clean setup, clear mind.
           </p>
           <div className="w-full">
@@ -334,7 +334,7 @@ const CornerTable = () => {
               className="w-full h-auto rounded-lg"
             />
           </div>
-          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-lg text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             From chaos to order. Sometimes the best solutions are the ones you build yourself, exactly the way you need them.
           </p>
         </section>
@@ -370,7 +370,7 @@ const CornerTable = () => {
         }
 
         .cutting-mat-page {
-          font-family: 'FunnelDisplay', sans-serif;
+          font-family: 'geistPixel', sans-serif;
           overflow-x: auto;
           overflow-y: hidden;
           background: #2a8c5a;
@@ -780,7 +780,7 @@ const CornerTable = () => {
                     Reason for this project
                   </h2>
 
-                  <p className="text-lg w-96 text-white/70 leading-relaxed text-left" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                  <p className="text-lg w-96 text-white/70 leading-relaxed text-left" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                     My desk setup had become a nightmare of tangled wires, scattered extensions, and a woofer box sitting awkwardly on the floor. It looked messy and felt chaotic every time I sat down to work.
                   </p>
 
@@ -800,7 +800,7 @@ const CornerTable = () => {
                       First of all <br/>the Design
                     </h2>
                     
-                    <p className="text-2xl text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-2xl text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       I sketched out a simple corner table design - one that could hide all the wires, give my woofer a proper home, and add some storage shelves for my daily essentials like phone, watch, and earphones.
                     </p>
                     <span className="scroll-hint">scroll →</span>
@@ -822,7 +822,7 @@ const CornerTable = () => {
                       Unplanned<br/> Arm Day💪
                     </h2>
                     
-                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'FunnelDisplay, sans-serif'}}>
+                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'geistPixel, sans-serif'}}>
                       I had some wood strips lying around for months, so this project cost me nothing but time. Measured twice, cut once - carefully cutting each piece to exact dimensions.
                     </p>
                   </div>
@@ -843,7 +843,7 @@ const CornerTable = () => {
                       Assembly Time
                     </h2>
 
-                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       The satisfying part - watching separate pieces come together into something functional. A bit of wood glue and some strategic nailing did the trick.
                     </p>
                   </div>
@@ -864,7 +864,7 @@ const CornerTable = () => {
                       Adding Character
                     </h2>
                     
-                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-2xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Cut the shelves from an old plywood sheet I had stored away. Added rounded corners because details matter - it&apos;s these small touches that make something look intentional rather than thrown together.
                     </p>
                   </div>
@@ -886,7 +886,7 @@ const CornerTable = () => {
                         The Finishing Touch
                       </h2>
                       
-                      <p className="text-2xl text-white/70 leading-relaxed" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                      <p className="text-2xl text-white/70 leading-relaxed" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                         A coat of dark brown wood stain brought out the natural grain and gave it that rich, finished look. Sometimes the simplest finishes work best.
                       </p>
                     </div>
@@ -916,7 +916,7 @@ const CornerTable = () => {
                       Problem Solved!
                     </h2>
                     
-                    <p className="text-3xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-3xl text-white/70 leading-relaxed m-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Set it up in the corner, tucked away all those messy wires, gave my woofer a proper spot, and suddenly my workspace felt organized again. Clean setup, clear mind.
                     </p>
                   </div>
@@ -940,7 +940,7 @@ const CornerTable = () => {
                     className="w-[920px] h-auto"
                   />
                   <div className="w-[920px] translate-x-10">
-                    <p className="text-3xl text-white/70 leading-relaxed " style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-3xl text-white/70 leading-relaxed " style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       From chaos to order. Sometimes the best solutions are the ones you build yourself, exactly the way you need them.
                     </p>
                   </div>

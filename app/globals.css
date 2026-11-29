@@ -151,17 +151,33 @@ body.page-404 { background: black; }
 }
 
 @font-face {
-  font-family: 'FunnelDisplay';
-  src: url('/fonts/FunnelDisplay/FunnelDisplay-Light.ttf') format('truetype');
-  font-weight: 300;
+  font-family: 'geistPixel';
+  src: url('/fonts/geist-pixel/GeistPixel-Square.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GeistPixel';
+  src: url('/fonts/geist-pixel/GeistPixel-Square.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Pixel';
+  src: url('/fonts/geist-pixel/GeistPixel-Square.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: 'FunnelDisplay';
-  src: url('/fonts/FunnelDisplay/FunnelDisplay-Regular.ttf') format('truetype');
-  font-weight: 400;
+  src: url('/fonts/geist-pixel/GeistPixel-Square.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }

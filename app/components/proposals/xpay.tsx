@@ -160,7 +160,7 @@ function DividerBreak() {
 const SectionLabel = ({ children, strong = false }: { children: React.ReactNode; strong?: boolean }) => (
   <p
     style={{
-      fontFamily: 'FunnelDisplay, sans-serif',
+      fontFamily: 'geistPixel, sans-serif',
       fontSize: strong ? 11 : 10,
       textTransform: 'uppercase',
       letterSpacing: '0.1em',
@@ -297,7 +297,7 @@ function EmailCopyButton() {
         display: 'inline-flex',
         alignItems: 'center',
         gap: 7,
-        fontFamily: 'FunnelDisplay, sans-serif',
+        fontFamily: 'geistPixel, sans-serif',
         fontSize: 13,
         fontWeight: 500,
         color: copied ? TEAL : '#111',
@@ -333,7 +333,7 @@ function EmailCopyButton() {
 // ── BEFORE phone ───────────────────────────────────────────────────────────────
 
 function BeforePhone() {
-  const body = { fontFamily: 'FunnelDisplay, system-ui, sans-serif' };
+  const body = { fontFamily: 'geistPixel, system-ui, sans-serif' };
   return (
     <div className="flex flex-col items-center gap-4">
       <SectionLabel>Current experience</SectionLabel>
@@ -390,7 +390,7 @@ function BeforePhone() {
       </PhoneFrame>
       <p
         style={{
-          fontFamily: 'FunnelDisplay, sans-serif',
+          fontFamily: 'geistPixel, sans-serif',
           fontSize: 11,
           color: '#bbb',
           fontStyle: 'italic',
@@ -408,7 +408,7 @@ function BeforePhone() {
 // ── AFTER phone ────────────────────────────────────────────────────────────────
 
 function AfterPhone() {
-  const body = { fontFamily: 'FunnelDisplay, system-ui, sans-serif' };
+  const body = { fontFamily: 'geistPixel, system-ui, sans-serif' };
   return (
     <div className="flex flex-col items-center gap-4">
       <SectionLabel>What I'd ship</SectionLabel>
@@ -525,7 +525,7 @@ function AfterPhone() {
       </motion.div>
       <p
         style={{
-          fontFamily: 'FunnelDisplay, sans-serif',
+          fontFamily: 'geistPixel, sans-serif',
           fontSize: 11,
           color: '#9ca3af',
           fontStyle: 'italic',
@@ -543,7 +543,7 @@ function AfterPhone() {
 // ── Main component ─────────────────────────────────────────────────────────────
 
 const bodyText: React.CSSProperties = {
-  fontFamily: 'FunnelDisplay, sans-serif',
+  fontFamily: 'geistPixel, sans-serif',
   fontSize: 18,
   color: '#292929',
   lineHeight: 1.68,
@@ -619,7 +619,7 @@ export default function XPayProposal() {
                 {/* Subtitle */}
                 <p
                   style={{
-                    fontFamily: 'FunnelDisplay, sans-serif',
+                    fontFamily: 'geistPixel, sans-serif',
                     fontSize: 'clamp(16px, 4vw, 20px)',
                     color: '#6b7280',
                     lineHeight: 1.5,
@@ -646,22 +646,22 @@ export default function XPayProposal() {
                 }}
               />
               <div className="xpay-byline-meta">
-                <span style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: 13, color: '#111', fontWeight: 500 }}>
+                <span style={{ fontFamily: 'geistPixel, sans-serif', fontSize: 13, color: '#111', fontWeight: 500 }}>
                   Satish Hebbal
                 </span>
-                <span style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: 13, color: '#9ca3af' }}>·</span>
+                <span style={{ fontFamily: 'geistPixel, sans-serif', fontSize: 13, color: '#9ca3af' }}>·</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="#9ca3af" style={{ width: 13, height: 13, flexShrink: 0 }}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
                   </svg>
-                  <span style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: 13, color: '#9ca3af' }}>Apr 13, 2026</span>
+                  <span style={{ fontFamily: 'geistPixel, sans-serif', fontSize: 13, color: '#9ca3af' }}>Apr 13, 2026</span>
                 </span>
-                <span style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: 13, color: '#9ca3af' }}>·</span>
+                <span style={{ fontFamily: 'geistPixel, sans-serif', fontSize: 13, color: '#9ca3af' }}>·</span>
                 <span style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
                   <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="#9ca3af" style={{ width: 13, height: 13, flexShrink: 0 }}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
                   </svg>
-                  <span style={{ fontFamily: 'FunnelDisplay, sans-serif', fontSize: 13, color: '#9ca3af' }}>3 min read</span>
+                  <span style={{ fontFamily: 'geistPixel, sans-serif', fontSize: 13, color: '#9ca3af' }}>3 min read</span>
                 </span>
               </div>
             </div>{/* end byline */}
@@ -714,7 +714,7 @@ export default function XPayProposal() {
               </div>
               <figcaption
                 style={{
-                  fontFamily: 'FunnelDisplay, sans-serif',
+                  fontFamily: 'geistPixel, sans-serif',
                   fontSize: 13,
                   color: '#9ca3af',
                   fontStyle: 'italic',
@@ -818,7 +818,7 @@ export default function XPayProposal() {
             </p>
             <p
               style={{
-                fontFamily: 'FunnelDisplay, sans-serif',
+                fontFamily: 'geistPixel, sans-serif',
                 fontSize: 17,
                 color: '#9ca3af',
                 marginBottom: 36,
@@ -839,7 +839,7 @@ export default function XPayProposal() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 7,
-                  fontFamily: 'FunnelDisplay, sans-serif',
+                  fontFamily: 'geistPixel, sans-serif',
                   fontSize: 13,
                   fontWeight: 500,
                   color: '#111',
@@ -866,7 +866,7 @@ export default function XPayProposal() {
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: 7,
-                  fontFamily: 'FunnelDisplay, sans-serif',
+                  fontFamily: 'geistPixel, sans-serif',
                   fontSize: 13,
                   fontWeight: 500,
                   color: '#111',

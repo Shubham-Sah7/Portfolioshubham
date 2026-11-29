@@ -74,7 +74,7 @@ export default function ProposalsGallery() {
             className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: '50%' }}
           />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
             <span>
               <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>D</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>esign</span>
             </span>
@@ -138,7 +138,7 @@ export default function ProposalsGallery() {
                   </h3>
                   <p
                     className="text-xs text-gray-400 leading-snug line-clamp-2 select-text cursor-text"
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif', fontWeight: 300, userSelect: 'text', WebkitUserSelect: 'text' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif', fontWeight: 300, userSelect: 'text', WebkitUserSelect: 'text' }}
                   >
                     {item.description}
                   </p>
@@ -146,7 +146,7 @@ export default function ProposalsGallery() {
                 <div className="pointer-events-auto shrink-0">
                   <span
                     className="text-xs text-black group-hover:translate-x-1 transition-transform duration-200 inline-flex items-center gap-1 pointer-events-none"
-                    style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                   >
                     View
                     <svg width="11" height="11" viewBox="0 0 16 16" fill="none">

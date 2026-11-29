@@ -1875,7 +1875,7 @@ export default function Walkman() {
                 <img src="/images/lab/youtube-color-icon.svg" alt="" style={{ flexShrink: 0, width: 18, height: 18 }} />
               )}
               <span style={{
-                fontFamily: 'FunnelDisplay, sans-serif',
+                fontFamily: 'geistPixel, sans-serif',
                 fontSize: '13px', fontWeight: 600,
                 color: 'rgba(0,0,0,0.82)',
                 lineHeight: 1.3,

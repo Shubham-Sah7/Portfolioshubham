@@ -295,7 +295,7 @@ export default function Navbar() {
                       ? "text-white"
                       : "text-zinc-700"
               }`}
-              style={{ fontFamily: 'FunnelDisplay, sans-serif', fontWeight: '400' }}
+              style={{ fontFamily: 'geistPixel, sans-serif', fontWeight: '400' }}
             >
               {item.name}
             </button>
@@ -316,7 +316,7 @@ export default function Navbar() {
           {/* Header row */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 px-1">
             <div className="flex items-center gap-3">
-              <span className="text-white/50 text-xs tracking-widest uppercase font-semibold" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+              <span className="text-white/50 text-xs tracking-widest uppercase font-semibold" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                 Resume - Shubham Sah
               </span>
               
@@ -329,7 +329,7 @@ export default function Navbar() {
                       ? 'bg-white text-zinc-950 font-normal'
                       : 'text-white/60 hover:text-white/90'
                   }`}
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif' }}
                 >
                   Interactive Doc
                 </button>
@@ -340,7 +340,7 @@ export default function Navbar() {
                       ? 'bg-white text-zinc-950 font-normal'
                       : 'text-white/60 hover:text-white/90'
                   }`}
-                  style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                  style={{ fontFamily: 'geistPixel, sans-serif' }}
                 >
                   Original PDF
                 </button>
@@ -353,7 +353,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-white/50 text-xs tracking-wide hover:text-white transition-colors flex items-center gap-1"
-                style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                style={{ fontFamily: 'geistPixel, sans-serif' }}
               >
                 Open in Drive
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -386,11 +386,11 @@ export default function Navbar() {
                     <h2 className="text-xl sm:text-2xl font-light text-zinc-950 tracking-tight mb-1" style={{ fontFamily: 'SatishSans, sans-serif' }}>
                       <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.25em' }}>S</span>hubham <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.25em' }}>S</span>ah
                     </h2>
-                    <p className="text-[10px] sm:text-xs font-light text-zinc-400 uppercase tracking-widest mb-4" style={{ fontFamily: 'FunnelDisplay, sans-serif', letterSpacing: '0.15em' }}>
+                    <p className="text-[10px] sm:text-xs font-light text-zinc-400 uppercase tracking-widest mb-4" style={{ fontFamily: 'geistPixel, sans-serif', letterSpacing: '0.15em' }}>
                       Senior Product Designer | AI Products, Design Systems, Prototype to Code
                     </p>
                     
-                    <div className="text-[10px] sm:text-[11px] text-zinc-500 flex flex-wrap justify-center items-center gap-x-2 gap-y-0.5 mb-2" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="text-[10px] sm:text-[11px] text-zinc-500 flex flex-wrap justify-center items-center gap-x-2 gap-y-0.5 mb-2" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       <span>Bangalore, India</span>
                       <span className="text-zinc-350">•</span>
                       <a href="mailto:sahshubham953@gmail.com" className="hover:text-black transition-colors font-medium">sahshubham953@gmail.com</a>
@@ -398,7 +398,7 @@ export default function Navbar() {
                       <a href="tel:+918101803745" className="hover:text-black transition-colors">+91 81018 03745</a>
                     </div>
                     
-                    <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-650 flex flex-wrap justify-center items-center gap-x-2.5 gap-y-0.5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="text-[10px] sm:text-[11px] font-semibold text-zinc-650 flex flex-wrap justify-center items-center gap-x-2.5 gap-y-0.5" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       <a href="https://www.shubhamsah.com" target="_blank" rel="noopener noreferrer" className="hover:text-black hover:underline transition-all">Portfolio</a>
                       <span className="text-zinc-300">|</span>
                       <a href="https://www.linkedin.com/in/shubhamdesign/" target="_blank" rel="noopener noreferrer" className="hover:text-black hover:underline transition-all">LinkedIn</a>
@@ -409,20 +409,20 @@ export default function Navbar() {
 
                   {/* Summary */}
                   <div className="mb-5 text-left">
-                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2 border-b border-zinc-100 pb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2 border-b border-zinc-100 pb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Summary
                     </h3>
-                    <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed font-light" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed font-light" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Product designer with <strong className="font-semibold text-zinc-900">5+ years</strong> of experience in AI, SaaS, and healthcare products for companies in India and the US. I have taken <strong className="font-semibold text-zinc-900">three products from 0 to 1</strong> as the first or only designer, and my work has measurably improved onboarding, engagement, and retention at every company I have joined. I design end to end: research, flows, prototypes, usability testing, and the design systems that ship them, and I build what I design using AI coding tools. Currently pursuing an <strong className="font-semibold text-zinc-900">MBA in AI and Product Management at IIT Patna</strong>. I also run a design community of <strong className="font-semibold text-zinc-900">2,000+ members</strong> with a <strong className="font-semibold text-zinc-900">25K+ audience</strong>.
                     </p>
                   </div>
 
                   {/* Skills */}
                   <div className="mb-5 text-left">
-                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2 border-b border-zinc-100 pb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2 border-b border-zinc-100 pb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Skills
                     </h3>
-                    <div className="flex flex-col gap-1.5 text-[11px] sm:text-xs" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="flex flex-col gap-1.5 text-[11px] sm:text-xs" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       <div>
                         <strong className="font-semibold text-zinc-900">Design:</strong> <span className="text-zinc-600 font-light">Product Design, Design Strategy, 0 to 1 Product Design, Interaction Design, Information Architecture, Wireframing, Prototyping, Usability Testing, Accessibility (WCAG 2.1), Mobile and Web Apps</span>
                       </div>
@@ -443,10 +443,10 @@ export default function Navbar() {
 
                   {/* Experience */}
                   <div className="mb-5 text-left">
-                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3 border-b border-zinc-100 pb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-3 border-b border-zinc-100 pb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Experience
                     </h3>
-                    <div className="flex flex-col gap-5" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="flex flex-col gap-5" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       {/* Zumlo */}
                       <div>
                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-0.5">
@@ -520,10 +520,10 @@ export default function Navbar() {
 
                   {/* Leadership and Community */}
                   <div className="mb-5 text-left">
-                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2.5 border-b border-zinc-100 pb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2.5 border-b border-zinc-100 pb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Leadership and Community
                     </h3>
-                    <div className="flex flex-col gap-3" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="flex flex-col gap-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       <div>
                         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-0.5 mb-0.5">
                           <span className="text-xs sm:text-sm font-semibold text-zinc-950">Founder, Product Design Community</span>
@@ -538,10 +538,10 @@ export default function Navbar() {
 
                   {/* Education and Certifications */}
                   <div className="text-left">
-                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2.5 border-b border-zinc-100 pb-1" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <h3 className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-zinc-400 mb-2.5 border-b border-zinc-100 pb-1" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       Education and Certifications
                     </h3>
-                    <div className="flex flex-col gap-2 text-[11px] sm:text-xs text-zinc-700 font-light" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+                    <div className="flex flex-col gap-2 text-[11px] sm:text-xs text-zinc-700 font-light" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1">
                         <div>
                           <strong className="font-semibold text-zinc-900">MBA, AI and Product Management</strong> <span className="text-zinc-500 font-light"> - </span> Indian Institute of Technology (IIT) Patna

@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: HomeProps) {
   const scroll = resolvedParams?.scroll
 
   return (
-    <div className="bg-white relative flex flex-col gap-20 md:gap-28 w-full">
+    <div className="bg-[#FEFBF4] relative flex flex-col gap-20 md:gap-28 w-full">
       <HomeScrollTrigger target={scroll} />
       <Loader />
       <PageBranches />

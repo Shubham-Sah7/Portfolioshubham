@@ -90,7 +90,7 @@ export default function VityCaseStudy() {
           <Link
             href="/#work"
             className="group inline-flex items-center gap-2 text-xs font-medium text-zinc-500 hover:text-zinc-950 transition-colors"
-            style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+            style={{ fontFamily: "geistPixel, sans-serif" }}
           >
             <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1 text-zinc-400 group-hover:text-zinc-950" />
             <span>Back to Selected Works</span>
@@ -102,7 +102,7 @@ export default function VityCaseStudy() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-zinc-700 hover:text-zinc-950 transition-colors font-medium"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               <span>Live Product</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400" />
@@ -112,7 +112,7 @@ export default function VityCaseStudy() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-zinc-950 hover:bg-orange-600 text-white text-xs transition-colors rounded-sm font-medium shadow-xs"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               <span>See Prototype</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export default function VityCaseStudy() {
             <div className="flex items-center gap-2 mb-4">
               <span
                 className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold"
-                style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+                style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 MAXIMEM VITY · PRODUCT DESIGN CASE STUDY · 2026
               </span>
@@ -145,7 +145,7 @@ export default function VityCaseStudy() {
 
             <p
               className="text-lg sm:text-xl md:text-2xl text-zinc-600 leading-relaxed max-w-3xl font-light mb-10"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               A personal AI memory assistant that connects your context across ChatGPT, Claude, Gemini and other AI tools. Vity remembers your projects, preferences and conversations, so you don&apos;t have to start from zero.
             </p>
@@ -156,7 +156,7 @@ export default function VityCaseStudy() {
               <div className="md:col-span-7 bg-white/70 rounded-2xl p-6 sm:p-8 shadow-xs">
                 <span
                   className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold block mb-3"
-                  style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   THE CONTEXT PROBLEM
                 </span>
@@ -168,7 +168,7 @@ export default function VityCaseStudy() {
                 </h3>
                 <p
                   className="text-sm text-zinc-600 font-light leading-relaxed"
-                  style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   Switching between AI tools shouldn&apos;t mean repeating your role, projects, preferences and ideas every time you start a conversation.
                 </p>
@@ -178,7 +178,7 @@ export default function VityCaseStudy() {
               <div className="md:col-span-5 bg-white/70 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between">
                 <span
                   className="text-[11px] uppercase tracking-widest text-zinc-400 font-semibold block mb-4"
-                  style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   THE VITY APPROACH
                 </span>
@@ -189,7 +189,7 @@ export default function VityCaseStudy() {
                   >
                     One memory across all your AI tools.
                   </h3>
-                  <ul className="space-y-3 text-xs sm:text-sm font-medium text-zinc-800" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+                  <ul className="space-y-3 text-xs sm:text-sm font-medium text-zinc-800" style={{ fontFamily: "geistPixel, sans-serif" }}>
                     <li className="flex items-center gap-3">
                       <span className="w-6 h-6 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-xs font-semibold shrink-0">01</span>
                       <span>Connect your everyday AI apps.</span>
@@ -226,7 +226,7 @@ export default function VityCaseStudy() {
               Click to enlarge
             </div>
           </div>
-          <p className="mt-3 text-xs text-zinc-400 text-center" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+          <p className="mt-3 text-xs text-zinc-400 text-center" style={{ fontFamily: "geistPixel, sans-serif" }}>
             The product promise: “No more explaining yourself from scratch.”
           </p>
         </section>
@@ -237,7 +237,7 @@ export default function VityCaseStudy() {
           <div className="max-w-2xl mb-8">
             <span
               className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold block mb-2"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               01 — CONTEXT & CONTROL
             </span>
@@ -249,7 +249,7 @@ export default function VityCaseStudy() {
             </h2>
             <p
               className="text-sm sm:text-base text-zinc-600 font-light leading-relaxed"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               Vity brings relevant memories into your AI conversations, while keeping you in charge of what gets shared.
             </p>
@@ -289,18 +289,18 @@ export default function VityCaseStudy() {
           {/* Explanatory Annotations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Import your existing conversations.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Bring previous chats from supported AI platforms into one shared memory space.
               </p>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Choose what context to share.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Vity surfaces relevant memories beside the chat input. Select the information you want to include before continuing.
               </p>
             </div>
@@ -308,10 +308,10 @@ export default function VityCaseStudy() {
 
           {/* Bottom Insight Card */}
           <div className="bg-white/80 rounded-xl p-5 sm:p-6 shadow-xs">
-            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "geistPixel, sans-serif" }}>
               DESIGN DECISION
             </span>
-            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
               Memory should feel helpful, not intrusive. Giving users control over what gets shared makes the experience more transparent and predictable.
             </p>
           </div>
@@ -323,7 +323,7 @@ export default function VityCaseStudy() {
           <div className="max-w-2xl mb-8">
             <span
               className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold block mb-2"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               02 — MAKING MEMORY VISIBLE
             </span>
@@ -335,7 +335,7 @@ export default function VityCaseStudy() {
             </h2>
             <p
               className="text-sm sm:text-base text-zinc-600 font-light leading-relaxed"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               A useful memory system needs more than storage. Vity gives users a clear way to explore, understand and manage what their AI remembers.
             </p>
@@ -375,18 +375,18 @@ export default function VityCaseStudy() {
           {/* Explanatory Annotations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Explore connected memories.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Browse, search, filter, add and delete memories from a central dashboard.
               </p>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 See how knowledge connects.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Explore memory graphs and knowledge graphs to understand relationships between conversations, topics and personal knowledge.
               </p>
             </div>
@@ -394,10 +394,10 @@ export default function VityCaseStudy() {
 
           {/* Bottom Insight Card */}
           <div className="bg-white/80 rounded-xl p-5 sm:p-6 shadow-xs">
-            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "geistPixel, sans-serif" }}>
               DESIGN DECISION
             </span>
-            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
               Making memory visible builds trust. Users should always have a clear understanding of what is stored and how their information is organized.
             </p>
           </div>
@@ -409,7 +409,7 @@ export default function VityCaseStudy() {
           <div className="max-w-2xl mb-8">
             <span
               className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold block mb-2"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               03 — A CONNECTED MEMORY ECOSYSTEM
             </span>
@@ -421,7 +421,7 @@ export default function VityCaseStudy() {
             </h2>
             <p
               className="text-sm sm:text-base text-zinc-600 font-light leading-relaxed"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               The Vity dashboard brings personal memories, integrations and AI-powered applications together, creating one connected experience across everyday workflows.
             </p>
@@ -461,18 +461,18 @@ export default function VityCaseStudy() {
           {/* Explanatory Annotations */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 One dashboard for all memories.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Manage personal context, explore memory activity and organize information from one central workspace.
               </p>
             </div>
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <h4 className="text-sm font-semibold text-zinc-900 mb-1.5" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Dedicated apps for everyday tasks.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 From Sound Like Me and Echo to WaitPro and Summarize For Me, Vity&apos;s applications use shared memory to make everyday tasks more personal.
               </p>
             </div>
@@ -480,10 +480,10 @@ export default function VityCaseStudy() {
 
           {/* Bottom Insight Card */}
           <div className="bg-white/80 rounded-xl p-5 sm:p-6 shadow-xs">
-            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-1" style={{ fontFamily: "geistPixel, sans-serif" }}>
               PRODUCT ECOSYSTEM
             </span>
-            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+            <p className="text-xs sm:text-sm text-zinc-700 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
               The same memory layer powers multiple experiences, allowing users to carry their context across writing, reading, research and communication.
             </p>
           </div>
@@ -495,7 +495,7 @@ export default function VityCaseStudy() {
           <div className="max-w-2xl mb-8">
             <span
               className="text-[11px] uppercase tracking-widest text-orange-600 font-semibold block mb-2"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               04 — PRODUCT EXPERIENCE
             </span>
@@ -507,7 +507,7 @@ export default function VityCaseStudy() {
             </h2>
             <p
               className="text-sm sm:text-base text-zinc-600 font-light leading-relaxed"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               Designing a personal memory product meant balancing usefulness, transparency and user control.
             </p>
@@ -517,39 +517,39 @@ export default function VityCaseStudy() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
             {/* Card 01 */}
             <div className="bg-white/80 rounded-2xl p-6 sm:p-7 shadow-xs">
-              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 01 — USER CONTROL
               </span>
               <h4 className="text-lg text-zinc-950 font-light tracking-tight mb-3" style={{ fontFamily: "SatishSans, sans-serif" }}>
                 Useful context. Visible control.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Users can explore, edit and delete their memories, and decide which information enters their conversations.
               </p>
             </div>
 
             {/* Card 02 */}
             <div className="bg-white/80 rounded-2xl p-6 sm:p-7 shadow-xs">
-              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 02 — RELEVANCE
               </span>
               <h4 className="text-lg text-zinc-950 font-light tracking-tight mb-3" style={{ fontFamily: "SatishSans, sans-serif" }}>
                 Make the next step unmistakable.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Surface relevant memories at the right moment without overwhelming users with unnecessary information.
               </p>
             </div>
 
             {/* Card 03 */}
             <div className="bg-white/80 rounded-2xl p-6 sm:p-7 shadow-xs">
-              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <span className="text-[10px] uppercase tracking-widest text-orange-600 font-semibold block mb-3" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 03 — CONTINUITY
               </span>
               <h4 className="text-lg text-zinc-950 font-light tracking-tight mb-3" style={{ fontFamily: "SatishSans, sans-serif" }}>
                 One memory across every workflow.
               </h4>
-              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs sm:text-sm text-zinc-600 font-light leading-relaxed" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 Keep personal context connected across supported AI platforms, applications and compatible agents.
               </p>
             </div>
@@ -565,7 +565,7 @@ export default function VityCaseStudy() {
             </blockquote>
             <p
               className="text-xs sm:text-sm text-zinc-400 max-w-xl mx-auto font-light leading-relaxed"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               Your projects, preferences and knowledge shouldn&apos;t be scattered across conversations. Vity brings them together, making every AI interaction feel more personal and connected.
             </p>
@@ -577,7 +577,7 @@ export default function VityCaseStudy() {
         <section className="text-center pt-8">
           <p
             className="text-[11px] uppercase tracking-widest text-zinc-400 mb-3"
-            style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+            style={{ fontFamily: "geistPixel, sans-serif" }}
           >
             EXPLORE THE PRODUCT
           </p>
@@ -595,7 +595,7 @@ export default function VityCaseStudy() {
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-zinc-950 hover:bg-orange-600 text-white text-xs uppercase tracking-wider font-semibold transition-all rounded-sm shadow-sm"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               <span>OPEN VITY PROTOTYPE</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -606,7 +606,7 @@ export default function VityCaseStudy() {
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-white hover:bg-zinc-100 text-zinc-950 text-xs uppercase tracking-wider font-semibold transition-all rounded-sm shadow-xs border border-zinc-200"
-              style={{ fontFamily: "FunnelDisplay, sans-serif" }}
+              style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               <span>VIEW LIVE PRODUCT</span>
               <ArrowUpRight className="w-4 h-4 text-zinc-400" />
@@ -625,7 +625,7 @@ export default function VityCaseStudy() {
           {/* Top Bar */}
           <div className="flex items-center justify-between text-white w-full max-w-6xl mx-auto py-2">
             <div>
-              <p className="text-xs font-medium text-orange-400" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+              <p className="text-xs font-medium text-orange-400" style={{ fontFamily: "geistPixel, sans-serif" }}>
                 {galleryItems[activeLightbox].title}
               </p>
               <p className="text-[11px] text-zinc-400 hidden sm:block">
@@ -689,7 +689,7 @@ export default function VityCaseStudy() {
           </div>
 
           {/* Footer Caption */}
-          <div className="text-center py-2 text-xs text-zinc-500 font-light" style={{ fontFamily: "FunnelDisplay, sans-serif" }}>
+          <div className="text-center py-2 text-xs text-zinc-500 font-light" style={{ fontFamily: "geistPixel, sans-serif" }}>
             Press Esc or click outside to exit · Arrow keys to navigate
           </div>
         </div>,

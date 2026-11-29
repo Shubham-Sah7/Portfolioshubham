@@ -114,7 +114,7 @@ export default function HeroLetsConnect() {
           position: 'relative',
           zIndex: 100,
           flexShrink: 0,
-          fontFamily: 'FunnelDisplay, sans-serif',
+          fontFamily: 'geistPixel, sans-serif',
           background: copied ? '#111' : 'white',
           overflow: 'visible',
           WebkitTapHighlightColor: 'transparent',

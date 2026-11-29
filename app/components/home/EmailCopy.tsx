@@ -80,8 +80,8 @@ export default function EmailCopy() {
     <div
       className={`relative border cursor-pointer transition-all duration-500 group/card ${copied ? 'border-zinc-950' : 'border-zinc-300 hover:border-zinc-950'}`}
       style={{
-        fontFamily: 'FunnelDisplay, sans-serif',
-        background: copied ? '#111' : 'white',
+        fontFamily: 'geistPixel, sans-serif',
+        background: copied ? '#111' : '#FEFBF4',
         overflow: 'visible',
         WebkitTapHighlightColor: 'transparent',
       }}

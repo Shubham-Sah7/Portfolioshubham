@@ -87,7 +87,7 @@ function TestimonialCard({
           </span>
           <p
             className="text-sm text-zinc-400 leading-relaxed pl-5 transition-colors duration-500 group-hover/card:text-zinc-700 select-text cursor-text"
-            style={{ fontFamily: "FunnelDisplay, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
+            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
           >
             {t.quote}
           </p>
@@ -119,7 +119,7 @@ function TestimonialCard({
           />
           <div
             className="text-xs text-gray-400 select-text cursor-text"
-            style={{ fontFamily: "FunnelDisplay, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
+            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
           >
             {t.role}
           </div>
@@ -171,7 +171,7 @@ export default function Testimonials() {
             className="absolute inset-x-0 border-t border-gray-200"
             style={{ top: "50%" }}
           />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
             <span>
               <span style={{ fontFamily: "SatishCapsSans, sans-serif", fontSize: "1.5em" }}>F</span>
               <span style={{ fontFamily: "SatishSans, sans-serif" }}>ounders</span>

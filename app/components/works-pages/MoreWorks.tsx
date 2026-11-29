@@ -69,7 +69,7 @@ export default function MoreWorks({ current }: { current: string }) {
               </p>
               <p
                 className="text-[10px] uppercase tracking-widest text-gray-400 mt-0.5"
-                style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                style={{ fontFamily: 'geistPixel, sans-serif' }}
               >
                 {work.tags.join(' · ')}
               </p>

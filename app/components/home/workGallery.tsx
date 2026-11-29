@@ -141,7 +141,7 @@ export default function WorkGallery() {
             className="absolute inset-x-0 border-t border-gray-300"
             style={{ top: '50%' }}
           />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2 select-text cursor-text">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2 select-text cursor-text">
             <span>
               <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>S</span><span style={{ fontFamily: 'SatishSans, sans-serif' }}>elected</span>
             </span>
@@ -191,13 +191,13 @@ export default function WorkGallery() {
                   <div>
                     <p
                       className="text-xs sm:text-[13px] text-zinc-600 leading-relaxed font-light block select-text cursor-text"
-                      style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                      style={{ fontFamily: 'geistPixel, sans-serif' }}
                     >
                       {work.description}
                     </p>
                     <span
                       className="text-xs text-zinc-400 font-medium block mt-2 sm:mt-2.5 mb-4 select-text cursor-text"
-                      style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                      style={{ fontFamily: 'geistPixel, sans-serif' }}
                     >
                       {work.year}
                     </span>
@@ -219,7 +219,7 @@ export default function WorkGallery() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className={buttonClasses}
-                            style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                            style={{ fontFamily: 'geistPixel, sans-serif' }}
                           >
                             <span>{cta.label}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" height="12px" viewBox="0 -960 960 960" width="12px" fill="currentColor">
@@ -231,7 +231,7 @@ export default function WorkGallery() {
                             key={cta.label}
                             href={cta.href}
                             className={buttonClasses}
-                            style={{ fontFamily: 'FunnelDisplay, sans-serif' }}
+                            style={{ fontFamily: 'geistPixel, sans-serif' }}
                           >
                             <span>{cta.label}</span>
                             <svg xmlns="http://www.w3.org/2000/svg" height="12px" viewBox="0 -960 960 960" width="12px" fill="currentColor">

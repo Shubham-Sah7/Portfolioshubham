@@ -161,13 +161,13 @@ export default function FooterPlayground() {
   const cursor = tool === 'eraser' ? 'cursor-cell' : 'cursor-crosshair'
 
   return (
-    <div style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+    <div style={{ fontFamily: 'geistPixel, sans-serif' }}>
 
       {/* ── Section header */}
       <div className="px-6 md:px-10 pb-8 md:pb-10 overflow-hidden max-w-5xl mx-auto">
         <div className="relative flex items-center justify-center">
           <div className="absolute inset-x-0 border-t border-gray-300" style={{ top: '50%' }} />
-          <h2 className="relative bg-white px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
+          <h2 className="relative bg-[#FEFBF4] px-4 text-2xl md:text-3xl font-light text-black shrink-0 whitespace-nowrap flex items-baseline gap-2">
             <span>
               <span style={{ fontFamily: 'SatishCapsSans, sans-serif', fontSize: '1.5em' }}>F</span>
               <span style={{ fontFamily: 'SatishSans, sans-serif' }}>ooter</span>
@@ -179,13 +179,13 @@ export default function FooterPlayground() {
           </h2>
         </div>
         <div className="flex items-center justify-center gap-4 mt-4">
-          <p className="text-xs text-gray-400" style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+          <p className="text-xs text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             <span className="hidden md:inline">Draw, sketch, mess around — P / M / R / E tools · ⌘Z undo</span>
             <span className="md:hidden">Draw freely on the canvas</span>
           </p>
           <Link href="/lab/playground"
             className="text-xs text-gray-400 hover:text-gray-800 transition-colors duration-200 flex items-center gap-1 shrink-0"
-            style={{ fontFamily: 'FunnelDisplay, sans-serif' }}>
+            style={{ fontFamily: 'geistPixel, sans-serif' }}>
             Open full draw
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14M13 6l6 6-6 6"/>
