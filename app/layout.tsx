@@ -78,8 +78,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className} suppressHydrationWarning>
+    <html lang="en" className="bg-[#FEFBF4]">
+      <body className={`${inter.className} bg-[#FEFBF4] min-h-screen`} suppressHydrationWarning>
         <PostHogProvider>
           <script
             type="application/ld+json"
@@ -111,7 +111,7 @@ export default function RootLayout({
           <ScrollReset />
           <NavbarClient />
           <AmbientSound />
-          <main>
+          <main className="bg-[#FEFBF4]">
             {children}
             <Analytics />
           </main>

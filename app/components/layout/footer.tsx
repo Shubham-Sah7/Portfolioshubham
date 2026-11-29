@@ -24,7 +24,7 @@ export default function Footer() {
   if (pathname === '/lab/playground') return null
 
   return (
-    <footer className={`mt-16 relative overflow-hidden bg-[#FEFBF4] w-full${isUnpluggedPage ? ' md:hidden' : ''}`}>
+    <footer className={`mt-0 pt-16 relative overflow-hidden bg-[#FEFBF4] w-full${isUnpluggedPage ? ' md:hidden' : ''}`}>
       <div className="max-w-5xl mx-auto px-6 md:px-10">
 
         {/* Big name with interactive halftone particle effect */}

@@ -161,7 +161,7 @@ export default function FooterPlayground() {
   const cursor = tool === 'eraser' ? 'cursor-cell' : 'cursor-crosshair'
 
   return (
-    <div style={{ fontFamily: 'geistPixel, sans-serif' }}>
+    <div style={{ fontFamily: 'geistPixel, sans-serif' }} className="w-full bg-[#FEFBF4]">
 
       {/* ── Section header */}
       <div className="px-6 md:px-10 pb-8 md:pb-10 overflow-hidden max-w-5xl mx-auto">
@@ -195,7 +195,7 @@ export default function FooterPlayground() {
       </div>
 
       {/* ── Canvas container — full bleed ────────────────────────── */}
-      <div className="relative border-t border-gray-200 w-full" style={{ height: 560 }}>
+      <div className="relative border-t border-gray-200 w-full bg-[#FEFBF4]" style={{ height: 560 }}>
 
         {/* Toolbar — full-width scrollable on mobile, right-anchored on desktop */}
         <div className="absolute top-3 left-2 right-2 md:left-auto md:right-3 z-10">
