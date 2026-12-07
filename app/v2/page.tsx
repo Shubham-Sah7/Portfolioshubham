@@ -1,4 +1,6 @@
+import type { Metadata } from "next"
 import Image from "next/image"
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, buildPageMetadata } from "@/lib/seo"
 import Loader from "../components/layout/Loader"
 import WorkGallery from "../components/home/workGallery"
 import MouseColorBloom from "../components/home/MouseColorBloom"
@@ -10,6 +12,13 @@ import ProposalsGallery from "../components/home/proposalsGallery"
 import PageBranches from "../components/home/PageBranches"
 import LifeCarousel from "../components/home/LifeCarousel"
 import FooterPlayground from "../components/home/FooterPlayground"
+
+export const metadata: Metadata = buildPageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  noIndex: true,
+})
 
 export default function HomeV2() {
   return (

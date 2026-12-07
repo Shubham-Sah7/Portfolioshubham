@@ -1,11 +1,43 @@
 import type { Metadata } from 'next';
 import { VitySwitcherView } from '@/components/portfolio-switcher/vity-switcher-view';
+import { CaseStudyJsonLd } from '@/components/seo/structured-data';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Maximem Vity Case Study | Shubham Sah - Senior Product Designer",
-  description: "A shared memory layer that brings your context across the AI tools you use. UX architecture, consent models, and application ecosystem design.",
-};
+const title = "Maximem Vity Case Study | Shubham Sah — Senior Product Designer";
+const description =
+  "A shared memory layer that brings your context across ChatGPT, Claude, Gemini, and everyday AI workflows. UX architecture, consent models, and product ecosystem design.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title,
+  description,
+  path: "/works/vity",
+  type: "article",
+  keywords: [
+    "Maximem Vity Case Study",
+    "AI Memory Layer UX",
+    "AI Product Design Case Study",
+    "Shubham Sah",
+  ],
+  image: {
+    url: "/images/projects/vity-dashboard-2x.png",
+    width: 2880,
+    height: 1800,
+    alt: "Maximem Vity shared AI memory dashboard interface",
+  },
+});
 
 export default function VityPage() {
-  return <VitySwitcherView />;
+  return (
+    <>
+      <CaseStudyJsonLd
+        title="Maximem Vity — Shared AI Memory Case Study"
+        description={description}
+        path="/works/vity"
+        imagePath="/images/projects/vity-dashboard-2x.png"
+        category="AI Product Design"
+        datePublished="2026"
+      />
+      <VitySwitcherView />
+    </>
+  );
 }

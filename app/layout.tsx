@@ -5,6 +5,14 @@ import PostHogProvider from "./components/layout/PostHogProvider"
 import { ThemeProvider } from "@/components/theme-provider"
 import { PortfolioEditionProvider } from "@/components/portfolio-switcher/edition-provider"
 import { LayoutChrome } from "@/components/portfolio-switcher/layout-chrome"
+import { PROFILE } from "@/lib/portfolio-data"
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  SITE_URL,
+  TWITTER_HANDLE,
+} from "@/lib/seo"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -32,40 +40,45 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 })
 
-// Hardcoded to production domain - prevents Vercel preview URLs leaking into OG tags
-const siteUrl = 'https://shubhamsah.com'
-
-const title       = "Shubham Sah - Senior Product Designer"
-const description = "Senior Product Designer with 5+ years of experience designing AI, SaaS, Fintech, and Enterprise products. Building products from 0→1 and scaling experiences used by thousands."
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
 
-  title,
-  description,
-
-  // ── Canonical URL ────────────────────────────────────────────
-  alternates: {
-    canonical: siteUrl,
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
 
-  // ── Open Graph (LinkedIn, Slack, Discord, WhatsApp, Facebook) ─
+  // ── Open Graph (inherited fallback when a route has no custom OG metadata) ─
   openGraph: {
-    title,
-    description,
-    url: siteUrl,
-    siteName: "Shubham Sah",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: DEFAULT_TITLE,
+      },
+    ],
   },
 
   // ── Twitter / X Card ─────────────────────────────────────────
   twitter: {
     card: "summary_large_image",
-    title,
-    description,
-    creator: "@Shubhammcr7_",
-    site: "@Shubhammcr7_",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    creator: TWITTER_HANDLE,
+    site: TWITTER_HANDLE,
+    images: ["/opengraph-image.png"],
   },
 
   // ── Search engines ───────────────────────────────────────────
@@ -77,18 +90,23 @@ export const metadata: Metadata = {
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
+      "max-video-preview": -1,
     },
   },
 
   keywords: [
     "Product Designer",
     "Senior Product Designer",
+    "Design Engineer",
     "UI UX Designer",
     "AI Product Design",
     "SaaS Design",
     "Fintech Design",
+    "HealthTech UX",
     "Enterprise UX",
     "Design Systems",
+    "IIT Patna",
+    "Bengaluru Product Designer",
     "Shubham Sah",
   ],
 }
@@ -112,27 +130,58 @@ export default function RootLayout({
               dangerouslySetInnerHTML={{
                 __html: JSON.stringify({
                   "@context": "https://schema.org",
-                  "@type": "Person",
-                  "name": "Shubham Sah",
-                  "jobTitle": "Senior Product Designer",
-                  "url": "https://shubhamsah.com",
-                  "sameAs": [
-                    "https://www.linkedin.com/in/shubhamdesign/",
-                    "https://www.behance.net/shubhamsah2",
-                    "https://x.com/Shubhammcr7_",
-                    "https://github.com/Shubham-Sah7",
-                    "https://www.instagram.com/designseven07_/"
+                  "@graph": [
+                    {
+                      "@type": "Person",
+                      "@id": `${SITE_URL}/#person`,
+                      name: SITE_NAME,
+                      alternateName: PROFILE.socials.github.handle,
+                      jobTitle: "Senior Product Designer & Design Engineer",
+                      url: SITE_URL,
+                      image: `${SITE_URL}${PROFILE.portrait.src}`,
+                      email: `mailto:${PROFILE.email}`,
+                      address: {
+                        "@type": "PostalAddress",
+                        addressLocality: "Bengaluru",
+                        addressRegion: "Karnataka",
+                        addressCountry: "IN",
+                      },
+                      alumniOf: {
+                        "@type": "CollegeOrUniversity",
+                        name: "Indian Institute of Technology Patna",
+                        alternateName: "IIT Patna",
+                      },
+                      sameAs: [
+                        PROFILE.socials.linkedin.href,
+                        PROFILE.socials.behance.href,
+                        PROFILE.socials.twitter.href,
+                        PROFILE.socials.github.href,
+                        PROFILE.socials.instagram.href,
+                      ],
+                      description: DEFAULT_DESCRIPTION,
+                      knowsAbout: [
+                        "Product Design",
+                        "Design Engineering",
+                        "User Experience Design",
+                        "User Interface Design",
+                        "Design Systems",
+                        "AI Product Design",
+                        "SaaS Product Design",
+                        "Fintech UX",
+                        "HealthTech UX",
+                      ],
+                    },
+                    {
+                      "@type": "WebSite",
+                      "@id": `${SITE_URL}/#website`,
+                      url: SITE_URL,
+                      name: `${SITE_NAME} Portfolio`,
+                      description: DEFAULT_DESCRIPTION,
+                      inLanguage: "en",
+                      publisher: { "@id": `${SITE_URL}/#person` },
+                    },
                   ],
-                  "description": "Senior Product Designer specializing in AI, SaaS, Fintech, and Enterprise systems.",
-                  "knowsAbout": [
-                    "Product Design",
-                    "User Experience Design",
-                    "User Interface Design",
-                    "Design Systems",
-                    "AI Product Design",
-                    "Fintech SaaS Design"
-                  ]
-                })
+                }),
               }}
             />
             <PortfolioEditionProvider>

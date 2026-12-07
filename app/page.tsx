@@ -1,4 +1,12 @@
+import type { Metadata } from "next"
 import Image from "next/image"
+import { JsonLdScript } from "@/components/seo/structured-data"
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_URL,
+  buildPageMetadata,
+} from "@/lib/seo"
 import Loader from "./components/layout/Loader"
 import WorkGallery from "./components/home/workGallery"
 import EmailSection from "./components/home/EmailSection"
@@ -18,6 +26,12 @@ import { HomeSwitcherView } from "@/components/portfolio-switcher/home-switcher-
 interface HomeProps {
   searchParams: Promise<{ scroll?: string; edition?: string; portfolio?: string }>
 }
+
+export const metadata: Metadata = buildPageMetadata({
+  title: DEFAULT_TITLE,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+})
 
 const Plus = (_props?: any) => null
 
@@ -73,9 +87,54 @@ export default async function Home({ searchParams }: HomeProps) {
   )
 
   return (
-    <HomeSwitcherView
-      classicHome={classicHome}
-      initialQueryEdition={initialQueryEdition}
-    />
+    <>
+      <JsonLdScript
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/#profile`,
+          url: SITE_URL,
+          name: DEFAULT_TITLE,
+          description: DEFAULT_DESCRIPTION,
+          mainEntity: { "@id": `${SITE_URL}/#person` },
+          hasPart: [
+            {
+              "@type": "CreativeWork",
+              name: "Maximem Vity Case Study",
+              url: `${SITE_URL}/works/vity`,
+            },
+            {
+              "@type": "CreativeWork",
+              name: "Blume Health Case Study",
+              url: `${SITE_URL}/works/blumeHealth`,
+            },
+            {
+              "@type": "CreativeWork",
+              name: "Skill Radius Case Study",
+              url: `${SITE_URL}/works/skillRadius`,
+            },
+            {
+              "@type": "CreativeWork",
+              name: "SkinSage Case Study",
+              url: `${SITE_URL}/works/skinSage`,
+            },
+            {
+              "@type": "CreativeWork",
+              name: "Smart Nation Case Study",
+              url: `${SITE_URL}/works/smartNation`,
+            },
+            {
+              "@type": "CreativeWork",
+              name: "Abhiyantrik Website Case Study",
+              url: `${SITE_URL}/works/abhiyantrikWebsite`,
+            },
+          ],
+        }}
+      />
+      <HomeSwitcherView
+        classicHome={classicHome}
+        initialQueryEdition={initialQueryEdition}
+      />
+    </>
   )
 }

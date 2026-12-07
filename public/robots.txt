@@ -1,8 +1,14 @@
 User-agent: *
 Allow: /
-
-# Allow OG image crawler access explicitly
 Allow: /api/og
+Allow: /api/thumbnail
 Allow: /images/
 
-Sitemap: https://www.shubhamsah.com/sitemap.xml
+Disallow: /api/contact
+Disallow: /api/scores
+Disallow: /api/github/
+Disallow: /v1
+Disallow: /v2
+Disallow: /proposals/
+
+Sitemap: https://shubhamsah.com/sitemap.xml
