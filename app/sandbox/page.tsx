@@ -389,6 +389,21 @@ export default function SandboxPage() {
               </div>
               <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
             </Link>
+            <Link
+              href="/unplugged/table"
+              className="flex items-center justify-between gap-4 py-3.5 text-[14.5px] transition-colors hover:text-[var(--select)]"
+            >
+              <div>
+                <p className="font-medium text-foreground">
+                  Corner Table (Unplugged)
+                </p>
+                <p className="text-[13px] text-muted-foreground">
+                  Physical woodworking experiment: cut, assembled, and finished
+                  from scratch
+                </p>
+              </div>
+              <ArrowUpRight className="size-4 shrink-0 text-muted-foreground" />
+            </Link>
           </div>
         </section>
       </div>

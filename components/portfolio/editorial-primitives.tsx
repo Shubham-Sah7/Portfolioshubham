@@ -89,7 +89,7 @@ export function SectionHeading({
   rightSlot?: React.ReactNode
 }) {
   return (
-    <div className="mb-5 flex items-end justify-between gap-4">
+    <div className="mb-6 flex items-end justify-between gap-4 border-b border-border pb-3.5">
       <div className="flex items-center gap-3.5">
         {stamp ? (
           <PostageStamp

@@ -164,9 +164,9 @@ const DEFAULT_COLUMNS: RidgelineColumn[] = [
 ]
 
 const DEFAULT_SOCIALS: RidgelineSocial[] = [
-  { icon: "x", href: "https://x.com" },
-  { icon: "instagram", href: "https://instagram.com" },
-  { icon: "linkedin", href: "https://linkedin.com" },
+  { icon: "x", href: "https://x.com/Shubhammcr7_" },
+  { icon: "instagram", href: "https://www.instagram.com/designseven07_/" },
+  { icon: "linkedin", href: "https://www.linkedin.com/in/shubhamdesign/" },
 ]
 
 const SOCIAL_NAMES: RidgelineSocialNameMap = {

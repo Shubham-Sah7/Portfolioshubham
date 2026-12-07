@@ -82,9 +82,9 @@ export function GitHubActivitySection() {
       id="github-activity"
       className="mx-auto w-full max-w-[632px] px-6 pt-14 sm:pt-16"
     >
-      <div className="rounded-[12px] border border-border/75 bg-card/35">
-        {/* Top editorial serif header */}
-        <div className="flex items-baseline justify-between gap-4 px-4 pt-3.5 sm:px-5 sm:pt-4">
+      <div className="border-y border-dashed border-border sm:border-x">
+        {/* Top editorial serif header matching ramx.in dashed GitHub Activity band */}
+        <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-border px-4 py-3 sm:px-5 sm:py-3.5">
           <h2
             style={{ fontFamily: "var(--studio-serif), Georgia, serif" }}
             className="text-[30px] font-normal leading-[1.04] tracking-[-0.01em] text-foreground sm:text-[34px]"
@@ -103,7 +103,7 @@ export function GitHubActivitySection() {
         </div>
 
         {/* Monochrome contribution heatmap body */}
-        <div className="px-4 pb-4 pt-3 sm:px-5 sm:pb-5">
+        <div className="px-4 py-4 sm:px-5 sm:py-5">
           <div
             ref={scrollerRef}
             className="overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

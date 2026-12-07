@@ -5,7 +5,7 @@ import Image from "next/image"
 import { PROFILE } from "@/lib/portfolio-data"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 
-/** Maps current IST hour (0..24) onto our Day (0.0) → Dusk (0.5) → Night (1.0) rail */
+/** Maps current IST hour onto our 6:00 AM (0.0) .. 6:00 PM (1.0) rail */
 function getInitialSkyProgress(date: Date): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: PROFILE.timezone,
@@ -17,43 +17,52 @@ function getInitialSkyProgress(date: Date): number {
   const m = Number(parts.find((p) => p.type === "minute")?.value ?? 0)
   const hour = h + m / 60
 
-  if (hour >= 7 && hour <= 16) {
-    // Daytime span -> left-to-gold zone
-    return 0.08 + ((hour - 7) / 9) * 0.24
+  if (hour >= 6 && hour <= 18) {
+    return Number(((hour - 6) / 12).toFixed(3))
   }
-  if (hour > 16 && hour < 19.5) {
-    // Sunset / twilight span -> coral/violet middle
-    return 0.35 + ((hour - 16) / 3.5) * 0.35
+  // Evening/nighttime defaults cleanly to floodlit stadium (6 PM end)
+  return 0.96
+}
+
+/** Converts slider progress [0..1] linearly into 6:00 AM .. 6:00 PM clock string */
+function formatSkyClock(progress: number): {
+  clock: string
+  hour24: number
+} {
+  const clamped = Math.min(1, Math.max(0, progress))
+  const totalMinutes = Math.round(6 * 60 + clamped * 12 * 60)
+  const hour24 = Math.floor(totalMinutes / 60)
+  const minute = totalMinutes % 60
+  const period = hour24 >= 12 ? "PM" : "AM"
+  const hour12 = hour24 % 12 === 0 ? 12 : hour24 % 12
+  return {
+    clock: `${hour12}:${String(minute).padStart(2, "0")} ${period}`,
+    hour24: hour24 + minute / 60,
   }
-  if (hour >= 5 && hour < 7) {
-    // Dawn transition -> coral back toward day
-    return 0.65 - ((hour - 5) / 2) * 0.45
-  }
-  // Nighttime -> right indigo zone
-  return 0.88
 }
 
 function getSkyPhase(progress: number): {
   label: string
-  timeHint: string
+  clock: string
   isNight: boolean
 } {
-  if (progress < 0.34) {
-    return { label: "Day", timeHint: "Daytime pitch", isNight: false }
+  const { clock } = formatSkyClock(progress)
+  if (progress < 0.25) {
+    return { label: "Morning pitch", clock, isNight: false }
   }
   if (progress < 0.56) {
-    return { label: "Golden hour", timeHint: "Golden hour", isNight: false }
+    return { label: "Daylight", clock, isNight: false }
   }
-  if (progress < 0.72) {
-    return { label: "Dusk", timeHint: "Twilight", isNight: true }
+  if (progress < 0.78) {
+    return { label: "Golden hour", clock, isNight: false }
   }
-  return { label: "Night", timeHint: "Floodlit night", isNight: true }
+  return { label: "Floodlights", clock, isNight: true }
 }
 
 // Star locations matching upper sky band above treeline (normalized)
 const TWINKLE_STARS = [
   { x: 0.24, y: 0.14, phase: 0.2, r: 1.5 },
-  { x: 0.28, y: 0.20, phase: 1.4, r: 1.1 },
+  { x: 0.28, y: 0.2, phase: 1.4, r: 1.1 },
   { x: 0.31, y: 0.12, phase: 2.3, r: 1.3 },
   { x: 0.41, y: 0.15, phase: 3.1, r: 1.2 },
   { x: 0.48, y: 0.12, phase: 0.8, r: 1.4 },
@@ -65,20 +74,29 @@ const TWINKLE_STARS = [
 ]
 
 export function SkySceneDither() {
-  const [progress, setProgress] = React.useState<number>(0.88)
+  const [progress, setProgress] = React.useState<number>(0.96)
+  const [manualOverride, setManualOverride] = React.useState(false)
+  const manualOverrideRef = React.useRef(false)
   const railRef = React.useRef<HTMLDivElement>(null)
   const fxCanvasRef = React.useRef<HTMLCanvasElement>(null)
   const draggingRef = React.useRef(false)
 
-  // Initialize from current IST time on mount
+  // Initialize from current IST time on mount and keep synced only when not manually overridden
   React.useEffect(() => {
     setProgress(getInitialSkyProgress(new Date()))
+    const id = setInterval(() => {
+      if (!manualOverrideRef.current && !draggingRef.current) {
+        setProgress(getInitialSkyProgress(new Date()))
+      }
+    }, 15000)
+    return () => clearInterval(id)
   }, [])
 
-  // Compute Day vs Night blend curves
-  // Day visible smoothly until ~0.72; Night emerges smoothly from ~0.34..0.76
-  const nightMix = Math.min(1, Math.max(0, (progress - 0.32) / 0.42))
-  const duskGlow = Math.sin(Math.min(1, Math.max(0, (progress - 0.26) / 0.48)) * Math.PI)
+  // Blend daylight -> sunset glow -> floodlit night pitch smoothly from 6 AM to 6 PM
+  const nightMix = Math.min(1, Math.max(0, (progress - 0.52) / 0.36))
+  const duskGlow = Math.sin(
+    Math.min(1, Math.max(0, (progress - 0.42) / 0.44)) * Math.PI
+  )
 
   // Subtle living canvas overlay: floodlight glow & twinkling stars at dusk/night
   React.useEffect(() => {
@@ -118,8 +136,14 @@ export function SkySceneDither() {
             tower.y,
             56 * tower.p
           )
-          grad.addColorStop(0, `rgba(255, 232, 165, ${(floodOpacity * 1.15).toFixed(3)})`)
-          grad.addColorStop(0.45, `rgba(255, 196, 95, ${(floodOpacity * 0.45).toFixed(3)})`)
+          grad.addColorStop(
+            0,
+            `rgba(255, 232, 165, ${(floodOpacity * 1.15).toFixed(3)})`
+          )
+          grad.addColorStop(
+            0.45,
+            `rgba(255, 196, 95, ${(floodOpacity * 0.45).toFixed(3)})`
+          )
           grad.addColorStop(1, "rgba(255, 180, 80, 0)")
           ctx.fillStyle = grad
           ctx.fillRect(tower.x - 64, tower.y - 64, 128, 128)
@@ -129,7 +153,8 @@ export function SkySceneDither() {
         const starStrength = Math.max(0, (nightMix - 0.35) / 0.65)
         if (starStrength > 0) {
           for (const st of TWINKLE_STARS) {
-            const twinkle = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.4 + st.phase))
+            const twinkle =
+              0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.4 + st.phase))
             const alpha = (starStrength * twinkle * 0.75).toFixed(3)
             ctx.fillStyle = `rgba(255, 250, 232, ${alpha})`
             const sz = st.r * 2
@@ -153,6 +178,8 @@ export function SkySceneDither() {
     const rect = rail.getBoundingClientRect()
     const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width))
     const next = Number(ratio.toFixed(3))
+    manualOverrideRef.current = true
+    setManualOverride(true)
     setProgress((prev) => {
       if (Math.abs(next - prev) >= 0.025) {
         playInterfaceSound("tick")
@@ -220,35 +247,37 @@ export function SkySceneDither() {
         />
       </div>
 
-      {/* Interactive Day → Dusk → Night Scrubber Dial */}
-      <div className="mt-2.5 flex w-full max-w-[340px] items-center gap-3 px-2 select-none">
+      {/* Interactive 6 AM → 6 PM Scrubber Dial */}
+      <div className="mt-2.5 flex w-full max-w-[360px] items-center gap-3 px-2 select-none">
         <button
           type="button"
           data-sound-custom
           onClick={() => {
             playInterfaceSound("toggle")
-            setProgress(0.12)
+            manualOverrideRef.current = true
+            setManualOverride(true)
+            setProgress(0)
           }}
-          title="Jump to Daytime pitch"
-          className={`cursor-pointer font-mono text-[11px] transition-colors ${
+          title="Jump to 6:00 AM Daylight pitch"
+          className={`shrink-0 cursor-pointer whitespace-nowrap font-mono text-[11px] transition-colors ${
             !phase.isNight
               ? "text-foreground"
               : "text-muted-foreground/70 hover:text-foreground"
           }`}
         >
-          दिन
+          6 AM
         </button>
 
         <div
           ref={railRef}
           role="slider"
           tabIndex={0}
-          aria-label="Time of day in the football pitch scene, day to night"
+          aria-label="Time of day in the football pitch scene, 6 AM to 6 PM"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
-          aria-valuetext={`${phase.timeHint} (${phase.label})`}
-          title={`${phase.timeHint}: drag or click to switch Day ↔ Night`}
+          aria-valuetext={`${phase.clock}, ${phase.label}`}
+          title={`${phase.clock}: drag or click to scrub 6 AM to 6 PM`}
           onPointerDown={(e) => {
             draggingRef.current = true
             e.currentTarget.setPointerCapture(e.pointerId)
@@ -265,26 +294,29 @@ export function SkySceneDither() {
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") {
               playInterfaceSound("tick")
-              setProgress((p) => Math.min(1, p + 0.05))
+              manualOverrideRef.current = true
+              setManualOverride(true)
+              setProgress((p) => Number(Math.min(1, p + 0.04).toFixed(3)))
             }
             if (e.key === "ArrowLeft") {
               playInterfaceSound("tick")
-              setProgress((p) => Math.max(0, p - 0.05))
+              manualOverrideRef.current = true
+              setManualOverride(true)
+              setProgress((p) => Number(Math.max(0, p - 0.04).toFixed(3)))
             }
           }}
           className="relative h-8 flex-1 cursor-ew-resize touch-none outline-none focus-visible:ring-1 focus-visible:ring-foreground/40"
         >
-          {/* Colored sky-spectrum tick rail matching Day → Sunset → Night */}
+          {/* Colored sky-spectrum tick rail matching 6 AM → Golden Hour → 6 PM */}
           <div className="sky-rail absolute inset-x-0 top-1/2 h-3 -translate-y-1/2" />
 
-          {/* Perforated stamp scrubber thumb */}
+          {/* Clean sun/moon pill scrubber thumb */}
           <span
-            className="stamp-control pointer-events-none absolute top-1/2 flex h-7 w-[22px] -translate-x-1/2 -translate-y-1/2 items-center justify-center p-[2.5px] transition-[left] duration-75 ease-out"
+            className="pointer-events-none absolute top-1/2 flex h-6 w-[20px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[6px] border border-border/90 bg-card p-[2px] shadow-sm transition-[left] duration-75 ease-out"
             style={{ left: `${pct}%` }}
           >
-            <span className="stamp-paper absolute inset-0" />
             <span
-              className={`stamp-arch relative z-10 flex size-full items-center justify-center ${
+              className={`flex size-full items-center justify-center rounded-[4px] ${
                 phase.isNight
                   ? "bg-[#221d48] text-[#fff6d6]"
                   : "bg-[#f4a236] text-[#fffdf5]"
@@ -308,17 +340,45 @@ export function SkySceneDither() {
           data-sound-custom
           onClick={() => {
             playInterfaceSound("toggle")
-            setProgress(0.88)
+            manualOverrideRef.current = true
+            setManualOverride(true)
+            setProgress(1)
           }}
-          title="Jump to Floodlit Night pitch"
-          className={`cursor-pointer font-mono text-[11px] transition-colors ${
+          title="Jump to 6:00 PM Floodlit pitch"
+          className={`shrink-0 cursor-pointer whitespace-nowrap font-mono text-[11px] transition-colors ${
             phase.isNight
               ? "text-foreground"
               : "text-muted-foreground/70 hover:text-foreground"
           }`}
         >
-          रात
+          6 PM
         </button>
+      </div>
+
+      {/* Live updating pitch clock readout */}
+      <div className="mt-1 flex items-center gap-2 font-mono text-[10.5px] tracking-[0.04em] text-muted-foreground">
+        <span data-sky-clock className="tabular-nums text-foreground/85">
+          {phase.clock}
+        </span>
+        <span aria-hidden="true" className="opacity-45">
+          ·
+        </span>
+        <span>{phase.label}</span>
+        {manualOverride ? (
+          <button
+            type="button"
+            data-sound-custom
+            onClick={() => {
+              playInterfaceSound("toggle")
+              manualOverrideRef.current = false
+              setManualOverride(false)
+              setProgress(getInitialSkyProgress(new Date()))
+            }}
+            className="ml-1 cursor-pointer underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
+          >
+            Sync
+          </button>
+        ) : null}
       </div>
     </div>
   )

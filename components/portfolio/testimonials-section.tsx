@@ -24,7 +24,7 @@ export function TestimonialsSection() {
         }
       />
 
-      <div className="divide-y divide-border/55">
+      <div className="divide-y divide-border border-b border-border">
         {TESTIMONIALS.map((item) => (
           <figure key={item.name} className="py-6 first:pt-2">
             <div className="flex items-start gap-4">

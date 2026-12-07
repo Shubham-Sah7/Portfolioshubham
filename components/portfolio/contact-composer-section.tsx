@@ -101,6 +101,24 @@ function BehanceMarkIcon() {
   )
 }
 
+function InstagramMarkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-[13px]" fill="none" aria-hidden="true">
+      <rect
+        x="3"
+        y="3"
+        width="18"
+        height="18"
+        rx="5"
+        stroke="currentColor"
+        strokeWidth="1.55"
+      />
+      <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.55" />
+      <circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function ContactComposerSection() {
   const { copied, copy } = useCopyEmail(PROFILE.email)
   const [message, setMessage] = React.useState("")
@@ -207,6 +225,11 @@ export function ContactComposerSection() {
       label: "Behance",
       href: PROFILE.socials.behance.href,
       icon: <BehanceMarkIcon />,
+    },
+    {
+      label: "Instagram",
+      href: PROFILE.socials.instagram.href,
+      icon: <InstagramMarkIcon />,
     },
   ]
 

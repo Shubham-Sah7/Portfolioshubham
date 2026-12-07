@@ -69,7 +69,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="rise mx-auto w-full max-w-[632px] px-6 pt-12 sm:pt-20">
-        <div className="flex items-start justify-between gap-4 pb-2 sm:pb-3">
+        <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
           <div className="min-w-0">
             <Link
               href="/?edition=studio"

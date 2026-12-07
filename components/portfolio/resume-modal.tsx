@@ -69,7 +69,20 @@ export function ResumeModal({
               {PROFILE.resumeHeadline}
             </p>
             <p className="mt-2 font-mono text-[11.5px] text-muted-foreground">
-              {PROFILE.location} · {PROFILE.email} · {PROFILE.phone}
+              {PROFILE.location} ·{" "}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
+              >
+                {PROFILE.email}
+              </a>{" "}
+              ·{" "}
+              <a
+                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+                className="underline decoration-border underline-offset-2 transition-colors hover:text-foreground"
+              >
+                {PROFILE.phone}
+              </a>
             </p>
           </div>
           <div className="flex items-center gap-2">

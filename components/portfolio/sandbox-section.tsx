@@ -413,7 +413,7 @@ export function SandboxSection() {
         <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.09em] text-muted-foreground">
           Design Proposals &amp; Explorations
         </p>
-        <div className="divide-y divide-border/55">
+        <div className="divide-y divide-border border-y border-border">
           {DESIGN_PROPOSALS.map((proposal) => (
             <a
               key={proposal.title}

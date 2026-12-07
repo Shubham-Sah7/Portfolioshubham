@@ -32,12 +32,14 @@ function getIstTelemetry(date: Date): {
     timeZone: PROFILE.timezone,
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hour12: false,
   }).formatToParts(date)
 
   const hour = Number(parts.find((p) => p.type === "hour")?.value ?? "12")
   const minute = parts.find((p) => p.type === "minute")?.value ?? "00"
-  const clock = `${String(hour).padStart(2, "0")}:${minute} IST`
+  const second = parts.find((p) => p.type === "second")?.value ?? "00"
+  const clock = `${String(hour).padStart(2, "0")}:${minute}:${second} IST`
 
   if (hour >= 9 && hour < 22) {
     return { clock, status: "Building in BLR", active: true }
@@ -93,7 +95,7 @@ export function IntroSection() {
   React.useEffect(() => {
     const update = () => setTelemetry(getIstTelemetry(new Date()))
     update()
-    const id = setInterval(update, 30000)
+    const id = setInterval(update, 1000)
     return () => clearInterval(id)
   }, [])
 
@@ -207,7 +209,13 @@ export function IntroSection() {
               <span aria-hidden="true" className="opacity-45">
                 ·
               </span>
-              <span className="tabular-nums">{telemetry.clock}</span>
+              <span
+                data-live-ist-clock
+                suppressHydrationWarning
+                className="tabular-nums"
+              >
+                {telemetry.clock}
+              </span>
             </p>
           </div>
         </div>
@@ -306,6 +314,15 @@ export function IntroSection() {
             className="inline-flex items-center gap-0.5 transition-colors hover:text-foreground"
           >
             <span>LinkedIn</span>
+            <ArrowUpRight className="size-3 opacity-60" />
+          </a>
+          <a
+            href={PROFILE.socials.behance.href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-0.5 transition-colors hover:text-foreground"
+          >
+            <span>Behance</span>
             <ArrowUpRight className="size-3 opacity-60" />
           </a>
           <a

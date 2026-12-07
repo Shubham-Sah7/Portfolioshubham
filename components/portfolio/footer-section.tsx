@@ -7,7 +7,6 @@ import {
   useCopyEmail,
   useInterfaceSoundSetting,
 } from "@/components/portfolio/editorial-primitives"
-import { PostageStamp } from "@/components/portfolio/postage-stamp"
 import { PROFILE } from "@/lib/portfolio-data"
 
 export function FooterSection() {
@@ -26,6 +25,11 @@ export function FooterSection() {
       href: PROFILE.socials.behance.href,
     },
     {
+      label: PROFILE.socials.instagram.label,
+      value: PROFILE.socials.instagram.handle,
+      href: PROFILE.socials.instagram.href,
+    },
+    {
       label: PROFILE.socials.twitter.label,
       value: PROFILE.socials.twitter.handle,
       href: PROFILE.socials.twitter.href,
@@ -38,14 +42,13 @@ export function FooterSection() {
   ]
 
   return (
-    <footer className="mx-auto w-full max-w-[632px] px-6 pb-24 pt-12 sm:pb-28 sm:pt-14">
-      <div>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-8 gap-y-6">
-          <div className="min-w-0 max-w-[340px]">
+    <footer className="mx-auto w-full max-w-[632px] px-6 pb-24 pt-16 sm:pb-28 sm:pt-20">
+      <div className="border-t border-border pt-8">
+        <div className="w-full">
             <button
               type="button"
               onClick={copy}
-              className="group/row flex h-10 w-full cursor-pointer items-center justify-between gap-4 border-b border-border/55 text-left text-[14.5px] transition-colors"
+              className="group/row flex h-11 w-full cursor-pointer items-center justify-between gap-4 border-b border-border text-left text-[14.5px] transition-colors"
             >
               <span className="text-muted-foreground">Email</span>
               <span className="inline-flex items-center gap-1.5 font-mono text-[13px] text-foreground transition-colors duration-150 group-hover/row:text-[var(--select)]">
@@ -64,7 +67,7 @@ export function FooterSection() {
                 href={row.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group/row flex h-10 w-full items-center justify-between gap-4 border-b border-border/55 last:border-b-0 text-[14.5px] transition-colors"
+                className="group/row flex h-11 w-full items-center justify-between gap-4 border-b border-border text-[14.5px] transition-colors"
               >
                 <span className="text-muted-foreground">{row.label}</span>
                 <span className="inline-flex items-center gap-1 text-foreground transition-colors duration-150 group-hover/row:text-[var(--select)]">
@@ -73,15 +76,6 @@ export function FooterSection() {
                 </span>
               </a>
             ))}
-          </div>
-
-          <div className="flex justify-end pt-1">
-            <PostageStamp
-              variant="mark"
-              size="footer"
-              className="mark-stamp"
-            />
-          </div>
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted-foreground">

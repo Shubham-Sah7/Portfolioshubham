@@ -101,7 +101,7 @@ export function CareerSection() {
                 </p>
               </div>
 
-              <div className="flex items-start gap-2.5 pt-2">
+              <div className="flex items-start gap-2.5 border-t border-border/70 pt-3">
                 <RailLotus index={entryIdx} />
                 <div className="min-w-0">
                   <p className="text-[13.5px] font-medium text-foreground">
@@ -140,7 +140,7 @@ export function CareerSection() {
         <p className="mb-2 font-mono text-[10.5px] uppercase tracking-[0.09em] text-muted-foreground">
           Education &amp; Community
         </p>
-        <div className="divide-y divide-border/55">
+        <div className="divide-y divide-border border-y border-border">
           {EDUCATION_AND_COMMUNITY.map((item) => (
             <div
               key={item.title}

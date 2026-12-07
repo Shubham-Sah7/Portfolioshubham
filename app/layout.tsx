@@ -119,7 +119,9 @@ export default function RootLayout({
                   "sameAs": [
                     "https://www.linkedin.com/in/shubhamdesign/",
                     "https://www.behance.net/shubhamsah2",
-                    "https://twitter.com/Shubhammcr7_"
+                    "https://x.com/Shubhammcr7_",
+                    "https://github.com/Shubham-Sah7",
+                    "https://www.instagram.com/designseven07_/"
                   ],
                   "description": "Senior Product Designer specializing in AI, SaaS, Fintech, and Enterprise systems.",
                   "knowsAbout": [

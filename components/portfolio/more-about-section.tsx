@@ -90,7 +90,7 @@ export function MoreAboutSection() {
 
       {view === "index" ? (
         <div className="relative">
-          <ul className="divide-y divide-border/55">
+          <ul className="divide-y divide-border border-b border-border">
             {MORE_ABOUT_ME.map((item, idx) => (
               <li key={item.title}>
                 <button
