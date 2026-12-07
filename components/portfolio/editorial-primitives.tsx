@@ -574,7 +574,7 @@ export function CopyNotice({
     <div
       role="status"
       aria-live="polite"
-      className="studio-toast-in pointer-events-none fixed bottom-5 right-5 z-[10040] flex items-center gap-2.5 rounded-[8px] border border-border bg-card px-3.5 py-2.5 text-[13px] text-foreground shadow-sm"
+      className="studio-toast-in pointer-events-none fixed bottom-[74px] right-4 z-[10040] flex items-center gap-2.5 rounded-[8px] border border-border bg-card px-3.5 py-2.5 text-[13px] text-foreground shadow-sm sm:bottom-[78px] sm:right-6"
     >
       <Check className="size-3.5 text-emerald-600 dark:text-emerald-400" />
       <span className="font-mono text-[12px]">Copied {email}</span>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import Link from 'next/link'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { playInterfaceSound } from '@/lib/interface-sounds'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -64,24 +65,28 @@ export default function FooterPlayground() {
 
   const undo = useCallback(() => {
     if (hIdx <= 0) return
+    playInterfaceSound('paperBrush')
     ctx()?.putImageData(hist[hIdx - 1], 0, 0)
     setHIdx(i => i - 1)
   }, [hist, hIdx])
 
   const redo = useCallback(() => {
     if (hIdx >= hist.length - 1) return
+    playInterfaceSound('paperBrush')
     ctx()?.putImageData(hist[hIdx + 1], 0, 0)
     setHIdx(i => i + 1)
   }, [hist, hIdx])
 
   const clear = useCallback(() => {
     const c = canvasRef.current, g = ctx(); if (!c || !g) return
+    playInterfaceSound('paperBrush')
     g.clearRect(0, 0, c.clientWidth, c.clientHeight)
     push()
   }, [push])
 
   const download = () => {
     const c = canvasRef.current; if (!c) return
+    playInterfaceSound('brassChime')
     const t = document.createElement('canvas')
     t.width = c.width; t.height = c.height
     const x = t.getContext('2d')!
@@ -120,6 +125,7 @@ export default function FooterPlayground() {
     e.preventDefault()
     const g = ctx(), c = canvasRef.current!; if (!g) return
     drawing.current = true
+    playInterfaceSound(tool === 'eraser' ? 'paperBrush' : 'paperStroke')
     const p = pos(e)
     startPos.current = p
     snapshot.current = g.getImageData(0, 0, c.width, c.height)
@@ -204,7 +210,14 @@ export default function FooterPlayground() {
 
             {/* Tools */}
             {(['pen', 'marker', 'rect', 'eraser'] as Tool[]).map(t => (
-              <button key={t} onClick={() => setTool(t)} title={t}
+              <button
+                key={t}
+                data-sound-custom
+                onClick={() => {
+                  playInterfaceSound('toggle')
+                  setTool(t)
+                }}
+                title={t}
                 className={`w-8 h-8 flex items-center justify-center rounded-xl transition-all shrink-0 ${tool === t ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
                 {t === 'pen'    && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>}
                 {t === 'marker' && <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.48 1.02 3.5 1.02 2.2 0 3-1.8 3-3.04 0-1.67-1.33-3.02-1.5-3.02z"/></svg>}
@@ -217,7 +230,13 @@ export default function FooterPlayground() {
 
             {/* Sizes */}
             {SIZES.map(s => (
-              <button key={s} onClick={() => setSize(s)}
+              <button
+                key={s}
+                data-sound-custom
+                onClick={() => {
+                  playInterfaceSound('tick')
+                  setSize(s)
+                }}
                 className={`w-8 h-8 flex items-center justify-center rounded-xl transition-all shrink-0 ${size === s ? 'bg-gray-100 ring-1 ring-gray-300' : 'hover:bg-gray-50'}`}>
                 <div className="rounded-full bg-gray-900" style={{ width: Math.min(s * 2.4, 18), height: Math.min(s * 2.4, 18) }} />
               </button>
@@ -227,7 +246,13 @@ export default function FooterPlayground() {
 
             {/* Colors */}
             {COLORS.map(c => (
-              <button key={c} onClick={() => setColor(c)}
+              <button
+                key={c}
+                data-sound-custom
+                onClick={() => {
+                  playInterfaceSound('tick')
+                  setColor(c)
+                }}
                 className={`rounded-full transition-all hover:scale-110 shrink-0 ${color === c ? 'ring-2 ring-offset-1 ring-gray-400 scale-110' : ''}`}
                 style={{ width: 22, height: 22, background: c }} />
             ))}
@@ -257,32 +282,38 @@ export default function FooterPlayground() {
         {/* Bottom controls */}
         <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10">
           <div className="flex items-center gap-0.5 bg-white/95 backdrop-blur border border-gray-200 shadow-md rounded-2xl px-2.5 py-2">
-            <button onClick={() => setGrid(g => !g)} title="Toggle grid"
+            <button
+              data-sound-custom
+              onClick={() => {
+                playInterfaceSound('toggle')
+                setGrid(g => !g)
+              }}
+              title="Toggle grid"
               className={`w-8 h-8 flex items-center justify-center rounded-xl transition-all ${grid ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
                 <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
                 <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
               </svg>
             </button>
-            <button onClick={undo} disabled={hIdx <= 0} title="Undo ⌘Z"
+            <button data-sound-custom onClick={undo} disabled={hIdx <= 0} title="Undo ⌘Z"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-all">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
               </svg>
             </button>
-            <button onClick={redo} disabled={hIdx >= hist.length - 1} title="Redo"
+            <button data-sound-custom onClick={redo} disabled={hIdx >= hist.length - 1} title="Redo"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-all">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
               </svg>
             </button>
-            <button onClick={clear} title="Clear"
+            <button data-sound-custom onClick={clear} title="Clear"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
               </svg>
             </button>
-            <button onClick={download} title="Download PNG"
+            <button data-sound-custom onClick={download} title="Download PNG"
               className="w-8 h-8 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 3v13"/><path d="m8 12 4 4 4-4"/><path d="M4 19h16"/>

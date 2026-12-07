@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from 'react'
+import { playInterfaceSound } from '@/lib/interface-sounds'
 
 const EMAIL = 'sahshubham953@gmail.com'
 
@@ -71,6 +72,7 @@ export default function EmailCopy() {
     if (e) {
       e.stopPropagation()
     }
+    playInterfaceSound('brassChime')
     await copyToClipboard()
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
@@ -78,6 +80,8 @@ export default function EmailCopy() {
 
   return (
     <div
+      data-sound-custom
+      data-sound-hover
       className={`relative border cursor-pointer transition-all duration-500 group/card ${copied ? 'border-zinc-950' : 'border-zinc-300 hover:border-zinc-950'}`}
       style={{
         fontFamily: 'geistPixel, sans-serif',
@@ -99,6 +103,7 @@ export default function EmailCopy() {
         </span>
         <button
           type="button"
+          data-sound-custom
           aria-label="Copy email"
           onClick={handleCopy}
           title="Copy email to clipboard"

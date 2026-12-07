@@ -90,6 +90,7 @@ export default function ProposalsGallery() {
         {proposals.map((item) => (
           <div
             key={item.num}
+            data-sound-hover
             className="group relative border border-gray-200 bg-white hover:border-gray-400 transition-colors duration-300 h-full"
           >
             <Plus h="left" v="top" />

@@ -8,6 +8,7 @@ import SmoothScroll from "@/app/components/layout/SmoothScroll"
 import ScrollReset from "@/app/components/layout/ScrollReset"
 import Footer from "@/app/components/layout/footer"
 import AmbientSound from "@/app/components/layout/AmbientSound"
+import { ClassicSoundEngine } from "@/app/components/layout/ClassicSoundEngine"
 import { usePortfolioEdition } from "@/components/portfolio-switcher/edition-provider"
 import { PortfolioSwitcher } from "@/components/portfolio-switcher/portfolio-switcher"
 import { RonaldoCompanion } from "@/components/portfolio/ronaldo-companion"
@@ -36,6 +37,7 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
       </main>
 
       {isClassic ? <Footer /> : null}
+      {isClassic ? <ClassicSoundEngine /> : null}
       {!isClassic ? <StudioSoundEngine /> : null}
       {!isClassic ? <RonaldoCompanion /> : null}
       <PortfolioSwitcher />

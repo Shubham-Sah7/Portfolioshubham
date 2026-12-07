@@ -65,6 +65,7 @@ function TestimonialCard({
   return (
     <div
       ref={(el) => { (cardRef as React.MutableRefObject<HTMLDivElement | null>).current = el; onRef(el) }}
+      data-sound-hover
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className="relative border border-zinc-200 p-6 md:p-8 flex flex-col justify-between h-full bg-transparent

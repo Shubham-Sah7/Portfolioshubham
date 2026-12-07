@@ -1,16 +1,21 @@
 "use client"
 
+import { playInterfaceSound } from '@/lib/interface-sounds'
+
 const Plus = (_props?: any) => null
 
 export default function LetsConnect() {
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault()
+    playInterfaceSound('stonePress')
     window.open('https://mail.google.com/mail/?view=cm&fs=1&to=sahshubham953@gmail.com', '_blank')
   }
 
   return (
     <a
       href="https://mail.google.com/mail/?view=cm&fs=1&to=sahshubham953@gmail.com"
+      data-sound-custom
+      data-sound-hover
       onClick={handleClick}
       target="_blank"
       rel="noopener noreferrer"

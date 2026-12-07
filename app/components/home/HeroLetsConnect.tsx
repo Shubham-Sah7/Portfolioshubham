@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
+import { playInterfaceSound } from '@/lib/interface-sounds'
 
 const EMAIL = 'sahshubham953@gmail.com'
 
@@ -46,6 +47,7 @@ export default function HeroLetsConnect() {
 
   const handleCopy = async (e?: React.MouseEvent) => {
     if (e) e.stopPropagation()
+    playInterfaceSound('brassChime')
     // 1. Synchronously execute textarea copy while user click event is fresh in the browser event loop
     try {
       const el = document.createElement('textarea')
@@ -109,6 +111,8 @@ export default function HeroLetsConnect() {
 
       {/* Email copy widget — always on top, always interactive */}
       <div
+        data-sound-custom
+        data-sound-hover
         className={`relative border cursor-pointer transition-all duration-500 group/card ${copied ? 'border-zinc-950' : 'border-zinc-300 hover:border-zinc-950'}`}
         style={{
           position: 'relative',
@@ -133,6 +137,7 @@ export default function HeroLetsConnect() {
           <span className="pl-4 pr-2 py-2 text-xs text-gray-500 select-all cursor-text whitespace-nowrap">{EMAIL}</span>
           <button
             type="button"
+            data-sound-custom
             aria-label="Copy email"
             title="Copy email to clipboard"
             className="pl-2 pr-4 py-2 shrink-0 flex items-center justify-center outline-none cursor-pointer text-gray-400 hover:text-zinc-950 active:scale-90 transition-all"

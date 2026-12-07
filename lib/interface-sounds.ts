@@ -11,6 +11,14 @@ export type InterfaceSoundPreset =
   | "droplet"
   | "whisper"
   | "bloom"
+  | "parchmentTap"
+  | "stonePress"
+  | "paperBrush"
+  | "paperStroke"
+  | "brassChime"
+  | "creationSpark"
+  | "modalOpen"
+  | "modalClose"
 
 interface ToneLayer {
   kind: "tone"
@@ -295,6 +303,217 @@ const SOUND_PRESETS: Record<InterfaceSoundPreset, SoundSpec> = {
       },
     ],
     shimmer: { delay: 0.15, feedback: 0.2, wet: 0.12, lowpass: 2500 },
+  },
+  // ── Classic Edition Acoustic / Parchment / Brass Presets ───────────
+  parchmentTap: {
+    masterGain: 0.4,
+    minIntervalMs: 48,
+    layers: [
+      {
+        kind: "noise",
+        filterType: "bandpass",
+        filterFrequency: 1120,
+        filterQ: 1.2,
+        attack: 0.001,
+        decay: 0.018,
+        peak: 0.1,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 340,
+        glideTo: 220,
+        glideTime: 0.024,
+        attack: 0.001,
+        decay: 0.026,
+        peak: 0.024,
+      },
+    ],
+  },
+  stonePress: {
+    masterGain: 0.44,
+    minIntervalMs: 55,
+    layers: [
+      {
+        kind: "noise",
+        filterType: "bandpass",
+        filterFrequency: 1550,
+        filterQ: 1.5,
+        attack: 0.001,
+        decay: 0.018,
+        peak: 0.12,
+      },
+      {
+        kind: "tone",
+        waveform: "triangle",
+        frequency: 230,
+        glideTo: 135,
+        glideTime: 0.028,
+        attack: 0.001,
+        decay: 0.028,
+        peak: 0.028,
+      },
+    ],
+  },
+  paperBrush: {
+    masterGain: 0.36,
+    minIntervalMs: 220,
+    layers: [
+      {
+        kind: "noise",
+        filterType: "bandpass",
+        filterFrequency: 1650,
+        filterQ: 0.65,
+        attack: 0.026,
+        decay: 0.12,
+        peak: 0.042,
+      },
+      {
+        kind: "noise",
+        filterType: "lowpass",
+        filterFrequency: 820,
+        filterQ: 0.6,
+        attack: 0.03,
+        decay: 0.11,
+        peak: 0.032,
+      },
+    ],
+  },
+  paperStroke: {
+    masterGain: 0.34,
+    minIntervalMs: 110,
+    layers: [
+      {
+        kind: "noise",
+        filterType: "bandpass",
+        filterFrequency: 2700,
+        filterQ: 1.5,
+        attack: 0.002,
+        decay: 0.024,
+        peak: 0.055,
+      },
+    ],
+  },
+  brassChime: {
+    masterGain: 0.46,
+    minIntervalMs: 140,
+    layers: [
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 293.66,
+        attack: 0.004,
+        decay: 0.28,
+        peak: 0.036,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 587.33,
+        attack: 0.004,
+        decay: 0.24,
+        peak: 0.052,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 880,
+        offset: 0.055,
+        attack: 0.004,
+        decay: 0.28,
+        peak: 0.046,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 1174.66,
+        offset: 0.115,
+        attack: 0.004,
+        decay: 0.34,
+        peak: 0.038,
+      },
+    ],
+    shimmer: { delay: 0.14, feedback: 0.28, wet: 0.24, lowpass: 3600 },
+  },
+  creationSpark: {
+    masterGain: 0.36,
+    minIntervalMs: 560,
+    layers: [
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 523.25,
+        attack: 0.025,
+        decay: 0.36,
+        peak: 0.028,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 783.99,
+        offset: 0.05,
+        attack: 0.025,
+        decay: 0.4,
+        peak: 0.024,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 1046.5,
+        offset: 0.11,
+        attack: 0.03,
+        decay: 0.42,
+        peak: 0.016,
+      },
+    ],
+    shimmer: { delay: 0.16, feedback: 0.26, wet: 0.22, lowpass: 3200 },
+  },
+  modalOpen: {
+    masterGain: 0.38,
+    minIntervalMs: 120,
+    layers: [
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 293.66,
+        attack: 0.006,
+        decay: 0.14,
+        peak: 0.04,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 440,
+        offset: 0.048,
+        attack: 0.006,
+        decay: 0.2,
+        peak: 0.042,
+      },
+    ],
+    shimmer: { delay: 0.1, feedback: 0.18, wet: 0.14, lowpass: 3000 },
+  },
+  modalClose: {
+    masterGain: 0.36,
+    minIntervalMs: 120,
+    layers: [
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 440,
+        attack: 0.004,
+        decay: 0.11,
+        peak: 0.036,
+      },
+      {
+        kind: "tone",
+        waveform: "sine",
+        frequency: 293.66,
+        offset: 0.042,
+        attack: 0.004,
+        decay: 0.16,
+        peak: 0.034,
+      },
+    ],
   },
 }
 

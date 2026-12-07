@@ -7,6 +7,7 @@ import EmailCopy from "./EmailCopy"
 import HalftoneTouchCanvas from "./HalftoneTouchCanvas"
 import HeroDitherGrain from "./HeroDitherGrain"
 import CreationHandsInteractive from "./CreationHandsInteractive"
+import { playInterfaceSound } from "@/lib/interface-sounds"
 
 interface HeroCurtainIntroProps {
   onIntroComplete?: () => void
@@ -237,6 +238,7 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
     let targetY = 0
     let currentX = 0
     let currentY = 0
+    let inSparkZone = false
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect()
@@ -249,6 +251,15 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
       // Subtle atmospheric shift (max 6px horizontally, 4px vertically)
       targetX = nx * -6
       targetY = ny * -4
+
+      // Delicate harmonic chime when cursor crosses the spark focal zone
+      const nearSpark = Math.abs(nx) < 0.14 && Math.abs(ny) < 0.18
+      if (nearSpark && !inSparkZone) {
+        inSparkZone = true
+        playInterfaceSound("creationSpark")
+      } else if (!nearSpark && (Math.abs(nx) > 0.28 || Math.abs(ny) > 0.3)) {
+        inSparkZone = false
+      }
     }
 
     const render = () => {

@@ -48,7 +48,7 @@ export function PortfolioSwitcher() {
   return (
     <div
       data-oneko-dodge
-      className="fixed bottom-5 left-1/2 z-[10020] -translate-x-1/2 select-none sm:bottom-6"
+      className="fixed bottom-5 right-4 z-[10020] select-none sm:bottom-6 sm:right-6"
       role="navigation"
       aria-label="Portfolio edition switcher"
     >

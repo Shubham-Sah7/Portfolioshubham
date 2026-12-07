@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { gsap } from "gsap"
 import { ScrollToPlugin } from "gsap/ScrollToPlugin"
+import { playInterfaceSound } from "@/lib/interface-sounds"
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollToPlugin)
@@ -36,7 +37,12 @@ export default function Navbar() {
   }, [])
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setShowResume(false) }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        playInterfaceSound("modalClose")
+        setShowResume(false)
+      }
+    }
     if (showResume) {
       document.addEventListener("keydown", onKey)
       document.body.style.overflow = "hidden"
@@ -135,9 +141,11 @@ export default function Navbar() {
     }
 
     if (item.name === "Resume") {
+      playInterfaceSound("modalOpen")
       setShowResume(true)
       return
     }
+    playInterfaceSound("parchmentTap")
 
     if (item.name === "Work") {
       if (pathname === '/') {
@@ -280,6 +288,7 @@ export default function Navbar() {
          {navItems.map((item, index) => (
           <div key={item.name} className={`flex items-center ${isMounted ? "gap-0.5 md:gap-3" : "gap-0.5"}`}>
             <button
+              data-sound-custom
               onClick={(e) => handleNavigation(item, e)}
               className={`cursor-pointer font-light transition-all duration-300 relative hover:text-black hover:scale-105 py-2 px-2.5 md:py-1 md:px-2 ${
                 isMounted ? "text-xs md:text-sm" : "text-sm"
@@ -310,7 +319,12 @@ export default function Navbar() {
       <div
         className="fixed inset-0 flex items-center justify-center"
         style={{ zIndex: 99999, background: 'rgba(9,9,11,0.92)', backdropFilter: 'blur(12px)' }}
-        onClick={(e) => { if (e.target === e.currentTarget) setShowResume(false) }}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) {
+            playInterfaceSound("modalClose")
+            setShowResume(false)
+          }
+        }}
       >
         <div className="relative w-full max-w-4xl flex flex-col" style={{ height: '92vh', margin: '0 16px' }}>
           {/* Header row */}
@@ -323,7 +337,11 @@ export default function Navbar() {
               {/* Segmented Control */}
               <div className="flex items-center bg-white/5 border border-white/10 rounded-full p-0.5" style={{ zIndex: 1000 }}>
                 <button
-                  onClick={() => setResumeMode('interactive')}
+                  data-sound-custom
+                  onClick={() => {
+                    playInterfaceSound("toggle")
+                    setResumeMode('interactive')
+                  }}
                   className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-light transition-all cursor-pointer ${
                     resumeMode === 'interactive'
                       ? 'bg-white text-zinc-950 font-normal'
@@ -334,7 +352,11 @@ export default function Navbar() {
                   Interactive Doc
                 </button>
                 <button
-                  onClick={() => setResumeMode('pdf')}
+                  data-sound-custom
+                  onClick={() => {
+                    playInterfaceSound("toggle")
+                    setResumeMode('pdf')
+                  }}
                   className={`px-3 py-1 rounded-full text-[10px] sm:text-xs font-light transition-all cursor-pointer ${
                     resumeMode === 'pdf'
                       ? 'bg-white text-zinc-950 font-normal'
@@ -361,7 +383,11 @@ export default function Navbar() {
                 </svg>
               </a>
               <button
-                onClick={() => setShowResume(false)}
+                data-sound-custom
+                onClick={() => {
+                  playInterfaceSound("modalClose")
+                  setShowResume(false)
+                }}
                 className="flex items-center justify-center w-8 h-8 rounded-full text-white transition-all hover:scale-110 cursor-pointer"
                 style={{ background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}
               >

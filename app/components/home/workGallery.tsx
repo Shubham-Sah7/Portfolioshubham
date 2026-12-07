@@ -156,7 +156,7 @@ export default function WorkGallery() {
       <div className="flex flex-col gap-8 md:gap-10">
         {works.map((work) => (
           <div key={work.num} className="w-full">
-            <div className="relative border border-zinc-400/80 bg-[#FAF8F5] p-5 sm:p-7 md:p-8 lg:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)] group transition-all duration-300">
+            <div data-sound-hover className="relative border border-zinc-400/80 bg-[#FAF8F5] p-5 sm:p-7 md:p-8 lg:p-9 shadow-[0_1px_3px_rgba(0,0,0,0.03)] group transition-all duration-300">
 
               {/* Inner double hairline border */}
               <div className="absolute inset-[4px] border border-zinc-300/60 pointer-events-none" />
