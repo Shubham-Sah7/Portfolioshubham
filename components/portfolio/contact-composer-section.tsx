@@ -127,6 +127,9 @@ export function ContactComposerSection() {
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null)
   const [sentInfo, setSentInfo] = React.useState<{
     gmailUrl: string
+    mailtoUrl: string
+    mode: "delivered" | "fallback"
+    statusNote: string
   } | null>(null)
   const [resumeOpen, setResumeOpen] = React.useState(false)
 
@@ -167,6 +170,9 @@ export function ContactComposerSection() {
     if (e) e.preventDefault()
     if (!hasText || submitting) return
 
+    const trimmedMessage = message.trim()
+    const trimmedReplyTo = replyTo.trim()
+
     setSubmitting(true)
     setErrorMsg(null)
 
@@ -175,27 +181,102 @@ export function ContactComposerSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          message: message.trim(),
-          replyTo: replyTo.trim(),
+          message: trimmedMessage,
+          replyTo: trimmedReplyTo,
         }),
       })
       const data = (await res.json()) as {
         ok?: boolean
+        delivered?: boolean
         error?: string
+        to?: string
+        relayUrl?: string
         gmailUrl?: string
+        mailtoUrl?: string
       }
+
       if (!res.ok || !data.ok) {
         setErrorMsg(data.error ?? "Unable to send note right now.")
         playInterfaceSound("droplet")
-      } else {
+        return
+      }
+
+      const recipientEmail = data.to ?? PROFILE.email
+      const subject = trimmedReplyTo
+        ? `Portfolio message from ${trimmedReplyTo}`
+        : "New message from shubhamsah.com"
+      const bodyWithReply = trimmedReplyTo
+        ? `${trimmedMessage}\n\nReply to: ${trimmedReplyTo}`
+        : trimmedMessage
+      const fallbackGmailUrl =
+        data.gmailUrl ??
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipientEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyWithReply)}`
+      const fallbackMailtoUrl =
+        data.mailtoUrl ??
+        `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyWithReply)}`
+
+      if (data.delivered) {
         playInterfaceSound("success")
         setSentInfo({
-          gmailUrl:
-            data.gmailUrl ??
-            `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}`,
+          gmailUrl: fallbackGmailUrl,
+          mailtoUrl: fallbackMailtoUrl,
+          mode: "delivered",
+          statusNote: `Delivered directly to ${recipientEmail}.`,
         })
         setMessage("")
         setReplyTo("")
+        return
+      }
+
+      let relayDelivered = false
+      if (data.relayUrl) {
+        try {
+          const relayRes = await fetch(data.relayUrl, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              message: trimmedMessage,
+              email: trimmedReplyTo || undefined,
+              _replyto: trimmedReplyTo || undefined,
+              _subject: subject,
+              _template: "table",
+              _captcha: "false",
+            }),
+          })
+          const relayData = (await relayRes.json().catch(() => null)) as {
+            success?: boolean | string
+            message?: string
+          } | null
+
+          relayDelivered =
+            relayRes.ok &&
+            (relayData?.success === true || relayData?.success === "true")
+        } catch {
+          relayDelivered = false
+        }
+      }
+
+      if (relayDelivered) {
+        playInterfaceSound("success")
+        setSentInfo({
+          gmailUrl: fallbackGmailUrl,
+          mailtoUrl: fallbackMailtoUrl,
+          mode: "delivered",
+          statusNote: `Delivered directly to ${recipientEmail}.`,
+        })
+        setMessage("")
+        setReplyTo("")
+      } else {
+        playInterfaceSound("droplet")
+        setSentInfo({
+          gmailUrl: fallbackGmailUrl,
+          mailtoUrl: fallbackMailtoUrl,
+          mode: "fallback",
+          statusNote: `Finish sending to ${recipientEmail} via Gmail or Mail app.`,
+        })
       }
     } catch {
       setErrorMsg("Network error. Try copying email directly above.")
@@ -306,19 +387,38 @@ export function ContactComposerSection() {
           {sentInfo ? (
             <div className="flex flex-wrap items-center justify-between gap-3 py-1.5">
               <div className="flex items-center gap-2 text-[13px] text-foreground">
-                <CheckCircle2 className="size-4 text-emerald-500" />
-                <span>Received, goes straight to my inbox.</span>
+                {sentInfo.mode === "delivered" ? (
+                  <CheckCircle2 className="size-4 shrink-0 text-emerald-500" />
+                ) : (
+                  <Mail className="size-4 shrink-0 text-amber-500" />
+                )}
+                <span>{sentInfo.statusNote}</span>
               </div>
-              <div className="flex items-center gap-3 font-mono text-[11px]">
+              <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
                 <a
                   href={sentInfo.gmailUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                  className={
+                    sentInfo.mode === "fallback"
+                      ? "inline-flex items-center gap-1 rounded-md border border-border/80 bg-background/70 px-2.5 py-1 text-foreground transition-colors hover:border-foreground/30 hover:bg-background"
+                      : "inline-flex items-center gap-1 text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                  }
                 >
-                  <span>Open Gmail</span>
+                  <span>
+                    {sentInfo.mode === "fallback" ? "Send via Gmail" : "Open Gmail"}
+                  </span>
                   <ArrowUpRight className="size-3" />
                 </a>
+                {sentInfo.mode === "fallback" ? (
+                  <a
+                    href={sentInfo.mailtoUrl}
+                    className="inline-flex items-center gap-1 text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
+                  >
+                    <span>Mail app</span>
+                    <ArrowUpRight className="size-3" />
+                  </a>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
@@ -327,7 +427,7 @@ export function ContactComposerSection() {
                   }}
                   className="cursor-pointer text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  New note
+                  {sentInfo.mode === "fallback" ? "Edit note" : "New note"}
                 </button>
               </div>
             </div>
