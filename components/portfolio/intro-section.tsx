@@ -18,7 +18,7 @@ const HERO_ROLES = [
   "Product Designer",
   "AI Product Builder",
   "Design Systems",
-  "Vibe Coder",
+  "Design Engineer",
 ] as const
 
 const ROLE_SLOT_SECONDS = 3.4

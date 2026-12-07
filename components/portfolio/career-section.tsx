@@ -6,39 +6,6 @@ import {
 } from "@/components/portfolio/editorial-primitives"
 import { CAREER, EDUCATION_AND_COMMUNITY } from "@/lib/portfolio-data"
 
-const PHOOL_HUES = [
-  "var(--hue-orange)",
-  "var(--hue-pink)",
-  "var(--hue-blue)",
-  "var(--hue-green)",
-]
-
-function PhoolMarker({ color, index }: { color: string; index: number }) {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      className="phool mt-[0.28em] size-3.5 shrink-0"
-      style={{ color, "--i": index } as React.CSSProperties}
-    >
-      {[0, 60, 120, 180, 240, 300].map((deg, idx) => (
-        <ellipse
-          key={deg}
-          cx="8"
-          cy="4.1"
-          rx="2.6"
-          ry="3.4"
-          fill="currentColor"
-          opacity={idx % 2 === 0 ? 1 : 0.55}
-          transform={`rotate(${deg} 8 8)`}
-        />
-      ))}
-      <circle cx="8" cy="8" r="2.4" fill="currentColor" />
-      <circle cx="8" cy="8" r="1" fill="var(--phool-heart)" />
-    </svg>
-  )
-}
-
 function RailLotus({ index }: { index: number }) {
   return (
     <svg
@@ -120,11 +87,11 @@ export function CareerSection() {
                 Some highlights
               </p>
               <ul className="mt-2.5 space-y-2 text-[13.5px] leading-[1.56] text-muted-foreground">
-                {entry.highlights.map((bullet, bIdx) => (
+                {entry.highlights.map((bullet) => (
                   <li key={bullet} className="flex items-start gap-2.5">
-                    <PhoolMarker
-                      color={PHOOL_HUES[bIdx % PHOOL_HUES.length]}
-                      index={bIdx}
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.58em] size-1 shrink-0 rounded-full bg-muted-foreground/55"
                     />
                     <span>{bullet}</span>
                   </li>

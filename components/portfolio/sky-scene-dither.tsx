@@ -5,7 +5,11 @@ import Image from "next/image"
 import { PROFILE } from "@/lib/portfolio-data"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 
-/** Maps current IST hour onto our 6:00 AM (0.0) .. 6:00 PM (1.0) rail */
+const SKY_START_HOUR = 9
+const SKY_END_HOUR = 19
+const SKY_SPAN_HOURS = SKY_END_HOUR - SKY_START_HOUR
+
+/** Maps current IST hour onto our 9:00 AM (0.0) .. 7:00 PM (1.0) rail */
 function getInitialSkyProgress(date: Date): number {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: PROFILE.timezone,
@@ -17,20 +21,25 @@ function getInitialSkyProgress(date: Date): number {
   const m = Number(parts.find((p) => p.type === "minute")?.value ?? 0)
   const hour = h + m / 60
 
-  if (hour >= 6 && hour <= 18) {
-    return Number(((hour - 6) / 12).toFixed(3))
+  if (hour >= SKY_START_HOUR && hour <= SKY_END_HOUR) {
+    return Number(((hour - SKY_START_HOUR) / SKY_SPAN_HOURS).toFixed(3))
   }
-  // Evening/nighttime defaults cleanly to floodlit stadium (6 PM end)
+  if (hour >= 6 && hour < SKY_START_HOUR) {
+    return 0
+  }
+  // Evening/nighttime defaults cleanly to floodlit stadium (7 PM end)
   return 0.96
 }
 
-/** Converts slider progress [0..1] linearly into 6:00 AM .. 6:00 PM clock string */
+/** Converts slider progress [0..1] linearly into 9:00 AM .. 7:00 PM clock string */
 function formatSkyClock(progress: number): {
   clock: string
   hour24: number
 } {
   const clamped = Math.min(1, Math.max(0, progress))
-  const totalMinutes = Math.round(6 * 60 + clamped * 12 * 60)
+  const totalMinutes = Math.round(
+    SKY_START_HOUR * 60 + clamped * SKY_SPAN_HOURS * 60
+  )
   const hour24 = Math.floor(totalMinutes / 60)
   const minute = totalMinutes % 60
   const period = hour24 >= 12 ? "PM" : "AM"
@@ -92,7 +101,7 @@ export function SkySceneDither() {
     return () => clearInterval(id)
   }, [])
 
-  // Blend daylight -> sunset glow -> floodlit night pitch smoothly from 6 AM to 6 PM
+  // Blend daylight -> sunset glow -> floodlit night pitch smoothly from 9 AM to 7 PM
   const nightMix = Math.min(1, Math.max(0, (progress - 0.52) / 0.36))
   const duskGlow = Math.sin(
     Math.min(1, Math.max(0, (progress - 0.42) / 0.44)) * Math.PI
@@ -247,7 +256,7 @@ export function SkySceneDither() {
         />
       </div>
 
-      {/* Interactive 6 AM → 6 PM Scrubber Dial */}
+      {/* Interactive 9 AM → 7 PM Scrubber Dial */}
       <div className="mt-2.5 flex w-full max-w-[360px] items-center gap-3 px-2 select-none">
         <button
           type="button"
@@ -258,26 +267,26 @@ export function SkySceneDither() {
             setManualOverride(true)
             setProgress(0)
           }}
-          title="Jump to 6:00 AM Daylight pitch"
+          title="Jump to 9:00 AM Daylight pitch"
           className={`shrink-0 cursor-pointer whitespace-nowrap font-mono text-[11px] transition-colors ${
             !phase.isNight
               ? "text-foreground"
               : "text-muted-foreground/70 hover:text-foreground"
           }`}
         >
-          6 AM
+          9 AM
         </button>
 
         <div
           ref={railRef}
           role="slider"
           tabIndex={0}
-          aria-label="Time of day in the football pitch scene, 6 AM to 6 PM"
+          aria-label="Time of day in the football pitch scene, 9 AM to 7 PM"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(pct)}
           aria-valuetext={`${phase.clock}, ${phase.label}`}
-          title={`${phase.clock}: drag or click to scrub 6 AM to 6 PM`}
+          title={`${phase.clock}: drag or click to scrub 9 AM to 7 PM`}
           onPointerDown={(e) => {
             draggingRef.current = true
             e.currentTarget.setPointerCapture(e.pointerId)
@@ -307,7 +316,7 @@ export function SkySceneDither() {
           }}
           className="relative h-8 flex-1 cursor-ew-resize touch-none outline-none focus-visible:ring-1 focus-visible:ring-foreground/40"
         >
-          {/* Colored sky-spectrum tick rail matching 6 AM → Golden Hour → 6 PM */}
+          {/* Colored sky-spectrum tick rail matching 9 AM → Golden Hour → 7 PM */}
           <div className="sky-rail absolute inset-x-0 top-1/2 h-3 -translate-y-1/2" />
 
           {/* Clean sun/moon pill scrubber thumb */}
@@ -344,14 +353,14 @@ export function SkySceneDither() {
             setManualOverride(true)
             setProgress(1)
           }}
-          title="Jump to 6:00 PM Floodlit pitch"
+          title="Jump to 7:00 PM Floodlit pitch"
           className={`shrink-0 cursor-pointer whitespace-nowrap font-mono text-[11px] transition-colors ${
             phase.isNight
               ? "text-foreground"
               : "text-muted-foreground/70 hover:text-foreground"
           }`}
         >
-          6 PM
+          7 PM
         </button>
       </div>
 

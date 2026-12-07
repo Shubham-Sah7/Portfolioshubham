@@ -916,18 +916,6 @@ html[data-portfolio="studio"] [role="dialog"] * {
     filter: blur(1.5px);
   }
 
-  .studio-root .phool {
-    transition:
-      rotate 0.52s cubic-bezier(0.34, 1.4, 0.64, 1),
-      scale 0.52s cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-
-  .studio-root .career-panel:hover .phool {
-    transition-delay: calc(var(--i, 0) * 35ms);
-    rotate: 120deg;
-    scale: 1.18;
-  }
-
   .studio-root .rail-lotus {
     transition: rotate 0.56s cubic-bezier(0.34, 1.4, 0.64, 1);
   }
@@ -1118,7 +1106,6 @@ html[data-portfolio="studio"].dark .rail-lights::after {
   .studio-root .career-card,
   .studio-root .career-side,
   .studio-root .career-panel,
-  .studio-root .phool,
   .studio-root .rail-lotus,
   .studio-root .feature-star,
   .studio-root .mark-stamp {
