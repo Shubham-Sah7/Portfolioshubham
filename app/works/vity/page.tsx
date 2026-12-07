@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
-import VityCaseStudy from '../../components/works-pages/vityCaseStudy';
-import ScrollToTop from '../../components/ui/ScrollToTop';
+import { VitySwitcherView } from '@/components/portfolio-switcher/vity-switcher-view';
 
 export const metadata: Metadata = {
   title: "Maximem Vity Case Study | Shubham Sah - Senior Product Designer",
@@ -8,10 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function VityPage() {
-  return (
-    <div className="bg-[#FAF9F5] min-h-screen">
-      <VityCaseStudy />
-      <ScrollToTop />
-    </div>
-  );
+  return <VitySwitcherView />;
 }

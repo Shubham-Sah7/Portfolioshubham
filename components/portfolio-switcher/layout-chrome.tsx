@@ -1,0 +1,44 @@
+"use client"
+
+import * as React from "react"
+import { Analytics } from "@vercel/analytics/next"
+
+import NavbarClient from "@/app/components/layout/NavbarClient"
+import SmoothScroll from "@/app/components/layout/SmoothScroll"
+import ScrollReset from "@/app/components/layout/ScrollReset"
+import Footer from "@/app/components/layout/footer"
+import AmbientSound from "@/app/components/layout/AmbientSound"
+import { usePortfolioEdition } from "@/components/portfolio-switcher/edition-provider"
+import { PortfolioSwitcher } from "@/components/portfolio-switcher/portfolio-switcher"
+import { RonaldoCompanion } from "@/components/portfolio/ronaldo-companion"
+import { StudioSoundEngine } from "@/components/portfolio/studio-sound-engine"
+
+export function LayoutChrome({ children }: { children: React.ReactNode }) {
+  const { effectiveEdition } = usePortfolioEdition()
+  const isClassic = effectiveEdition === "classic"
+
+  return (
+    <>
+      {isClassic ? <SmoothScroll /> : null}
+      <ScrollReset />
+      {isClassic ? <NavbarClient /> : null}
+      {isClassic ? <AmbientSound /> : null}
+
+      <main
+        className={
+          isClassic
+            ? "bg-[#FEFBF4]"
+            : "min-h-screen bg-background text-foreground"
+        }
+      >
+        {children}
+        <Analytics />
+      </main>
+
+      {isClassic ? <Footer /> : null}
+      {!isClassic ? <StudioSoundEngine /> : null}
+      {!isClassic ? <RonaldoCompanion /> : null}
+      <PortfolioSwitcher />
+    </>
+  )
+}

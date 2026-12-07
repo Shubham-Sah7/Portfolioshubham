@@ -13,9 +13,10 @@ import Testimonials from "./components/home/testimonials"
 import HeroLetsConnect from "./components/home/HeroLetsConnect"
 import HomeScrollTrigger from "./components/home/HomeScrollTrigger"
 import HeroCurtainIntro from "./components/home/HeroCurtainIntro"
+import { HomeSwitcherView } from "@/components/portfolio-switcher/home-switcher-view"
 
 interface HomeProps {
-  searchParams: Promise<{ scroll?: string }>
+  searchParams: Promise<{ scroll?: string; edition?: string; portfolio?: string }>
 }
 
 const Plus = (_props?: any) => null
@@ -23,8 +24,9 @@ const Plus = (_props?: any) => null
 export default async function Home({ searchParams }: HomeProps) {
   const resolvedParams = await searchParams
   const scroll = resolvedParams?.scroll
+  const initialQueryEdition = resolvedParams?.edition || resolvedParams?.portfolio
 
-  return (
+  const classicHome = (
     <div className="bg-[#FEFBF4] relative flex flex-col gap-20 md:gap-28 w-full">
       <HomeScrollTrigger target={scroll} />
       <Loader />
@@ -68,5 +70,12 @@ export default async function Home({ searchParams }: HomeProps) {
       </div>
 
     </div>
+  )
+
+  return (
+    <HomeSwitcherView
+      classicHome={classicHome}
+      initialQueryEdition={initialQueryEdition}
+    />
   )
 }

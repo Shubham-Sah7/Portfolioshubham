@@ -15,6 +15,15 @@ export default function ScrollReset() {
         main.style.transform = 'none'
       }
 
+      // Preserve hash navigation (e.g. Studio anchors like /?edition=studio#projects)
+      if (window.location.hash) {
+        const targetEl = document.querySelector(window.location.hash)
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: 'smooth' })
+          return
+        }
+      }
+
       // Scroll to top
       const lenis = (window as any).__lenis
       if (lenis) {
