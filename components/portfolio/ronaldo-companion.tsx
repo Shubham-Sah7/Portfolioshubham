@@ -4,7 +4,11 @@ import * as React from "react"
 import { createPortal } from "react-dom"
 import { Moon, Play, Eye, EyeOff, Zap, X, CircleDot } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { playInterfaceSound } from "@/lib/interface-sounds"
+import {
+  isInterfaceSoundsEnabled,
+  playInterfaceSound,
+  subscribeInterfaceSounds,
+} from "@/lib/interface-sounds"
 
 export type RonaldoVariantId =
   | "classic-white"
@@ -156,6 +160,8 @@ export function RonaldoCompanion() {
   const celebratingRef = React.useRef(false)
   const celebrationTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
   const ballRotRef = React.useRef(0)
+  const siuuuAudioRef = React.useRef<HTMLAudioElement | null>(null)
+  const lastTouchSiuuuRef = React.useRef(0)
 
   // Hydrate persisted controls once mounted
   React.useEffect(() => {
@@ -184,9 +190,27 @@ export function RonaldoCompanion() {
     posRef.current = { x: startX, y: startY }
     mouseRef.current = { x: startX, y: startY }
 
-    // Preload Halftone kit sprite so opening controls renders all 6 tiles instantly
+    // Preload Halftone kit sprite and Ronaldo SIUUU clip
     const preloadRetro = new window.Image()
     preloadRetro.src = "/images/studio/ronaldo-retro.png"
+
+    const audio = new window.Audio("/sounds/cr7-siuuu.mp3")
+    audio.preload = "auto"
+    audio.volume = 0.72
+    siuuuAudioRef.current = audio
+
+    const unsubMute = subscribeInterfaceSounds(() => {
+      if (!isInterfaceSoundsEnabled() && siuuuAudioRef.current) {
+        siuuuAudioRef.current.pause()
+        siuuuAudioRef.current.currentTime = 0
+      }
+    })
+
+    return () => {
+      unsubMute()
+      audio.pause()
+      siuuuAudioRef.current = null
+    }
   }, [])
 
   React.useEffect(() => {
@@ -213,21 +237,54 @@ export function RonaldoCompanion() {
     setStorage("variant", variantId)
   }, [variantId])
 
-  const triggerCelebrate = React.useCallback(() => {
-    if (celebrationTimerRef.current) {
-      clearTimeout(celebrationTimerRef.current)
+  const playSiuuuVoice = React.useCallback(() => {
+    if (!isInterfaceSoundsEnabled()) return
+    const audio = siuuuAudioRef.current
+    if (!audio) {
+      playInterfaceSound("sparkle")
+      return
     }
-    playInterfaceSound("sparkle")
-    celebratingRef.current = true
-    setCelebrating(true)
-    if (restingRef.current) {
-      setResting(false)
+    try {
+      audio.pause()
+      audio.currentTime = 0
+      const promise = audio.play()
+      if (promise) {
+        promise.catch((err) => {
+          if (err?.name !== "NotAllowedError") {
+            playInterfaceSound("sparkle")
+          }
+        })
+      }
+    } catch {
+      playInterfaceSound("sparkle")
     }
-    celebrationTimerRef.current = setTimeout(() => {
-      celebratingRef.current = false
-      setCelebrating(false)
-    }, 1250)
   }, [])
+
+  const triggerCelebrate = React.useCallback(
+    (source: "hover" | "click" = "click") => {
+      if (
+        source === "click" &&
+        celebratingRef.current &&
+        performance.now() - lastTouchSiuuuRef.current < 450
+      ) {
+        return
+      }
+      if (celebrationTimerRef.current) {
+        clearTimeout(celebrationTimerRef.current)
+      }
+      playSiuuuVoice()
+      celebratingRef.current = true
+      setCelebrating(true)
+      if (source === "click" && restingRef.current) {
+        setResting(false)
+      }
+      celebrationTimerRef.current = setTimeout(() => {
+        celebratingRef.current = false
+        setCelebrating(false)
+      }, 1600)
+    },
+    [playSiuuuVoice]
+  )
 
   // Global custom events so SiteHeader button or shortcuts can control Ronaldo
   React.useEffect(() => {
@@ -464,8 +521,16 @@ export function RonaldoCompanion() {
           ref={actorRef}
           role="button"
           tabIndex={0}
-          aria-label="Ronaldo cursor companion — click for SIUUU!, drag to move, double-click to rest, right-click for controls"
-          title="CR7 Companion · Click: SIUUU! · Double-click: Rest · Right-click: Controls"
+          aria-label="Ronaldo cursor companion — touch or click for SIUUU!, drag to move, double-click to rest, right-click for controls"
+          title="CR7 Companion · Touch or Click: SIUUU! · Double-click: Rest · Right-click: Controls"
+          onPointerEnter={(e) => {
+            if (e.pointerType === "touch") return
+            if (draggingRef.current || restingRef.current || celebratingRef.current) return
+            const now = performance.now()
+            if (now - lastTouchSiuuuRef.current < 2400) return
+            lastTouchSiuuuRef.current = now
+            triggerCelebrate("hover")
+          }}
           onMouseDown={(e) => {
             if (e.detail >= 2) e.preventDefault()
           }}
@@ -750,7 +815,7 @@ export function RonaldoCompanion() {
                 </div>
 
                 <p className="mt-3 text-center font-mono text-[10px] leading-relaxed text-muted-foreground">
-                  Click: SIUUU! · Drag: Move · 2×Click: Rest · Right-click: Menu
+                  Touch or Click: SIUUU! · Drag: Move · 2×Click: Rest · Right-click: Menu
                 </p>
               </div>
             </div>,
