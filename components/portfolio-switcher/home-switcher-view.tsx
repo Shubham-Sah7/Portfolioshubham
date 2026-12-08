@@ -14,7 +14,7 @@ export function HomeSwitcherView({
 }) {
   const { effectiveEdition, isHydrated } = usePortfolioEdition()
 
-  // Respect ?edition=studio cleanly even on initial SSR/pre-hydration frame
+  // Respect persisted cookie or incoming query hint cleanly on initial SSR/pre-hydration frame
   const showStudio = isHydrated
     ? effectiveEdition === "studio"
     : initialQueryEdition === "studio"

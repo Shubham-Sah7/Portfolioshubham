@@ -64,7 +64,7 @@ export default function NotFound() {
           </p>
 
           <Link
-            href="/?edition=studio"
+            href="/"
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[13px] font-medium text-background transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
           >
             <ArrowLeft className="size-3.5" />

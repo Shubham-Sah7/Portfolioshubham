@@ -129,7 +129,7 @@ export default function SandboxPage() {
   React.useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" && lightboxIdx === null) {
-        router.push("/?edition=studio")
+        router.push("/")
       }
     }
 
@@ -170,7 +170,7 @@ export default function SandboxPage() {
       <header className="mx-auto flex w-full max-w-[920px] items-center justify-between gap-4 px-6 pb-4 pt-8 sm:pt-12">
         <div className="flex items-center gap-3">
           <Link
-            href="/?edition=studio"
+            href="/"
             aria-label="Back home"
             className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card text-foreground transition-transform duration-150 hover:bg-background active:scale-[0.96]"
           >

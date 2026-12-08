@@ -48,7 +48,7 @@ export function VityCaseStudyClient() {
     <div className="studio-root min-h-screen bg-background font-sans text-foreground antialiased">
       <header className="mx-auto flex w-full max-w-[680px] items-center justify-between gap-4 border-b border-border px-6 pb-4 pt-10 sm:pt-14">
         <Link
-          href="/?edition=studio#projects"
+          href="/#projects"
           className="group/back inline-flex items-center gap-1.5 font-mono text-[12px] text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="size-3.5 transition-transform duration-150 group-hover/back:-translate-x-[2px]" />

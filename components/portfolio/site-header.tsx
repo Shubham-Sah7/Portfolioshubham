@@ -72,7 +72,7 @@ export function SiteHeader() {
         <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
           <div className="min-w-0">
             <Link
-              href="/?edition=studio"
+              href="/"
               className="font-heading text-[15px] font-medium tracking-[-0.01em] text-foreground transition-opacity hover:opacity-75"
             >
               {PROFILE.name}

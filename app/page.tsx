@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { cookies } from "next/headers"
 import Image from "next/image"
 import { JsonLdScript } from "@/components/seo/structured-data"
 import {
@@ -37,8 +38,11 @@ const Plus = (_props?: any) => null
 
 export default async function Home({ searchParams }: HomeProps) {
   const resolvedParams = await searchParams
+  const cookieStore = await cookies()
   const scroll = resolvedParams?.scroll
-  const initialQueryEdition = resolvedParams?.edition || resolvedParams?.portfolio
+  const cookieEdition = cookieStore.get("shubham-portfolio-edition")?.value
+  const initialQueryEdition =
+    resolvedParams?.edition || resolvedParams?.portfolio || cookieEdition
 
   const classicHome = (
     <div className="bg-[#FEFBF4] relative flex flex-col gap-20 md:gap-28 w-full">

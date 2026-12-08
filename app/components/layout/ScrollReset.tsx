@@ -15,7 +15,7 @@ export default function ScrollReset() {
         main.style.transform = 'none'
       }
 
-      // Preserve hash navigation (e.g. Studio anchors like /?edition=studio#projects)
+      // Preserve hash navigation (e.g. Studio anchors like /#projects)
       if (window.location.hash) {
         const targetEl = document.querySelector(window.location.hash)
         if (targetEl) {

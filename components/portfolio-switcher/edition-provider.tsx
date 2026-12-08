@@ -7,6 +7,31 @@ export type PortfolioEdition = "classic" | "studio"
 
 const STORAGE_KEY = "shubham-portfolio-edition"
 
+function persistEdition(next: PortfolioEdition) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, next)
+  } catch {
+    // Ignore storage access errors in private contexts
+  }
+  try {
+    document.cookie = `${STORAGE_KEY}=${next}; path=/; max-age=31536000; SameSite=Lax`
+  } catch {
+    // Ignore restricted cookie contexts
+  }
+}
+
+function readCookieEdition(): PortfolioEdition | null {
+  try {
+    const match = document.cookie
+      .split("; ")
+      .find((entry) => entry.startsWith(`${STORAGE_KEY}=`))
+    const val = match?.split("=")[1]
+    return val === "studio" || val === "classic" ? val : null
+  } catch {
+    return null
+  }
+}
+
 interface PortfolioEditionContextValue {
   /** User's selected edition ("classic" | "studio") */
   edition: PortfolioEdition
@@ -14,7 +39,7 @@ interface PortfolioEditionContextValue {
   effectiveEdition: PortfolioEdition
   /** Brief visual transition flag while shifting between editions */
   isTransitioning: boolean
-  /** True after client storage/query sync */
+  /** True after client storage sync */
   isHydrated: boolean
   switchEdition: (next: PortfolioEdition) => void
 }
@@ -57,21 +82,29 @@ export function PortfolioEditionProvider({
   const [isTransitioning, setIsTransitioning] = React.useState(false)
   const transitionTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Resolve initial edition from URL query param (?edition=studio) or localStorage
+  // Hydrate edition from localStorage/cookie and clean legacy ?edition= query params from URL
   React.useEffect(() => {
     try {
-      const params = new URLSearchParams(window.location.search)
-      const queryEdition = params.get("edition") || params.get("portfolio")
+      const url = new URL(window.location.href)
+      const queryEdition =
+        url.searchParams.get("edition") || url.searchParams.get("portfolio")
+
       if (queryEdition === "studio" || queryEdition === "classic") {
         setEdition(queryEdition)
-        window.localStorage.setItem(STORAGE_KEY, queryEdition)
+        persistEdition(queryEdition)
+        url.searchParams.delete("edition")
+        url.searchParams.delete("portfolio")
+        window.history.replaceState({}, "", url.pathname + url.search + url.hash)
       } else if (isStudioOnlyRoute(pathname)) {
         setEdition("studio")
-        window.localStorage.setItem(STORAGE_KEY, "studio")
+        persistEdition("studio")
       } else {
-        const saved = window.localStorage.getItem(STORAGE_KEY)
+        const saved =
+          (window.localStorage.getItem(STORAGE_KEY) as PortfolioEdition | null) ||
+          readCookieEdition()
         if (saved === "studio" || saved === "classic") {
           setEdition(saved)
+          persistEdition(saved)
         }
       }
     } catch {
@@ -111,29 +144,21 @@ export function PortfolioEditionProvider({
       }
 
       setIsTransitioning(true)
-
-      try {
-        window.localStorage.setItem(STORAGE_KEY, next)
-      } catch {
-        // Ignore storage errors
-      }
+      persistEdition(next)
 
       transitionTimerRef.current = setTimeout(() => {
         setEdition(next)
 
-        // If switching away from an edition-specific route, return cleanly to unified home
-        if (next === "classic" && isStudioOnlyRoute(pathname)) {
+        // Switch editions cleanly without adding ?edition= query parameters
+        if (
+          (next === "classic" && isStudioOnlyRoute(pathname)) ||
+          (next === "studio" && isClassicOnlyRoute(pathname))
+        ) {
           router.push("/")
-        } else if (next === "studio" && isClassicOnlyRoute(pathname)) {
-          router.push("/?edition=studio")
         } else if (pathname === "/") {
           const url = new URL(window.location.href)
-          if (next === "studio") {
-            url.searchParams.set("edition", "studio")
-          } else {
-            url.searchParams.delete("edition")
-            url.searchParams.delete("portfolio")
-          }
+          url.searchParams.delete("edition")
+          url.searchParams.delete("portfolio")
           url.hash = ""
           window.history.replaceState({}, "", url.pathname + url.search)
           window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
