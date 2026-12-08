@@ -70,7 +70,7 @@ const works: WorkItem[] = [
     title: 'Zumlo',
     description: 'An all-in-one wellbeing app helping people find their safe space through mindfulness and meditation.',
     image: '/images/projects/zumlo.png',
-    year: '2024',
+    year: '2025',
     available: true,
     primaryHref: '/works/zumlo',
     isExternalPrimary: false,

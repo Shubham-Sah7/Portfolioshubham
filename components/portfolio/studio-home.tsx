@@ -7,6 +7,7 @@ import { MoreAboutSection } from "@/components/portfolio/more-about-section"
 import { ProjectsSection } from "@/components/portfolio/projects-section"
 import { SandboxSection } from "@/components/portfolio/sandbox-section"
 import { SiteHeader } from "@/components/portfolio/site-header"
+import { StudioAgentBuilder } from "@/components/portfolio/studio-agent-builder"
 import { TestimonialsSection } from "@/components/portfolio/testimonials-section"
 
 export function StudioHome() {
@@ -24,6 +25,7 @@ export function StudioHome() {
         <ContactComposerSection />
       </div>
       <FooterSection />
+      <StudioAgentBuilder />
     </div>
   )
 }

@@ -189,7 +189,7 @@ export const PROJECTS: ProjectItem[] = [
     number: "03",
     slug: "zumlo",
     title: "Zumlo",
-    year: "2024",
+    year: "2025",
     category: "Wellbeing · Mobile",
     description:
       "An all-in-one wellbeing app helping people find their safe space through mindfulness and meditation.",

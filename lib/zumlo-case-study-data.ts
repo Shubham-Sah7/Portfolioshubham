@@ -66,14 +66,14 @@ export interface ZumloActivityScreen {
 
 export const ZUMLO_CASE_STUDY = {
   meta: {
-    eyebrow: "ZUMLO · STAR CASE STUDY · 2024",
+    eyebrow: "ZUMLO · STAR CASE STUDY · 2025",
     title: "Taking care of yourself shouldn't feel like homework",
     subtitle:
       "Designing a calm mobile wellbeing companion around 30-second resets, adaptive journaling, zero-guilt activities, and emotional color safety.",
     narrativeTag:
       "Problem first: lowering the activation threshold when users feel overwhelmed.",
     role: "Product Designer",
-    timeline: "2024 · 8 Weeks",
+    timeline: "2025 · 8 Weeks",
     product: "Zumlo",
     surfaces: "iOS Native (375 × 812 pt)",
     figmaUrl:

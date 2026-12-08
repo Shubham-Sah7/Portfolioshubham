@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, Check, Copy, Volume2, VolumeX } from "lucide-react"
+import { ArrowUpRight, Check, Copy, RotateCcw, Volume2, VolumeX } from "lucide-react"
 
 import {
   CopyNotice,
@@ -82,20 +82,31 @@ export function FooterSection() {
           <span>
             © 2026 {PROFILE.name} · {PROFILE.footerSubtitle}
           </span>
-          <button
-            type="button"
-            data-sound-custom
-            onClick={toggleSound}
-            aria-pressed={soundEnabled}
-            className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
-          >
-            {soundEnabled ? (
-              <Volume2 className="size-3" />
-            ) : (
-              <VolumeX className="size-3 opacity-60" />
-            )}
-            <span>{soundEnabled ? "Sound on" : "Sound off"}</span>
-          </button>
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              data-sound-custom
+              onClick={() => window.dispatchEvent(new CustomEvent("studio:replay-build"))}
+              className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <RotateCcw className="size-3 opacity-70" />
+              <span>Replay build</span>
+            </button>
+            <button
+              type="button"
+              data-sound-custom
+              onClick={toggleSound}
+              aria-pressed={soundEnabled}
+              className="inline-flex cursor-pointer items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              {soundEnabled ? (
+                <Volume2 className="size-3" />
+              ) : (
+                <VolumeX className="size-3 opacity-60" />
+              )}
+              <span>{soundEnabled ? "Sound on" : "Sound off"}</span>
+            </button>
+          </div>
         </div>
       </div>
 

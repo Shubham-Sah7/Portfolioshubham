@@ -17,8 +17,8 @@ export const metadata = buildPageMetadata({
   ],
   image: {
     url: "/images/projects/zumlo.png",
-    width: 1024,
-    height: 682,
+    width: 2880,
+    height: 1800,
     alt: "Zumlo mobile wellbeing app screens",
   },
 })
@@ -32,7 +32,7 @@ export default function ZumloCaseStudyPage() {
         path="/works/zumlo"
         imagePath="/images/projects/zumlo.png"
         category="Wellbeing · Mobile UX Design"
-        datePublished="2024-06-01"
+        datePublished="2025-06-01"
       />
       <ZumloSwitcherView />
     </>
