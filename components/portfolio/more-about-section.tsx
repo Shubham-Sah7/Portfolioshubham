@@ -44,7 +44,6 @@ export function MoreAboutSection() {
         number="04"
         label="More About Me"
         title="Beyond Work"
-        stamp="lotus"
         rightSlot={
           <div
             role="group"

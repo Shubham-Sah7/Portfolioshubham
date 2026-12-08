@@ -34,27 +34,12 @@ export function SiteHeader() {
   const [timeStr, setTimeStr] = React.useState<string>("")
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
   const [resumeOpen, setResumeOpen] = React.useState(false)
-  const [cr7State, setCr7State] = React.useState<{ visible: boolean; resting: boolean }>({
-    visible: true,
-    resting: false,
-  })
 
   React.useEffect(() => {
     const update = () => setTimeStr(formatISTTime(new Date()))
     update()
     const id = setInterval(update, 15000)
     return () => clearInterval(id)
-  }, [])
-
-  React.useEffect(() => {
-    const onState = (event: Event) => {
-      const detail = (event as CustomEvent<{ visible: boolean; resting: boolean }>).detail
-      if (detail) {
-        setCr7State({ visible: detail.visible, resting: detail.resting })
-      }
-    }
-    window.addEventListener("ronaldo:state-change", onState)
-    return () => window.removeEventListener("ronaldo:state-change", onState)
   }, [])
 
   React.useEffect(() => {
@@ -128,35 +113,6 @@ export function SiteHeader() {
             </nav>
 
             <div className="flex items-center gap-0.5">
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("ronaldo:open-controls"))}
-                title="Control Ronaldo (#7 Companion)"
-                aria-label="Open Ronaldo companion controls"
-                data-cr7-controls-btn
-                className={`relative grid size-8 cursor-pointer place-items-center rounded-full text-foreground/75 transition-all hover:bg-foreground/[0.06] hover:text-foreground ${
-                  !cr7State.visible || cr7State.resting ? "opacity-55" : "opacity-100"
-                }`}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/images/studio/ronaldo-siuuu.png"
-                  alt=""
-                  draggable={false}
-                  style={{ imageRendering: "pixelated" }}
-                  className="h-[18px] w-auto object-contain drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]"
-                />
-                <span
-                  aria-hidden="true"
-                  className={`absolute right-1 bottom-1 size-1.5 rounded-full border border-background transition-colors ${
-                    !cr7State.visible
-                      ? "bg-muted-foreground/50"
-                      : cr7State.resting
-                        ? "bg-amber-400"
-                        : "bg-emerald-500"
-                  }`}
-                />
-              </button>
               <SoundToggle />
               <ThemeToggle />
               <button

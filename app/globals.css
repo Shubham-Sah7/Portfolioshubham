@@ -773,6 +773,36 @@ html[data-portfolio="studio"] [role="dialog"] * {
   font-family: var(--font-heading);
 }
 
+/* Strictly 2 homepage fonts in Classic Case Studies: SatishSans (headings) + geistPixel (UI/body) */
+.classic-case-study {
+  font-family: 'geistPixel', sans-serif;
+}
+.classic-case-study h1,
+.classic-case-study h2,
+.classic-case-study h3,
+.classic-case-study h4 {
+  font-family: 'SatishSans', sans-serif;
+}
+.classic-case-study .font-mono,
+.classic-case-study .font-sans,
+.classic-case-study .font-heading {
+  font-family: 'geistPixel', sans-serif;
+}
+
+/* Strictly 2 homepage fonts in Studio Case Studies: Inter + IBM Plex Mono */
+.studio-case-study,
+.studio-case-study h1,
+.studio-case-study h2,
+.studio-case-study h3,
+.studio-case-study h4,
+.studio-case-study .font-heading,
+.studio-case-study .font-sans {
+  font-family: var(--active-font-sans, var(--studio-sans), ui-sans-serif, system-ui, sans-serif);
+}
+.studio-case-study .font-mono {
+  font-family: var(--active-font-mono, var(--studio-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, monospace);
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -822,18 +852,18 @@ html[data-portfolio="studio"] [role="dialog"] * {
 @keyframes studio-role-wave {
   0% {
     opacity: 0;
-    filter: blur(5px);
-    transform: translateY(5px);
+    filter: blur(2px);
+    transform: translateY(3px);
   }
-  3.5%, 22% {
+  1.2%, 23.5% {
     opacity: 1;
     filter: blur(0px);
     transform: translateY(0);
   }
-  26%, 100% {
+  25.5%, 100% {
     opacity: 0;
-    filter: blur(4px);
-    transform: translateY(-4px);
+    filter: blur(2px);
+    transform: translateY(-3px);
   }
 }
 

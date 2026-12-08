@@ -229,6 +229,7 @@ export function ContactComposerSection() {
       }
 
       let relayDelivered = false
+      let relayHint = ""
       if (data.relayUrl) {
         try {
           const relayRes = await fetch(data.relayUrl, {
@@ -238,9 +239,10 @@ export function ContactComposerSection() {
               Accept: "application/json",
             },
             body: JSON.stringify({
-              message: trimmedMessage,
-              email: trimmedReplyTo || undefined,
+              name: trimmedReplyTo || "Portfolio Visitor",
+              email: trimmedReplyTo || recipientEmail,
               _replyto: trimmedReplyTo || undefined,
+              message: trimmedMessage,
               _subject: subject,
               _template: "table",
               _captcha: "false",
@@ -254,6 +256,9 @@ export function ContactComposerSection() {
           relayDelivered =
             relayRes.ok &&
             (relayData?.success === true || relayData?.success === "true")
+          if (!relayDelivered && typeof relayData?.message === "string") {
+            relayHint = relayData.message
+          }
         } catch {
           relayDelivered = false
         }
@@ -271,11 +276,15 @@ export function ContactComposerSection() {
         setReplyTo("")
       } else {
         playInterfaceSound("droplet")
+        const needsActivation = /activat/i.test(relayHint)
+        const noteText = needsActivation
+          ? `One-time FormSubmit activation sent to ${recipientEmail} — open it once, or send now via Gmail:`
+          : `Auto-relay unavailable without server key — send directly to ${recipientEmail} via Gmail:`
         setSentInfo({
           gmailUrl: fallbackGmailUrl,
           mailtoUrl: fallbackMailtoUrl,
           mode: "fallback",
-          statusNote: `Finish sending to ${recipientEmail} via Gmail or Mail app.`,
+          statusNote: noteText,
         })
       }
     } catch {

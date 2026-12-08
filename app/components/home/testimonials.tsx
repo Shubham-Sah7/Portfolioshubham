@@ -81,14 +81,14 @@ function TestimonialCard({
         <div className="relative flex-1 select-text">
           <span
             ref={quoteRef}
-            className="text-4xl text-zinc-200 font-serif absolute -top-4 -left-2 select-none pointer-events-none"
+            className="text-4xl text-zinc-300 font-serif absolute -top-4 -left-2 select-none pointer-events-none"
             style={{ display: "inline-block", transformOrigin: "center center" }}
           >
             &ldquo;
           </span>
           <p
-            className="text-sm text-zinc-400 leading-relaxed pl-5 transition-colors duration-500 group-hover/card:text-zinc-700 select-text cursor-text"
-            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
+            className="text-sm text-zinc-600 leading-relaxed pl-5 transition-colors duration-300 group-hover/card:text-zinc-900 select-text cursor-text"
+            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 400, userSelect: "text", WebkitUserSelect: "text" }}
           >
             {t.quote}
           </p>
@@ -119,8 +119,8 @@ function TestimonialCard({
             style={{ transformOrigin: "left center", transform: "scaleX(0)" }}
           />
           <div
-            className="text-xs text-gray-400 select-text cursor-text"
-            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 300, userSelect: "text", WebkitUserSelect: "text" }}
+            className="text-xs text-zinc-500 select-text cursor-text"
+            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: 400, userSelect: "text", WebkitUserSelect: "text" }}
           >
             {t.role}
           </div>
@@ -139,18 +139,18 @@ export default function Testimonials() {
       // Cards: staggered rise
       const cards = cardRefs.current.filter(Boolean)
       if (cards.length) {
-        gsap.set(cards, { opacity: 0, y: 44 })
+        gsap.set(cards, { opacity: 0.25, y: 20 })
         ScrollTrigger.create({
           trigger: cards[0],
-          start: "top 90%",
+          start: "top 96%",
           once: true,
           onEnter: () => {
             gsap.to(cards, {
               opacity: 1,
               y: 0,
-              duration: 0.85,
+              duration: 0.55,
               ease: "power3.out",
-              stagger: 0.13,
+              stagger: 0.1,
             })
           },
         })

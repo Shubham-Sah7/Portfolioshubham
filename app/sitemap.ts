@@ -8,6 +8,7 @@ const SITEMAP_ENTRIES: {
 }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/works/vity", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/works/zumlo", changeFrequency: "monthly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.9 },
   { path: "/sandbox", changeFrequency: "monthly", priority: 0.85 },
   { path: "/works/blumeHealth", changeFrequency: "monthly", priority: 0.85 },

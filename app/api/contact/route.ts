@@ -40,6 +40,7 @@ export async function POST(request: Request) {
     ? `Portfolio message from ${replyTo}`
     : "New message from shubhamsah.com"
   const formattedText = `${message}\n\n---\nFrom: ${replyTo || "Visitor (no reply email provided)"}\nTo: ${TARGET_EMAIL}`
+  const diagnostics: string[] = []
 
   // 1. Primary server transport: Resend API
   const resendKey = process.env.RESEND_API_KEY?.trim()
@@ -70,12 +71,16 @@ export async function POST(request: Request) {
           to: TARGET_EMAIL,
         })
       }
+      const errJson = (await res.json().catch(() => null)) as {
+        message?: string
+      } | null
+      diagnostics.push(`Resend (${res.status}): ${errJson?.message || "request rejected"}`)
     } catch {
-      // Fall through to secondary configured provider or client fallback
+      diagnostics.push("Resend: network failure")
     }
   }
 
-  // 2. Secondary server transport: Web3Forms API (free key bound to sahshubham953@gmail.com)
+  // 2. Secondary server transport: Web3Forms API (key bound to sahshubham953@gmail.com)
   const web3Key = (
     process.env.WEB3FORMS_ACCESS_KEY ||
     process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY
@@ -96,8 +101,11 @@ export async function POST(request: Request) {
           message,
         }),
       })
-      const data = (await res.json()) as { success?: boolean }
-      if (res.ok && data.success) {
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean
+        message?: string
+      } | null
+      if (res.ok && data?.success) {
         return NextResponse.json({
           ok: true,
           delivered: true,
@@ -105,24 +113,56 @@ export async function POST(request: Request) {
           to: TARGET_EMAIL,
         })
       }
+      diagnostics.push(`Web3Forms (${res.status}): ${data?.message || "submission failed"}`)
     } catch {
-      // Fall through to browser relay / direct compose links
+      diagnostics.push("Web3Forms: network failure")
     }
   }
 
-  // 3. No server mail key active: return verified fallback URLs targeting sahshubham953@gmail.com
+  // 3. Optional notification webhook (Slack / Discord / n8n / Make)
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim()
+  if (webhookUrl) {
+    try {
+      const res = await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          text: `${subjectText}\n${formattedText}`,
+          message,
+          replyTo: replyTo || null,
+          to: TARGET_EMAIL,
+        }),
+      })
+      if (res.ok) {
+        return NextResponse.json({
+          ok: true,
+          delivered: true,
+          provider: "webhook",
+          to: TARGET_EMAIL,
+        })
+      }
+      diagnostics.push(`Webhook (${res.status}) failed`)
+    } catch {
+      diagnostics.push("Webhook: network failure")
+    }
+  }
+
+  // 4. Fallback relay + direct compose URLs targeting sahshubham953@gmail.com
+  const bodyWithReply = replyTo ? `${message}\n\nReply to: ${replyTo}` : message
   const subject = encodeURIComponent(subjectText)
-  const bodyParam = encodeURIComponent(message)
+  const bodyParam = encodeURIComponent(bodyWithReply)
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(TARGET_EMAIL)}&su=${subject}&body=${bodyParam}`
   const mailtoUrl = `mailto:${TARGET_EMAIL}?subject=${subject}&body=${bodyParam}`
 
   return NextResponse.json({
     ok: true,
     delivered: false,
+    configured: Boolean(resendKey || web3Key || webhookUrl),
     provider: "browser-relay",
     to: TARGET_EMAIL,
-    relayUrl: `https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`,
+    relayUrl: `https://formsubmit.co/ajax/${TARGET_EMAIL}`,
     gmailUrl,
     mailtoUrl,
+    diagnostics,
   })
 }

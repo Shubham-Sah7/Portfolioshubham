@@ -17,7 +17,7 @@ const PlusAt = ({ x, v = 'bottom', desktop = false }: { x: string; v?: 'top' | '
       left: x,
       [v]: '-1px',
       transform: `translate(-50%, ${v === 'top' ? '-50%' : '50%'})`,
-      fontFamily: 'monospace',
+      fontFamily: 'geistPixel, sans-serif',
       fontSize: '13px',
       lineHeight: 1,
       color: '#9ca3af',
@@ -297,7 +297,7 @@ const SmartNation = () => {
                     ) : (
                       <span
                         style={{
-                          fontFamily: 'monospace',
+                          fontFamily: 'geistPixel, sans-serif',
                           fontSize: '11px',
                           lineHeight: 1,
                           color: '#9ca3af',
@@ -789,7 +789,7 @@ const SmartNation = () => {
                   <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: c.hex, display: 'block', flexShrink: 0, border: c.hex === '#FFFFFF' ? '1px solid #E5E7EB' : 'none' }} />
                   <div>
                     <p className="text-[10px] text-gray-500 leading-tight" style={{ fontFamily: 'geistPixel, sans-serif' }}>{c.name}</p>
-                    <p className="text-[10px] text-gray-400" style={{ fontFamily: 'monospace' }}>{c.hex}</p>
+                    <p className="text-[10px] text-gray-400" style={{ fontFamily: 'geistPixel, sans-serif' }}>{c.hex}</p>
                   </div>
                 </div>
               ))}
@@ -826,7 +826,7 @@ const SmartNation = () => {
                       className="text-gray-800 leading-snug flex-1"
                       style={{ fontFamily: 'Poppins, sans-serif', fontSize: t.size, fontWeight: t.weight === 'Bold' ? 700 : 400 }}
                     >{t.sample}</p>
-                    <p className="text-[10px] text-gray-300 shrink-0" style={{ fontFamily: 'monospace' }}>{t.size} · {t.weight}</p>
+                    <p className="text-[10px] text-gray-300 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.size} · {t.weight}</p>
                   </div>
                 ))}
               </div>

@@ -38,7 +38,6 @@ export function CareerSection() {
         number="05"
         label="Career"
         title="Career"
-        stamp="surya"
         rightSlot={
           <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
             2020 to Present

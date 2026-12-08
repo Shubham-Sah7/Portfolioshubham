@@ -72,11 +72,17 @@ const works: WorkItem[] = [
     image: '/images/projects/zumlo.png',
     year: '2024',
     available: true,
-    primaryHref: 'https://www.figma.com/design/GJ2YwM8zArbFeGY6Ga9p4k/Zumlo-2.0?node-id=1585-148986&t=Q2rbBLfVinoQR1Tf-1',
-    isExternalPrimary: true,
+    primaryHref: '/works/zumlo',
+    isExternalPrimary: false,
     ctas: [
       {
-        label: 'View Work',
+        label: 'Read Case Study',
+        href: '/works/zumlo',
+        external: false,
+        variant: 'primary',
+      },
+      {
+        label: 'View Figma',
         href: 'https://www.figma.com/design/GJ2YwM8zArbFeGY6Ga9p4k/Zumlo-2.0?node-id=1585-148986&t=Q2rbBLfVinoQR1Tf-1',
         external: true,
         variant: 'secondary',
@@ -262,7 +268,7 @@ export default function WorkGallery() {
                           sizes="(max-width: 1024px) 100vw, 50vw"
                           className={
                             work.title === 'Zumlo'
-                              ? 'object-contain object-center p-3 sm:p-4 transition-transform duration-500 group-hover/img:scale-[1.02]'
+                              ? 'object-cover object-center transition-transform duration-500 group-hover/img:scale-[1.02]'
                               : 'object-cover object-left-top transition-transform duration-500 group-hover/img:scale-[1.02]'
                           }
                           priority={work.num === '01'}
@@ -279,7 +285,11 @@ export default function WorkGallery() {
                           alt={work.title}
                           fill
                           sizes="(max-width: 1024px) 100vw, 50vw"
-                          className="object-cover object-left-top transition-transform duration-500 group-hover/img:scale-[1.02]"
+                          className={
+                            work.title === 'Zumlo'
+                              ? 'object-cover object-center transition-transform duration-500 group-hover/img:scale-[1.02]'
+                              : 'object-cover object-left-top transition-transform duration-500 group-hover/img:scale-[1.02]'
+                          }
                           priority={work.num === '01'}
                         />
                       </Link>

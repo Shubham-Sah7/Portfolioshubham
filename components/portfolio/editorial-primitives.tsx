@@ -7,10 +7,6 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Volume2, VolumeX, X } from 
 import { useTheme } from "next-themes"
 
 import {
-  PostageStamp,
-  type StampVariant,
-} from "@/components/portfolio/postage-stamp"
-import {
   isInterfaceSoundsEnabled,
   playInterfaceSound,
   serverInterfaceSoundsSnapshot,
@@ -73,39 +69,29 @@ export function SectionReveal({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  SectionHeading — Postage stamp emblem + editorial monospace numbering      */
+/*  SectionHeading — Editorial monospace numbering & heading                   */
 /* -------------------------------------------------------------------------- */
 export function SectionHeading({
   number,
   label,
   title,
-  stamp,
   rightSlot,
 }: {
   number: string
   label: string
   title: string
-  stamp?: StampVariant
   rightSlot?: React.ReactNode
 }) {
   return (
     <div className="mb-6 flex items-end justify-between gap-4 border-b border-border pb-3.5">
-      <div className="flex items-center gap-3.5">
-        {stamp ? (
-          <PostageStamp
-            variant={stamp}
-            className="-rotate-6 transition-transform duration-300 ease-out group-hover/section:rotate-12"
-          />
-        ) : null}
-        <div className="space-y-1">
-          <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">
-            <span>{number}</span>
-            <span>{label}</span>
-          </div>
-          <h2 className="font-heading text-[18px] font-medium tracking-[-0.02em] text-foreground">
-            {title}
-          </h2>
+      <div className="space-y-1">
+        <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">
+          <span>{number}</span>
+          <span>{label}</span>
         </div>
+        <h2 className="font-heading text-[18px] font-medium tracking-[-0.02em] text-foreground">
+          {title}
+        </h2>
       </div>
       {rightSlot ? <div className="shrink-0">{rightSlot}</div> : null}
     </div>
@@ -538,6 +524,11 @@ export function LightboxModal({
             alt={current.alt}
             width={current.width}
             height={current.height}
+            style={
+              current.width && current.width <= 450
+                ? { maxWidth: `${Math.max(current.width, 390)}px` }
+                : undefined
+            }
             className={cn(
               "max-h-[70vh] w-auto object-contain",
               current.invertInDark && !current.blendSketch && "dark:invert",

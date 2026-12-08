@@ -8,7 +8,18 @@ const COLORS = [
   '#000000', '#ef4444', '#f97316', '#eab308',
   '#22c55e', '#06b6d4', '#3b82f6', '#6366f1', '#ec4899',
 ]
-const SIZES = [2, 4, 8, 13]
+const SIZE_STEPS = [1, 2, 4, 6, 8, 12, 16, 20, 28, 36, 48]
+const MIN_SIZE = 1
+const MAX_SIZE = 48
+
+function stepBrushSize(current: number, dir: -1 | 1) {
+  if (dir > 0) {
+    const next = SIZE_STEPS.find(s => s > current)
+    return next ?? MAX_SIZE
+  }
+  const prev = [...SIZE_STEPS].reverse().find(s => s < current)
+  return prev ?? MIN_SIZE
+}
 
 export default function Playground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -19,6 +30,7 @@ export default function Playground() {
   const [tool,  setTool]  = useState<Tool>('pen')
   const [color, setColor] = useState('#000000')
   const [size,  setSize]  = useState(4)
+  const [sizeOpen, setSizeOpen] = useState(false)
   const [grid,  setGrid]  = useState(true)
   const [hist,  setHist]  = useState<ImageData[]>([])
   const [hIdx,  setHIdx]  = useState(-1)
@@ -92,6 +104,9 @@ export default function Playground() {
       if (e.key === 'm' || e.key === 'M') setTool('marker')
       if (e.key === 'r' || e.key === 'R') setTool('magic')
       if (e.key === 'e' || e.key === 'E') setTool('eraser')
+      if (e.key === '[') setSize(s => stepBrushSize(s, -1))
+      if (e.key === ']') setSize(s => stepBrushSize(s, 1))
+      if (e.key === 'Escape') setSizeOpen(false)
       if ((e.metaKey || e.ctrlKey) && e.key === 'z') { e.preventDefault(); undo() }
       if ((e.metaKey || e.ctrlKey) && (e.key === 'y' || (e.shiftKey && e.key === 'z'))) { e.preventDefault(); redo() }
     }
@@ -105,7 +120,7 @@ export default function Playground() {
     ctx.globalAlpha  = tool === 'marker' ? 0.35 : 1
     ctx.strokeStyle  = color
     ctx.fillStyle    = color
-    ctx.lineWidth    = tool === 'marker' ? size * 4 : size
+    ctx.lineWidth    = tool === 'marker' ? Math.min(size * 3.5, 96) : size
     ctx.lineCap      = 'round'
     ctx.lineJoin     = 'round'
   }
@@ -130,7 +145,7 @@ export default function Playground() {
       ctx.globalCompositeOperation = 'destination-out'
       ctx.globalAlpha = 1
       ctx.beginPath()
-      ctx.arc(p.x, p.y, size * 3, 0, Math.PI * 2)
+      ctx.arc(p.x, p.y, Math.max(8, size * 2.2), 0, Math.PI * 2)
       ctx.fill()
       return
     }
@@ -157,7 +172,7 @@ export default function Playground() {
 
   const cursor = tool === 'eraser' ? 'cursor-cell' : 'cursor-crosshair'
 
-  const Divider = () => <div className="w-px h-5 bg-gray-200 mx-0.5" />
+  const Divider = () => <div className="w-px h-5 bg-gray-200 mx-2.5 shrink-0" />
 
   return (
     <div className="fixed inset-0 bg-white" style={{ fontFamily: 'system-ui,-apple-system,sans-serif' }}>
@@ -173,51 +188,110 @@ export default function Playground() {
 
         {/* Right — floating toolbar */}
         <div className="pointer-events-auto">
-          <div className="flex items-center gap-1 bg-white/95 backdrop-blur border border-gray-200 shadow-md rounded-2xl px-3 py-2">
+          <div className="flex items-center bg-white/95 backdrop-blur border border-gray-200 shadow-sm rounded-[20px] p-2">
 
-            {/* Tools — bigger icons, strokeWidth 1.75 */}
-            {([
-              { id: 'pen'    as Tool, title: 'Pen (P)' },
-              { id: 'marker' as Tool, title: 'Marker (M)' },
-              { id: 'magic'  as Tool, title: 'Rectangle (R)' },
-              { id: 'eraser' as Tool, title: 'Eraser (E)' },
-            ]).map(t => (
-              <button key={t.id} onClick={() => setTool(t.id)} title={t.title}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl transition-all ${tool === t.id ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
-                {t.id === 'pen'    && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>}
-                {t.id === 'marker' && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.48 1.02 3.5 1.02 2.2 0 3-1.8 3-3.04 0-1.67-1.33-3.02-1.5-3.02z"/></svg>}
-                {t.id === 'magic'  && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>}
-                {t.id === 'eraser' && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>}
-              </button>
-            ))}
+            {/* Tools */}
+            <div className="flex items-center gap-1 shrink-0">
+              {([
+                { id: 'pen'    as Tool, title: 'Pen (P)' },
+                { id: 'marker' as Tool, title: 'Marker (M)' },
+                { id: 'magic'  as Tool, title: 'Rectangle (R)' },
+                { id: 'eraser' as Tool, title: 'Eraser (E)' },
+              ]).map(t => (
+                <button key={t.id} onClick={() => setTool(t.id)} title={t.title}
+                  className={`w-9 h-9 flex items-center justify-center rounded-[12px] transition-colors shrink-0 ${tool === t.id ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
+                  {t.id === 'pen'    && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>}
+                  {t.id === 'marker' && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1 1 2.48 1.02 3.5 1.02 2.2 0 3-1.8 3-3.04 0-1.67-1.33-3.02-1.5-3.02z"/></svg>}
+                  {t.id === 'magic'  && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>}
+                  {t.id === 'eraser' && <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>}
+                </button>
+              ))}
+            </div>
 
             <Divider />
 
-            {/* Sizes */}
-            {SIZES.map(s => (
-              <button key={s} onClick={() => setSize(s)} title={`Size ${s}`}
-                className={`w-9 h-9 flex items-center justify-center rounded-xl transition-all ${size === s ? 'bg-gray-100 ring-1 ring-gray-300' : 'hover:bg-gray-50'}`}>
-                <div className="rounded-full bg-gray-900 transition-all"
-                  style={{ width: Math.min(s * 2.4, 18), height: Math.min(s * 2.4, 18) }} />
+            {/* Sizes — decrease / live readout / increase */}
+            <div className="flex items-center gap-1 shrink-0">
+              <button
+                type="button"
+                disabled={size <= MIN_SIZE}
+                onClick={() => setSize(s => stepBrushSize(s, -1))}
+                aria-label="Decrease stroke size"
+                title="Decrease size ([)"
+                className="w-8 h-9 flex items-center justify-center rounded-[12px] text-gray-500 hover:text-gray-900 hover:bg-gray-100 disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 12h14"/></svg>
               </button>
-            ))}
+
+              <button
+                type="button"
+                onClick={() => setSizeOpen(o => !o)}
+                aria-expanded={sizeOpen}
+                aria-label={`Stroke size ${size}px — click for slider`}
+                title="Adjust stroke size"
+                className={`h-9 min-w-[60px] px-2 flex items-center justify-center gap-1.5 rounded-[12px] transition-colors cursor-pointer ${sizeOpen ? 'bg-gray-100 ring-1 ring-gray-300 text-gray-900' : 'hover:bg-gray-100 text-gray-700'}`}>
+                <span className="w-4 h-4 flex items-center justify-center shrink-0">
+                  <span className="rounded-full bg-gray-900 block transition-all"
+                    style={{ width: Math.min(16, Math.max(4, Math.round(4 + (size / MAX_SIZE) * 12))), height: Math.min(16, Math.max(4, Math.round(4 + (size / MAX_SIZE) * 12))) }} />
+                </span>
+                <span className="text-[11px] font-medium tabular-nums leading-none">{size}px</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={size >= MAX_SIZE}
+                onClick={() => setSize(s => stepBrushSize(s, 1))}
+                aria-label="Increase stroke size"
+                title="Increase size (])"
+                className="w-8 h-9 flex items-center justify-center rounded-[12px] text-gray-500 hover:text-gray-900 hover:bg-gray-100 disabled:opacity-25 disabled:pointer-events-none transition-colors cursor-pointer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
 
             <Divider />
 
             {/* Colors */}
-            {COLORS.map(c => (
-              <button key={c} onClick={() => setColor(c)} title={c}
-                className={`rounded-full transition-all hover:scale-110 ${color === c ? 'ring-2 ring-offset-1 ring-gray-400 scale-110' : ''}`}
-                style={{ width: 24, height: 24, background: c, flexShrink: 0 }} />
-            ))}
+            <div className="flex items-center gap-2.5 pl-0.5 pr-1.5 shrink-0">
+              {COLORS.map(c => (
+                <button key={c} onClick={() => setColor(c)} title={c}
+                  className={`rounded-full transition-transform hover:scale-105 shrink-0 ${color === c ? 'ring-2 ring-offset-2 ring-offset-white ring-gray-500' : ''}`}
+                  style={{ width: 22, height: 22, background: c }} />
+              ))}
 
-            {/* Custom */}
-            <label title="Custom color"
-              className={`rounded-full cursor-pointer hover:scale-110 transition-all overflow-hidden shrink-0 ${!COLORS.includes(color) ? 'ring-2 ring-offset-1 ring-gray-400 scale-110' : ''}`}
-              style={{ width: 24, height: 24, background: 'conic-gradient(red,yellow,green,cyan,blue,magenta,red)', flexShrink: 0 }}>
-              <input type="color" className="opacity-0 absolute w-0 h-0" value={color} onChange={e => setColor(e.target.value)} />
-            </label>
+              {/* Custom */}
+              <label title="Custom color"
+                className={`relative rounded-full cursor-pointer hover:scale-105 transition-transform overflow-hidden shrink-0 ${!COLORS.includes(color) ? 'ring-2 ring-offset-2 ring-offset-white ring-gray-500' : ''}`}
+                style={{ width: 22, height: 22, background: 'conic-gradient(red,yellow,green,cyan,blue,magenta,red)' }}>
+                <input type="color" className="opacity-0 absolute w-0 h-0" value={color} onChange={e => setColor(e.target.value)} />
+              </label>
+            </div>
           </div>
+
+          {sizeOpen && (
+            <div className="mt-2 ml-auto w-fit flex items-center gap-3 bg-white/95 backdrop-blur border border-gray-200 shadow-sm rounded-[14px] px-3 py-2">
+              <span className="text-[11px] font-medium text-gray-500 whitespace-nowrap">Size</span>
+              <input
+                type="range"
+                min={MIN_SIZE}
+                max={MAX_SIZE}
+                value={size}
+                onChange={e => setSize(Number(e.target.value))}
+                aria-label="Brush stroke width slider"
+                className="w-28 accent-gray-900 cursor-pointer"
+              />
+              <div className="flex items-center gap-1">
+                {[2, 6, 14, 28].map(preset => (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => setSize(preset)}
+                    className={`px-1.5 py-0.5 rounded-[6px] text-[10px] tabular-nums transition-colors cursor-pointer ${size === preset ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
+                  >
+                    {preset}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
       </div>
@@ -240,20 +314,22 @@ export default function Playground() {
 
       {/* ── Bottom bar ─────────────────────────────────────────── */}
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
-        <div className="flex items-center gap-0.5 bg-white/95 backdrop-blur border border-gray-200 shadow-md rounded-2xl px-2.5 py-2">
+        <div className="flex items-center gap-1 bg-white/95 backdrop-blur border border-gray-200 shadow-sm rounded-[20px] p-2">
 
           {/* Grid toggle */}
           <button onClick={() => setGrid(g => !g)} title="Toggle grid"
-            className={`w-9 h-9 flex items-center justify-center rounded-xl transition-all ${grid ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
+            className={`w-9 h-9 flex items-center justify-center rounded-[12px] transition-colors ${grid ? 'bg-gray-900 text-white' : 'text-gray-400 hover:text-gray-700 hover:bg-gray-100'}`}>
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
               <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
             </svg>
           </button>
 
+          <div className="w-px h-5 bg-gray-200 mx-1.5 shrink-0" />
+
           {/* Undo */}
           <button onClick={undo} disabled={hIdx <= 0} title="Undo ⌘Z"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-all">
+            className="w-9 h-9 flex items-center justify-center rounded-[12px] text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-colors">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
             </svg>
@@ -261,15 +337,17 @@ export default function Playground() {
 
           {/* Redo */}
           <button onClick={redo} disabled={hIdx >= hist.length - 1} title="Redo"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-all">
+            className="w-9 h-9 flex items-center justify-center rounded-[12px] text-gray-400 hover:text-gray-700 hover:bg-gray-100 disabled:opacity-25 transition-colors">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>
             </svg>
           </button>
 
+          <div className="w-px h-5 bg-gray-200 mx-1.5 shrink-0" />
+
           {/* Clear */}
           <button onClick={clear} title="Clear canvas"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-red-500 hover:bg-red-50 transition-all">
+            className="w-9 h-9 flex items-center justify-center rounded-[12px] text-gray-400 hover:text-red-500 hover:bg-red-50 transition-colors">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/>
             </svg>
@@ -277,7 +355,7 @@ export default function Playground() {
 
           {/* Download */}
           <button onClick={download} title="Download PNG"
-            className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-all">
+            className="w-9 h-9 flex items-center justify-center rounded-[12px] text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3v13"/><path d="m8 12 4 4 4-4"/><path d="M4 19h16"/>
             </svg>

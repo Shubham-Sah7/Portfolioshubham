@@ -129,7 +129,7 @@ export default function BlumeHealth() {
                         <span style={{ width: '7px', height: '7px', background: ACCENT, display: 'block' }} />
                       ) : (
                         <span
-                          style={{ fontFamily: 'monospace', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
+                          style={{ fontFamily: 'geistPixel, sans-serif', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
                           className="group-hover:text-gray-500 transition-colors duration-200"
                         >+</span>
                       )}
@@ -518,7 +518,7 @@ export default function BlumeHealth() {
 
           {/* Colour palette */}
           <div className="border-t border-gray-200 px-6 md:px-10 py-6 md:py-8">
-            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'CarmenSans, sans-serif' }}>Colour Palette</p>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-5" style={{ fontFamily: 'geistPixel, sans-serif' }}>Colour Palette</p>
             <div className="flex flex-wrap gap-3">
               {[
                 { hex: '#1F9E6F', name: 'Blume Green' },
@@ -551,7 +551,7 @@ export default function BlumeHealth() {
                   />
                   <span
                     className="text-xs tracking-wide whitespace-nowrap text-gray-600"
-                    style={{ fontFamily: 'monospace' }}
+                    style={{ fontFamily: 'geistPixel, sans-serif' }}
                   >
                     {c.hex}
                   </span>
@@ -562,7 +562,7 @@ export default function BlumeHealth() {
 
           {/* Typography */}
           <div className="border-t border-gray-200 px-6 md:px-10 py-6 md:py-8">
-            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'CarmenSans, sans-serif' }}>Typography</p>
+            <p className="text-[9px] uppercase tracking-widest text-gray-400 mb-6" style={{ fontFamily: 'geistPixel, sans-serif' }}>Typography</p>
             <p className="text-4xl md:text-5xl font-light leading-tight text-black" style={{ fontFamily: 'CarmenSans, sans-serif' }}>Carmen Sans</p>
             <p className="text-base text-gray-400 mt-3" style={{ fontFamily: 'CarmenSans, sans-serif', letterSpacing: '0.12em' }}>
               ABCDEFGHIJKLMNOPQRSTUVWXYZ &nbsp;&nbsp; abcdefghijklmnopqrstuvwxyz &nbsp;&nbsp; 0123456789
@@ -579,7 +579,7 @@ export default function BlumeHealth() {
                 { label: 'Body',  size: 'text-sm',                           sample: 'Built for independent US physicians who need to be visible across every platform patients use to find care.', tracking: '0em' },
               ].map((t) => (
                 <div key={t.label} className="flex items-baseline gap-6">
-                  <span className="text-[9px] uppercase tracking-widest text-gray-300 w-10 shrink-0" style={{ fontFamily: 'CarmenSans, sans-serif' }}>{t.label}</span>
+                  <span className="text-[9px] uppercase tracking-widest text-gray-300 w-10 shrink-0" style={{ fontFamily: 'geistPixel, sans-serif' }}>{t.label}</span>
                   <p
                     className={`${t.size} font-light text-black leading-snug`}
                     style={{ fontFamily: 'CarmenSans, sans-serif', letterSpacing: t.tracking }}

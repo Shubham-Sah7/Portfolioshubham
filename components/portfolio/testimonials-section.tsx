@@ -16,7 +16,6 @@ export function TestimonialsSection() {
         number="06"
         label="Testimonials"
         title="Founders Say"
-        stamp="laurel"
         rightSlot={
           <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
             01 to 03

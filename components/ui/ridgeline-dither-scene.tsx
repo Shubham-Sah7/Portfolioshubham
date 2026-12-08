@@ -745,7 +745,14 @@ export default function RidgelineDitherScene({
           </div>
 
           {/* Interactive Peak Pills Carousel / Strip */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-2 px-2 mask-linear">
+          <div
+            className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none no-scrollbar -mx-2 px-4"
+            style={{
+              scrollbarWidth: "none",
+              maskImage: "linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 28px), transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 16px, black calc(100% - 28px), transparent 100%)",
+            }}
+          >
             {FOURTEEN_PEAKS.map((peak) => {
               const isActive = activePeakId === peak.id
               return (

@@ -3,9 +3,9 @@ import { VitySwitcherView } from '@/components/portfolio-switcher/vity-switcher-
 import { CaseStudyJsonLd } from '@/components/seo/structured-data';
 import { buildPageMetadata } from '@/lib/seo';
 
-const title = "Maximem Vity Case Study | Shubham Sah — Senior Product Designer";
+const title = "Maximem Vity Case Study | Simplifying Personal AI Memory — Shubham Sah";
 const description =
-  "A shared memory layer that brings your context across ChatGPT, Claude, Gemini, and everyday AI workflows. UX architecture, consent models, and product ecosystem design.";
+  "Redesigning Vity to make personal AI memory easier to set up, understand, and use. Full UX evolution comparing the original multi-step flow to the streamlined product.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,

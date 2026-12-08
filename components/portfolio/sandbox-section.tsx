@@ -6,58 +6,14 @@ import Link from "next/link"
 import { ArrowRight, ArrowUpRight, RotateCcw } from "lucide-react"
 
 import {
-  LightboxImage,
-  LightboxModal,
   SectionHeading,
   SectionReveal,
 } from "@/components/portfolio/editorial-primitives"
 import { DESIGN_PROPOSALS } from "@/lib/portfolio-data"
 
-const LIGHTBOX_ASSETS: LightboxImage[] = [
-  {
-    src: "/images/Visuals/symita-V/symita-grid.png",
-    width: 1024,
-    height: 1024,
-    alt: "Symita logo construction grid diagram",
-    title: "Symita: Logo Construction",
-    caption: "Geometric grid and proportional mark geometry",
-    invertInDark: true,
-  },
-  {
-    src: "/images/Visuals/symita-V/symita-pink.png",
-    width: 1314,
-    height: 270,
-    alt: "Symita pink wordmark",
-    title: "Symita: Primary Wordmark",
-    caption: "Primary brand typography lockup",
-    backdrop: "paper",
-  },
-  {
-    src: "/images/Visuals/symita-V/symita-blue.png",
-    width: 1367,
-    height: 281,
-    alt: "Symita blue wordmark",
-    title: "Symita: Monochrome & Dark Ink Lockup",
-    caption: "Secondary identity contrast treatment",
-    backdrop: "paper",
-  },
-  {
-    src: "/images/HomeImages/color-wheel.webp",
-    width: 320,
-    height: 320,
-    alt: "Color Recall Lab wheel",
-    title: "Color Recall Lab",
-    caption:
-      "Humans can’t reliably recall colors. Five-color memory test experiment.",
-  },
-]
-
 export function SandboxSection() {
   const [symitaHovered, setSymitaHovered] = React.useState(false)
   const [symitaPinned, setSymitaPinned] = React.useState(false)
-  const [adamProgress, setAdamProgress] = React.useState(0.25)
-  const [lightboxIdx, setLightboxIdx] = React.useState<number | null>(null)
-  const [wordmarkBlue, setWordmarkBlue] = React.useState(false)
 
   const showGreen = symitaPinned || symitaHovered
 
@@ -151,9 +107,6 @@ export function SandboxSection() {
     }
   }
 
-  const gapInches = Math.max(0, (1 - adamProgress) * 8.2).toFixed(1)
-  const handsClose = adamProgress > 0.88
-
   return (
     <SectionReveal
       id="sandbox"
@@ -163,10 +116,9 @@ export function SandboxSection() {
         number="03"
         label="Experiments & Visuals"
         title="From my sandbox"
-        stamp="compass"
       />
 
-      {/* 2x2 Minimal Visual & Interactive Gallery */}
+      {/* 2-Card Minimal Visual & Interactive Row */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {/* 1. Symita Brand Mark (Hover preview / Click lock) */}
         <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-card">
@@ -213,143 +165,7 @@ export function SandboxSection() {
           </div>
         </div>
 
-        {/* 2. Symita Grid & Wordmarks */}
-        <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-card">
-          <div className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden bg-white dark:bg-[#141414]">
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(0)}
-              className="flex flex-1 cursor-zoom-in items-center justify-center overflow-hidden px-4 pt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foreground/25"
-              aria-label="Enlarge Symita construction grid"
-            >
-              <Image
-                src="/images/Visuals/symita-V/symita-grid.png"
-                alt="Symita logo construction grid diagram"
-                width={1024}
-                height={1024}
-                className="max-h-[124px] w-auto object-contain transition-transform duration-200 hover:scale-[1.03] dark:invert"
-              />
-            </button>
-            <div className="flex w-full items-center justify-between border-t border-border bg-[#fafafa] px-3.5 py-2">
-              <button
-                type="button"
-                onClick={() => setLightboxIdx(wordmarkBlue ? 2 : 1)}
-                className="cursor-zoom-in rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]/30"
-                aria-label="Inspect Symita wordmark"
-              >
-                <Image
-                  src={
-                    wordmarkBlue
-                      ? "/images/Visuals/symita-V/symita-blue.png"
-                      : "/images/Visuals/symita-V/symita-pink.png"
-                  }
-                  alt="Symita wordmark"
-                  width={wordmarkBlue ? 1367 : 1314}
-                  height={wordmarkBlue ? 281 : 270}
-                  className="h-3.5 w-auto object-contain"
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => setWordmarkBlue((v) => !v)}
-                className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.06em] text-[#575757] underline decoration-[#d4d4d0] underline-offset-2 hover:text-[#111111]"
-              >
-                {wordmarkBlue ? "Pink" : "Blue"}
-              </button>
-            </div>
-          </div>
-          <div className="flex items-center justify-between border-t border-border px-3.5 py-2.5">
-            <div>
-              <p className="font-heading text-[13.5px] font-medium text-foreground">
-                Symita Grid &amp; Type
-              </p>
-              <p className="text-[12px] text-muted-foreground">
-                Logo construction &amp; wordmark lockup
-              </p>
-            </div>
-            <span className="font-mono text-[10.5px] text-muted-foreground">
-              02
-            </span>
-          </div>
-        </div>
-
-        {/* 3. Creation of Adam Interactive Study */}
-        <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-card">
-          <div
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect()
-              const ratio = (e.clientX - rect.left) / rect.width
-              setAdamProgress(Math.min(1, Math.max(0, ratio)))
-            }}
-            className="relative flex aspect-[4/3] w-full flex-col justify-between overflow-hidden bg-surface p-3"
-          >
-            <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.08em] text-muted-foreground">
-              <span>LAB EXP. 07</span>
-              <span className="tabular-nums">
-                {handsClose ? "SPARK LIFE" : `${gapInches} IN GAP`}
-              </span>
-            </div>
-
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden">
-              <div className="relative flex h-28 w-1/2 items-center justify-end overflow-hidden">
-                <Image
-                  src="/images/lab/hand_god_sketch.png"
-                  alt="Hand of God sketch"
-                  width={1024}
-                  height={1024}
-                  style={{
-                    transform: `translateX(${(adamProgress - 0.15) * 14}px)`,
-                  }}
-                  className="aspect-square h-full w-auto object-contain brightness-[1.09] contrast-[1.18] mix-blend-multiply transition-transform duration-75 dark:brightness-[1.1] dark:contrast-[1.22] dark:invert dark:mix-blend-screen"
-                />
-              </div>
-              <div className="relative flex h-28 w-1/2 items-center justify-start overflow-hidden">
-                <Image
-                  src="/images/lab/hand_adam_sketch.png"
-                  alt="Hand of Adam sketch"
-                  width={1024}
-                  height={1024}
-                  style={{
-                    clipPath: "inset(0 0 0 13.5%)",
-                    transform: `translateX(${-(adamProgress - 0.15) * 14}px)`,
-                  }}
-                  className="-ml-[13.5%] aspect-square h-full w-auto object-contain brightness-[1.09] contrast-[1.18] mix-blend-multiply transition-transform duration-75 dark:brightness-[1.1] dark:contrast-[1.22] dark:invert dark:mix-blend-screen"
-                />
-              </div>
-            </div>
-
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.02}
-              value={adamProgress}
-              onChange={(e) => setAdamProgress(parseFloat(e.target.value))}
-              aria-label="Align Creation of Adam sketch hands"
-              className="h-1 w-full cursor-ew-resize accent-foreground"
-            />
-          </div>
-          <div className="flex items-center justify-between border-t border-border px-3.5 py-2.5">
-            <div>
-              <p className="font-heading text-[13.5px] font-medium text-foreground">
-                Creation of Adam
-              </p>
-              <p className="text-[12px] text-muted-foreground">
-                Move pointer or drag to align
-              </p>
-            </div>
-            <Link
-              href="/lab/creation"
-              aria-label="Open full Creation of Adam experiment"
-              className="inline-flex items-center gap-0.5 font-mono text-[10.5px] text-muted-foreground hover:text-foreground"
-            >
-              <span>Live</span>
-              <ArrowUpRight className="size-3" />
-            </Link>
-          </div>
-        </div>
-
-        {/* 4. Interactive Sketchpad (Footer Playground inspired) */}
+        {/* 2. Interactive Sketchpad (Footer Playground inspired) */}
         <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-card">
           <div
             className="relative aspect-[4/3] w-full bg-card"
@@ -438,9 +254,9 @@ export function SandboxSection() {
           ))}
         </div>
 
-        {/* Soft fade curtain + centered pill CTA matching kshv.me sandbox */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background via-background/85 to-transparent" />
-        <div className="relative z-10 -mt-5 flex justify-center">
+        {/* Soft fade curtain + centered Explore all CTA without overlapping copy */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-12 h-14 bg-gradient-to-t from-background/95 to-transparent" />
+        <div className="relative z-10 mt-4 flex justify-center">
           <Link
             href="/sandbox"
             className="group/explore inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[13px] font-medium text-background shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
@@ -450,13 +266,6 @@ export function SandboxSection() {
           </Link>
         </div>
       </div>
-
-      <LightboxModal
-        items={LIGHTBOX_ASSETS}
-        index={lightboxIdx}
-        onClose={() => setLightboxIdx(null)}
-        onChangeIndex={setLightboxIdx}
-      />
     </SectionReveal>
   )
 }

@@ -117,7 +117,7 @@ export default function SkinSage() {
                         <span style={{ width: '7px', height: '7px', background: ACCENT, display: 'block' }} />
                       ) : (
                         <span
-                          style={{ fontFamily: 'monospace', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
+                          style={{ fontFamily: 'geistPixel, sans-serif', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
                           className="group-hover:text-gray-500 transition-colors duration-200"
                         >+</span>
                       )}
@@ -414,7 +414,7 @@ export default function SkinSage() {
                   style={{ background: '#F9F9F7', border: '1px solid #E5E7EB', borderRadius: '999px' }}
                 >
                   <span style={{ width: '28px', height: '28px', borderRadius: '50%', background: c.hex, display: 'block', flexShrink: 0 }} />
-                  <span className="text-[11px] text-gray-500" style={{ fontFamily: 'monospace' }}>{c.hex}</span>
+                  <span className="text-[11px] text-gray-500" style={{ fontFamily: 'geistPixel, sans-serif' }}>{c.hex}</span>
                 </div>
               ))}
             </div>

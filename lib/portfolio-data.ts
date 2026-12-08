@@ -195,11 +195,16 @@ export const PROJECTS: ProjectItem[] = [
       "An all-in-one wellbeing app helping people find their safe space through mindfulness and meditation.",
     image: {
       src: "/images/projects/zumlo.png",
-      width: 1024,
-      height: 682,
-      alt: "Zumlo mobile wellbeing app screens",
+      width: 2880,
+      height: 1800,
+      alt: "Zumlo mobile wellbeing app screens showing Journaling, Today Dashboard, and Habit Tracking",
     },
     links: [
+      {
+        label: "Read Case Study",
+        href: "/works/zumlo",
+        external: false,
+      },
       {
         label: "View Figma",
         href: "https://www.figma.com/design/GJ2YwM8zArbFeGY6Ga9p4k/Zumlo-2.0?node-id=1585-148986&t=Q2rbBLfVinoQR1Tf-1",

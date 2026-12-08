@@ -1,0 +1,14 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Design Community (3-member collective emblem) -->
+  <!-- Left & Right member circles & shoulders -->
+  <circle cx="122" cy="156" r="26" fill="#EF4444" />
+  <path d="M78 242C78 214.386 98.5949 194 124 194C133.2 194 141.7 196.7 148.8 201.3" stroke="#EF4444" stroke-width="26" stroke-linecap="round" />
+  <circle cx="278" cy="156" r="26" fill="#EF4444" />
+  <path d="M322 242C322 214.386 301.405 194 276 194C266.8 194 258.3 196.7 251.2 201.3" stroke="#EF4444" stroke-width="26" stroke-linecap="round" />
+  <!-- Center foreground figure -->
+  <circle cx="200" cy="138" r="32" fill="#18181B" />
+  <path
+    d="M138 272C138 232.235 165.758 202 200 202C234.242 202 262 232.235 262 272H138Z"
+    fill="#18181B"
+  />
+</svg>

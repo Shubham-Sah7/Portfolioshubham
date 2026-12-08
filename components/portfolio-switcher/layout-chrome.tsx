@@ -11,7 +11,6 @@ import AmbientSound from "@/app/components/layout/AmbientSound"
 import { ClassicSoundEngine } from "@/app/components/layout/ClassicSoundEngine"
 import { usePortfolioEdition } from "@/components/portfolio-switcher/edition-provider"
 import { PortfolioSwitcher } from "@/components/portfolio-switcher/portfolio-switcher"
-import { RonaldoCompanion } from "@/components/portfolio/ronaldo-companion"
 import { StudioSoundEngine } from "@/components/portfolio/studio-sound-engine"
 
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
@@ -39,7 +38,6 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
       {isClassic ? <Footer /> : null}
       {isClassic ? <ClassicSoundEngine /> : null}
       {!isClassic ? <StudioSoundEngine /> : null}
-      {!isClassic ? <RonaldoCompanion /> : null}
       <PortfolioSwitcher />
     </>
   )

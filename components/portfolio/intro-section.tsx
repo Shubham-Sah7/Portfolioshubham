@@ -176,7 +176,7 @@ export function IntroSection() {
                     >
                       {Array.from(role).map((char, cIdx) => {
                         const delay =
-                          slotIdx * ROLE_SLOT_SECONDS - 0.45 + cIdx * 0.018
+                          slotIdx * ROLE_SLOT_SECONDS + cIdx * 0.014
                         return (
                           <span
                             key={cIdx}
@@ -255,7 +255,7 @@ export function IntroSection() {
         <span>I turn </span>
         <em
           onMouseEnter={() => playInterfaceSound("whisper")}
-          className="studio-slot-trigger mr-[0.06em] cursor-default italic text-foreground"
+          className="studio-slot-trigger mr-[0.22em] cursor-default italic text-foreground"
         >
           <SlotPhrase text="“can you build this?”" />
         </em>

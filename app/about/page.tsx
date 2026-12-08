@@ -10,14 +10,14 @@ const companies: {
   shadow: string;
   tags: { label: string; rotate: number; x: number }[];
 }[] = [
-  { src: "/images/inAbout/Abhi.svg",       name: "Unscript",      year: "2025",           shadow: "rgba(99, 102, 241, 0.22)",  tags: [{ label: "AI", rotate: -9, x: -26 }, { label: "SaaS", rotate: 6, x: 28 }] },
-  { src: "/images/inAbout/blumeH.svg",     name: "Signzy",        year: "2023 - 2024",    shadow: "rgba(52, 211, 153, 0.28)",  tags: [{ label: "Fintech", rotate: -7, x: -26 }, { label: "Enterprise", rotate: 5, x: 30 }] },
-  { src: "/images/inAbout/SR.svg",         name: "Symita",        year: "2024",           shadow: "rgba(109, 84, 224, 0.25)",  tags: [{ label: "SaaS", rotate: -8, x: -24 }, { label: "Enterprise", rotate: 6, x: 30 }] },
-  { src: "/images/inAbout/SS.svg",         name: "MedEase",       year: "2024",           shadow: "rgba(34, 197, 94, 0.28)",   tags: [{ label: "AI", rotate: -6, x: -24 }, { label: "Health-Tech", rotate: 8, x: 30 }] },
-  { src: "/images/inAbout/fuellstack.svg", name: "Design Systems", year: "2022 - Present", shadow: "rgba(220, 88, 20, 0.25)",   tags: [{ label: "Systems", rotate: -7, x: 0 }] },
-  { src: "/images/inAbout/LV.svg",         name: "Branding",      year: "2020 - Present", shadow: "rgba(109, 84, 224, 0.25)",  tags: [{ label: "Brand", rotate: 7, x: 0 }] },
-  { src: "/images/inAbout/Storuage.svg",   name: "IIT Patna",     year: "2024 - Present", shadow: "rgba(245, 158, 11, 0.28)",  tags: [{ label: "PM", rotate: -6, x: -28 }, { label: "Research", rotate: 5, x: 34 }] },
-  { src: "/images/inAbout/Wagwan.svg",     name: "Community",     year: "2020 - Present", shadow: "rgba(239, 68, 68, 0.25)",   tags: [{ label: "2000+", rotate: -7, x: -22 }, { label: "Members", rotate: 6, x: 24 }] },
+  { src: "/images/inAbout/unscript.svg",       name: "Unscript",       year: "2025",           shadow: "rgba(247, 119, 62, 0.28)", tags: [{ label: "AI", rotate: -9, x: -26 }, { label: "SaaS", rotate: 6, x: 28 }] },
+  { src: "/images/inAbout/signzy.svg",         name: "Signzy",         year: "2023 - 2024",    shadow: "rgba(17, 24, 39, 0.22)",   tags: [{ label: "Fintech", rotate: -7, x: -26 }, { label: "Enterprise", rotate: 5, x: 30 }] },
+  { src: "/images/inAbout/symita.svg",         name: "Symita",         year: "2024",           shadow: "rgba(243, 136, 158, 0.3)", tags: [{ label: "SaaS", rotate: -8, x: -24 }, { label: "Enterprise", rotate: 6, x: 30 }] },
+  { src: "/images/inAbout/medease.svg",        name: "MedEase",        year: "2024",           shadow: "rgba(0, 0, 167, 0.25)",    tags: [{ label: "AI", rotate: -6, x: -24 }, { label: "Health-Tech", rotate: 8, x: 30 }] },
+  { src: "/images/inAbout/design-systems.svg", name: "Design Systems", year: "2022 - Present", shadow: "rgba(234, 88, 12, 0.25)",  tags: [{ label: "Systems", rotate: -7, x: 0 }] },
+  { src: "/images/inAbout/branding.svg",       name: "Branding",       year: "2020 - Present", shadow: "rgba(91, 70, 229, 0.25)",  tags: [{ label: "Brand", rotate: 7, x: 0 }] },
+  { src: "/images/inAbout/iit-patna.png",      name: "IIT Patna",      year: "2024 - Present", shadow: "rgba(15, 76, 129, 0.25)",  tags: [{ label: "PM", rotate: -6, x: -28 }, { label: "Research", rotate: 5, x: 34 }] },
+  { src: "/images/inAbout/community.svg",      name: "Community",      year: "2020 - Present", shadow: "rgba(239, 68, 68, 0.25)",  tags: [{ label: "2000+", rotate: -7, x: -22 }, { label: "Members", rotate: 6, x: 24 }] },
 ];
 
 export default function About() {
@@ -51,7 +51,7 @@ export default function About() {
           <p className="text-xs uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>
             Currently striving toward
           </p>
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+          <div className="flex flex-wrap items-baseline gap-x-4 sm:gap-x-6 gap-y-1.5">
             {[
               "An artist's soul.",
               "An athlete's body.",
@@ -151,7 +151,7 @@ export default function About() {
           >
             Working at the intersection of Design, Product, and AI. These are some of the projects and companies I've worked with.
           </p>
-          <div className="grid grid-cols-4 justify-items-center gap-8 md:gap-12 pb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 justify-items-center gap-x-6 gap-y-8 md:gap-12 pb-4">
             {companies.map((co, i) => {
               const isHovered = hovered === i;
               return (
@@ -312,10 +312,10 @@ export default function About() {
           >
             If you're building something and need a designer who takes full ownership, let's talk.
           </p>
-          <div className="inline-flex items-stretch gap-0">
+          <div className="flex flex-col sm:inline-flex sm:flex-row items-stretch gap-0 max-w-full">
             <a
               href="mailto:sahshubham953@gmail.com"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-gray-200 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-all duration-200"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-gray-200 text-sm text-gray-500 hover:border-gray-400 hover:text-gray-800 transition-all duration-200"
               style={{ fontFamily: "geistPixel, sans-serif", letterSpacing: "0.05em" }}
             >
               say hello
@@ -324,7 +324,7 @@ export default function About() {
               </svg>
             </a>
             <div
-              className="flex items-center px-5 border border-l-0 border-gray-200 text-sm text-gray-400 select-all cursor-pointer"
+              className="flex items-center justify-center px-5 py-3 sm:py-0 border border-t-0 sm:border-t sm:border-l-0 border-gray-200 text-sm text-gray-400 select-all cursor-pointer"
               style={{ fontFamily: "geistPixel, sans-serif", letterSpacing: "0.03em" }}
             >
               sahshubham953@gmail.com

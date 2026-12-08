@@ -18,7 +18,6 @@ export function ProjectsSection() {
         number="02"
         label="Selected Projects"
         title="Projects"
-        stamp="chakra"
         rightSlot={
           <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
             01 to 04

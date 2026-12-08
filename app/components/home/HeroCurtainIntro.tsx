@@ -338,7 +338,7 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
               width={62}
               height={62}
               draggable={false}
-              className="mb-0 md:mb-16 pointer-events-none select-none"
+              className="mb-2 md:mb-10 pointer-events-none select-none opacity-85"
               style={{ mixBlendMode: "multiply", filter: "invert(1)", transform: "rotate(180deg)" }}
             />
           </div>
@@ -347,7 +347,7 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
           <div
             ref={badgeRef}
             className="relative border border-zinc-200 bg-zinc-50/80 px-4 py-1 text-[9px] md:text-[10px] tracking-[0.18em] text-zinc-500 mb-1 md:mb-3 select-text cursor-text will-change-transform"
-            style={{ fontFamily: "Poppins, sans-serif", fontWeight: "500", userSelect: "text", WebkitUserSelect: "text" }}
+            style={{ fontFamily: "geistPixel, sans-serif", fontWeight: "400", userSelect: "text", WebkitUserSelect: "text" }}
           >
             <Plus h="left" v="top" />
             <Plus h="right" v="top" />
@@ -380,20 +380,20 @@ export default function HeroCurtainIntro({ onIntroComplete }: HeroCurtainIntroPr
           </h1>
 
           {/* Credentials and Subtitle */}
-          <div ref={subheadingRef} className="flex flex-col items-center will-change-transform">
+          <div ref={subheadingRef} className="flex flex-col items-center px-5 will-change-transform">
             <p
-              className="text-sm md:text-base text-gray-400 leading-relaxed max-w-2xl flex flex-col items-center text-center gap-y-1 md:gap-y-0.5 select-text cursor-text"
-              style={{ fontFamily: "geistPixel, sans-serif", fontWeight: "300", userSelect: "text", WebkitUserSelect: "text" }}
+              className="text-sm md:text-base text-zinc-500 leading-relaxed max-w-2xl flex flex-col items-center text-center gap-y-1.5 md:gap-y-1 select-text cursor-text"
+              style={{ fontFamily: "geistPixel, sans-serif", fontWeight: "400", userSelect: "text", WebkitUserSelect: "text" }}
             >
               <span className="block select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
                 Building Products for Global Companies & Startups
               </span>
-              <span className="flex flex-wrap justify-center gap-x-1.5 mt-0.5 md:mt-0 select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
+              <span className="flex flex-wrap justify-center gap-x-3 sm:gap-x-1.5 gap-y-1 mt-0.5 md:mt-0 select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
                 <span className="whitespace-nowrap select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
-                  25K+ on LinkedIn <span className="text-gray-300 ml-1.5">•</span>
+                  25K+ on LinkedIn <span className="hidden sm:inline text-zinc-300 ml-1.5">•</span>
                 </span>
                 <span className="whitespace-nowrap select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
-                  Founded a 2K+ Design Community <span className="text-gray-300 ml-1.5">•</span>
+                  Founded a 2K+ Design Community <span className="hidden sm:inline text-zinc-300 ml-1.5">•</span>
                 </span>
                 <span className="whitespace-nowrap select-text cursor-text" style={{ userSelect: "text", WebkitUserSelect: "text" }}>
                   IIT Patna MBA

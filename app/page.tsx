@@ -109,6 +109,11 @@ export default async function Home({ searchParams }: HomeProps) {
             },
             {
               "@type": "CreativeWork",
+              name: "Zumlo Case Study",
+              url: `${SITE_URL}/works/zumlo`,
+            },
+            {
+              "@type": "CreativeWork",
               name: "Blume Health Case Study",
               url: `${SITE_URL}/works/blumeHealth`,
             },

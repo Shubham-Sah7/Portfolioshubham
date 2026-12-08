@@ -5,6 +5,12 @@ import Image from 'next/image'
 
 const allWorks = [
   {
+    title: 'Zumlo',
+    href: '/works/zumlo',
+    image: '/images/projects/zumlo.png',
+    tags: ['Wellbeing', 'iOS'],
+  },
+  {
     title: 'Smart Nation',
     href: '/works/smartNation',
     image: '/images/WorkImages/smartNationImages/SN-thumb.png',

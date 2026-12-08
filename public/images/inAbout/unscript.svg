@@ -1,0 +1,39 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="unscriptWarm" x1="110" y1="100" x2="255" y2="285" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA24C" />
+      <stop offset="52%" stop-color="#F7773E" />
+      <stop offset="100%" stop-color="#EA4E42" />
+    </linearGradient>
+    <linearGradient id="unscriptCool" x1="215" y1="102" x2="295" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D559B" />
+      <stop offset="55%" stop-color="#1188BE" />
+      <stop offset="100%" stop-color="#22CBD8" />
+    </linearGradient>
+    <linearGradient id="unscriptPlay" x1="165" y1="145" x2="245" y2="245" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#121215" />
+      <stop offset="100%" stop-color="#3B3B42" />
+    </linearGradient>
+  </defs>
+  <!-- Warm amber-to-coral crescent arc (left & bottom) -->
+  <path
+    d="M161.6 108.5 A 99 99 0 1 0 258.5 279.6"
+    stroke="url(#unscriptWarm)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Deep-blue-to-cyan arc (top-right) -->
+  <path
+    d="M215.4 102.2 A 99 99 0 0 1 292.6 235.5"
+    stroke="url(#unscriptCool)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <!-- Dark rounded play triangle with inner cutout -->
+  <path
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+    d="M169.5 147.8C163.2 144.1 155 148.7 155 156V244C155 251.3 163.2 255.9 169.5 252.2L245.5 208.2C251.8 204.5 251.8 195.5 245.5 191.8L169.5 147.8ZM177 177.2V222.8L216.2 200L177 177.2Z"
+    fill="url(#unscriptPlay)"
+  />
+</svg>

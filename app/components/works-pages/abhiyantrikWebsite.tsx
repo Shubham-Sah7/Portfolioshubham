@@ -104,7 +104,7 @@ const AbhiyantrikWebsite = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen mt-16">
+    <div className="classic-case-study bg-white min-h-screen mt-16" style={{ fontFamily: 'geistPixel, sans-serif' }}>
 
       {/* ── Sticky left sidebar - portalled to body ───────── */}
       {mounted && createPortal(
@@ -123,8 +123,8 @@ const AbhiyantrikWebsite = () => {
             }}
           />
           <nav
-            className="hidden xl:flex fixed z-[9999]"
-            style={{ top: '50%', transform: 'translateY(-50%)', left: '26px' }}
+            className="classic-case-study hidden xl:flex fixed z-[9999]"
+            style={{ top: '50%', transform: 'translateY(-50%)', left: '26px', fontFamily: 'geistPixel, sans-serif' }}
           >
             <div className="flex flex-col">
               {sections.map((s) => {
@@ -147,7 +147,7 @@ const AbhiyantrikWebsite = () => {
                         <span style={{ width: '7px', height: '7px', background: '#111827', display: 'block' }} />
                       ) : (
                         <span
-                          style={{ fontFamily: 'monospace', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
+                          style={{ fontFamily: 'geistPixel, sans-serif', fontSize: '11px', lineHeight: 1, color: '#9ca3af', display: 'block' }}
                           className="group-hover:text-gray-500 transition-colors duration-200"
                         >+</span>
                       )}
@@ -177,7 +177,7 @@ const AbhiyantrikWebsite = () => {
             <div className="w-10 h-10 md:w-12 md:h-12 flex items-center">
               <Image src="/images/WorkImages/abhiyantrikImages/abhiyantrik-logo.png" alt="Abhiyantrik Logo" width={48} height={48} className="w-full h-full object-contain" />
             </div>
-            <h1 className="text-2xl md:text-4xl font-light" style={{ fontFamily: 'Garamond, Georgia, serif' }}>Abhiyantrik</h1>
+            <h1 className="text-2xl md:text-4xl font-light" style={{ fontFamily: 'SatishSans, sans-serif' }}>Abhiyantrik</h1>
             <Image src="/images/logo.png" alt="SA26" width={40} height={40} className="w-8 h-8 md:w-10 md:h-10 object-contain opacity-20" />
             <Plus h="left" /><Plus h="right" />
           </div>
@@ -204,7 +204,7 @@ const AbhiyantrikWebsite = () => {
           {/* ── 01 · Landing Page ────────────────────────── */}
           <div id="aby-01" className="relative overflow-visible border-b border-gray-200">
             <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
-              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'Garamond, Georgia, serif' }}>Landing Page</h2>
+              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Landing Page</h2>
               <Plus h="left" /><Plus h="right" />
             </div>
             <div className="relative overflow-visible px-6 md:px-10 py-8 flex flex-col gap-6">
@@ -222,14 +222,14 @@ const AbhiyantrikWebsite = () => {
           {/* ── 02 · Flow ────────────────────────────────── */}
           <div id="aby-02" className="relative overflow-visible border-b border-gray-200">
             <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
-              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'Garamond, Georgia, serif' }}>Flow</h2>
+              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Flow</h2>
               <Plus h="left" /><Plus h="right" />
             </div>
             <div className="px-6 md:px-10 py-8 md:py-12">
               <div className="flex items-center justify-center mb-8">
                 <Image src="/images/WorkImages/abhiyantrikImages/flow.png" alt="Development Flow" width={1400} height={600} className="w-full md:w-2/3 max-w-2xl h-auto mx-auto" />
               </div>
-              <h3 className="text-xl md:text-2xl font-light mb-4" style={{ fontFamily: 'Garamond, Georgia, serif' }}>From Concept to Deployment</h3>
+              <h3 className="text-xl md:text-2xl font-light mb-4" style={{ fontFamily: 'SatishSans, sans-serif' }}>From Concept to Deployment</h3>
               <p className="text-sm text-gray-500 leading-relaxed w-full" style={{ fontFamily: 'geistPixel, sans-serif' }}>
                 Started with the idea of bringing an interactive product experience into the website itself, so users could feel the product before they buy. Concept got confirmed, then moved into full Figma design for the entire site. Created all 3D assets and visuals in Blender and Photoshop. Moved into development using Claude AI to vibe-code and complete the build, then deployed live.
               </p>
@@ -240,7 +240,7 @@ const AbhiyantrikWebsite = () => {
           {/* ── 03 · Interactive Product Experience - header + intro + toggle ── */}
           <div id="aby-03" className="relative overflow-visible">
             <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
-              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'Garamond, Georgia, serif' }}>Interactive Product Experience</h2>
+              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>Interactive Product Experience</h2>
               <Plus h="left" /><Plus h="right" />
             </div>
             <div className="px-6 md:px-10 py-8 flex flex-col gap-6">
@@ -383,7 +383,7 @@ const AbhiyantrikWebsite = () => {
           {/* ── 04 · 3D Product Mockup ─────────────────────── */}
           <div id="aby-04" className="relative overflow-visible border-b border-gray-200">
             <div className="relative overflow-visible px-6 md:px-10 py-6 border-b border-gray-200 flex items-baseline gap-4">
-              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'Garamond, Georgia, serif' }}>3D Product Mockups</h2>
+              <h2 className="text-2xl md:text-3xl font-light text-black" style={{ fontFamily: 'SatishSans, sans-serif' }}>3D Product Mockups</h2>
               <Plus h="left" /><Plus h="right" />
             </div>
             <div className="flex flex-col">
@@ -430,7 +430,7 @@ const AbhiyantrikWebsite = () => {
           <Plus h="left" v="top" /><Plus h="right" v="top" /><Plus h="left" /><Plus h="right" />
           <div>
             <p className="text-[10px] uppercase tracking-widest text-gray-400 mb-3" style={{ fontFamily: 'geistPixel, sans-serif' }}>Let&apos;s Work Together</p>
-            <h3 className="text-3xl md:text-4xl font-light text-gray-900 leading-snug" style={{ fontFamily: 'Garamond, Georgia, serif' }}>
+            <h3 className="text-3xl md:text-4xl font-light text-gray-900 leading-snug" style={{ fontFamily: 'SatishSans, sans-serif' }}>
               Great products happen<br />when the right people meet.
             </h3>
             <p className="text-sm text-gray-400 mt-3 max-w-md" style={{ fontFamily: 'geistPixel, sans-serif' }}>
@@ -452,7 +452,7 @@ const AbhiyantrikWebsite = () => {
         <div className="max-w-5xl mx-auto px-6 md:px-10 pb-10">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-2">
             <p className="text-gray-300 text-xs" style={{ fontFamily: 'geistPixel, sans-serif' }}>&copy; {new Date().getFullYear()} Satish Hebbal. All rights reserved.</p>
-            <p className="text-gray-200 text-xs" style={{ fontFamily: 'Garamond, Georgia, serif' }}>Designed &amp; built by Satish</p>
+            <p className="text-gray-200 text-xs" style={{ fontFamily: 'geistPixel, sans-serif' }}>Designed &amp; built by Satish</p>
           </div>
         </div>
       </div>

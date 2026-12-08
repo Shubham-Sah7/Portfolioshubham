@@ -78,51 +78,12 @@ export default function Navbar() {
   const showWhiteNav = pathname === '/lab/walkman' && !isLightPage
 
   useEffect(() => {
-    // Create the SVG displacement map for liquid glass effect
-    const mapSvg = `
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
-        <radialGradient id="lensGradient">
-          <stop offset="0%" stop-color="white" stop-opacity="1" />
-          <stop offset="55%" stop-color="gray" stop-opacity="0.4" />
-          <stop offset="80%" stop-color="black" stop-opacity="0.6" />
-          <stop offset="100%" stop-color="white" stop-opacity="1" />
-        </radialGradient>
-        <rect width="1" height="1" fill="url(#lensGradient)" />
-      </svg>
-    `
-
-    const encodedMap = encodeURIComponent(mapSvg)
-
-    // Create and inject the filter SVG
-    const filterSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg")
-    filterSvg.style.position = "fixed"
-    filterSvg.style.top = "-10000px"
-    filterSvg.innerHTML = `
-      <defs>
-        <filter id="liquid-lens" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-          <feImage href="data:image/svg+xml;charset=utf-8,${encodedMap}" result="displacementMap" />
-          <feDisplacementMap in="SourceGraphic" in2="displacementMap" scale="40" xChannelSelector="R" yChannelSelector="G" result="displaced" />
-          <feGaussianBlur in="displaced" stdDeviation="3" result="blurred" />
-          <feMorphology operator="dilate" radius="1" in="blurred" result="expanded" />
-          <feComposite in="expanded" in2="SourceGraphic" operator="over" />
-        </filter>
-      </defs>
-    `
-
-    document.body.appendChild(filterSvg)
-
     // Animate navbar entrance
     if (navRef.current) {
       gsap.fromTo(navRef.current,
         { y: -100, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "back.out(1.7)", delay: 0.2 }
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.15 }
       )
-    }
-
-    return () => {
-      if (filterSvg && filterSvg.parentNode) {
-        filterSvg.parentNode.removeChild(filterSvg)
-      }
     }
   }, [])
 
@@ -264,52 +225,49 @@ export default function Navbar() {
     <div className="fixed top-0 left-0 right-0 flex justify-center px-3 py-3 md:py-4 pointer-events-none" style={{ zIndex: 10005 }}>
       <nav
         ref={navRef}
-        className={`flex items-center rounded-none py-1 relative transition-all duration-300 hover:shadow-lg pointer-events-auto w-auto max-w-[calc(100vw-24px)] justify-center md:justify-start ${
+        className={`flex items-center rounded-none py-1.5 relative transition-all duration-300 pointer-events-auto w-auto max-w-[calc(100vw-24px)] justify-center ${
           isMounted
-            ? "gap-1 sm:gap-3 md:gap-6 px-3 sm:px-4 md:px-6"
-            : "gap-1 px-3"
+            ? "gap-1.5 sm:gap-3 md:gap-4 px-3.5 sm:px-5 md:px-6"
+            : "gap-1.5 px-3.5"
         }`}
         style={{
-          background: showWhiteNav ? 'rgba(255,255,255,0.06)' : 'rgba(255, 255, 255, 0.08)',
-          backdropFilter: 'url(#liquid-lens) blur(2px)',
-          border: showWhiteNav ? '2px solid rgba(255,255,255,0.14)' : '2px solid rgb(212, 212, 216)',
-          boxShadow: `
-            inset 0 1px 0 rgba(255, 255, 255, 0.2),
-            inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-            0 8px 24px rgba(0, 0, 0, 0.1)
-          `
+          background: showWhiteNav ? 'rgba(20,20,24,0.72)' : 'rgba(254, 251, 244, 0.88)',
+          backdropFilter: 'blur(12px) saturate(150%)',
+          WebkitBackdropFilter: 'blur(12px) saturate(150%)',
+          border: showWhiteNav ? '1px solid rgba(255,255,255,0.16)' : '1px solid rgb(212, 212, 216)',
+          boxShadow: '0 6px 20px rgba(0, 0, 0, 0.06)'
         }}
       >
         {/* Corner squares - half outside */}
-        <div className={`hidden md:block absolute -top-1 -left-1 w-2 h-2 ${showWhiteNav ? 'bg-white/25' : 'bg-zinc-300'}`} />
-        <div className={`hidden md:block absolute -top-1 -right-1 w-2 h-2 ${showWhiteNav ? 'bg-white/25' : 'bg-zinc-300'}`} />
-        <div className={`hidden md:block absolute -bottom-1 -left-1 w-2 h-2 ${showWhiteNav ? 'bg-white/25' : 'bg-zinc-300'}`} />
-        <div className={`hidden md:block absolute -bottom-1 -right-1 w-2 h-2 ${showWhiteNav ? 'bg-white/25' : 'bg-zinc-300'}`} />
+        <div className={`hidden md:block absolute -top-1 -left-1 w-1.5 h-1.5 ${showWhiteNav ? 'bg-white/30' : 'bg-zinc-400/70'}`} />
+        <div className={`hidden md:block absolute -top-1 -right-1 w-1.5 h-1.5 ${showWhiteNav ? 'bg-white/30' : 'bg-zinc-400/70'}`} />
+        <div className={`hidden md:block absolute -bottom-1 -left-1 w-1.5 h-1.5 ${showWhiteNav ? 'bg-white/30' : 'bg-zinc-400/70'}`} />
+        <div className={`hidden md:block absolute -bottom-1 -right-1 w-1.5 h-1.5 ${showWhiteNav ? 'bg-white/30' : 'bg-zinc-400/70'}`} />
          {navItems.map((item, index) => (
-          <div key={item.name} className={`flex items-center ${isMounted ? "gap-0.5 md:gap-3" : "gap-0.5"}`}>
+          <div key={item.name} className={`flex items-center ${isMounted ? "gap-1.5 md:gap-4" : "gap-1.5"}`}>
             <button
               data-sound-custom
               onClick={(e) => handleNavigation(item, e)}
-              className={`cursor-pointer font-light transition-all duration-300 relative hover:text-black hover:scale-105 py-2 px-2.5 md:py-1 md:px-2 ${
+              className={`cursor-pointer transition-colors duration-200 relative hover:text-black py-1.5 px-2 md:py-1 md:px-1.5 ${
                 isMounted ? "text-xs md:text-sm" : "text-sm"
               } ${
                 (item.name === "Home" && pathname === '/') ||
                 (item.name !== "Home" && pathname === item.href) ||
                 (item.name === "Work" && pathname.startsWith('/works/')) ||
                 (item.name === "Craft" && pathname.startsWith('/lab'))
-                  ? "text-black"
+                  ? "text-black font-medium"
                   : (item.name === "Unplug" && pathname.startsWith('/unplugged/'))
-                    ? "text-zinc-700"
+                    ? "text-zinc-600"
                     : (pathname.startsWith('/unplugged/') || showWhiteNav)
                       ? "text-white"
-                      : "text-zinc-700"
+                      : "text-zinc-600"
               }`}
               style={{ fontFamily: 'geistPixel, sans-serif', fontWeight: '400' }}
             >
               {item.name}
             </button>
             {index < navItems.length - 1 && (
-              <span className={`${showWhiteNav ? 'text-white/25' : 'text-zinc-300'} ${isMounted ? "text-[7px] md:text-[10px]" : "text-[10px]"}`}>•</span>
+              <span className={`${showWhiteNav ? 'text-white/25' : 'text-zinc-300'} ${isMounted ? "text-[7px] md:text-[9px]" : "text-[9px]"}`}>•</span>
             )}
           </div>
         ))}

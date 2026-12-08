@@ -60,7 +60,9 @@ function isClassicOnlyRoute(pathname: string | null): boolean {
   if (!pathname) return false
   return (
     pathname === "/about" ||
-    (pathname.startsWith("/works/") && pathname !== "/works/vity") ||
+    (pathname.startsWith("/works/") &&
+      pathname !== "/works/vity" &&
+      pathname !== "/works/zumlo") ||
     pathname.startsWith("/lab") ||
     pathname.startsWith("/proposals") ||
     pathname.startsWith("/unplugged") ||
@@ -135,7 +137,12 @@ export function PortfolioEditionProvider({
 
   const switchEdition = React.useCallback(
     (next: PortfolioEdition) => {
-      if (next === effectiveEdition && (pathname === "/" || pathname === "/works/vity")) {
+      if (
+        next === effectiveEdition &&
+        (pathname === "/" ||
+          pathname === "/works/vity" ||
+          pathname === "/works/zumlo")
+      ) {
         return
       }
 
@@ -162,7 +169,7 @@ export function PortfolioEditionProvider({
           url.hash = ""
           window.history.replaceState({}, "", url.pathname + url.search)
           window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
-        } else if (pathname === "/works/vity") {
+        } else if (pathname === "/works/vity" || pathname === "/works/zumlo") {
           window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior })
         }
 

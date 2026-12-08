@@ -1,0 +1,9 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Modular Component + Token System Mark -->
+  <rect x="98" y="98" width="90" height="90" rx="18" fill="#18181B" />
+  <rect x="131" y="131" width="24" height="24" rx="5" fill="#FFFFFF" />
+  <rect x="212" y="98" width="90" height="90" rx="45" fill="#EA580C" />
+  <circle cx="143" cy="257" r="45" stroke="#18181B" stroke-width="20" />
+  <rect x="212" y="212" width="90" height="36" rx="10" fill="#18181B" />
+  <rect x="212" y="266" width="90" height="36" rx="10" fill="#EA580C" />
+</svg>
