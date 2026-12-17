@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { usePathname } from "next/navigation"
 import { Analytics } from "@vercel/analytics/next"
 
 import NavbarClient from "@/app/components/layout/NavbarClient"
@@ -11,11 +12,13 @@ import AmbientSound from "@/app/components/layout/AmbientSound"
 import { ClassicSoundEngine } from "@/app/components/layout/ClassicSoundEngine"
 import { usePortfolioEdition } from "@/components/portfolio-switcher/edition-provider"
 import { PortfolioSwitcher } from "@/components/portfolio-switcher/portfolio-switcher"
+import { RonaldoCompanion } from "@/components/portfolio/ronaldo-companion"
 import { StudioSoundEngine } from "@/components/portfolio/studio-sound-engine"
 
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
   const { effectiveEdition } = usePortfolioEdition()
   const isClassic = effectiveEdition === "classic"
+  const isHome = usePathname() === "/"
 
   return (
     <>
@@ -38,6 +41,7 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
       {isClassic ? <Footer /> : null}
       {isClassic ? <ClassicSoundEngine /> : null}
       {!isClassic ? <StudioSoundEngine /> : null}
+      {!isClassic && isHome ? <RonaldoCompanion /> : null}
       <PortfolioSwitcher />
     </>
   )

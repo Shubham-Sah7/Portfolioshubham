@@ -3,16 +3,15 @@ import { CaseStudyJsonLd } from "@/components/seo/structured-data"
 import { buildPageMetadata } from "@/lib/seo"
 
 export const metadata = buildPageMetadata({
-  title: "Zumlo — Wellbeing App STAR Case Study · Shubham Sah",
+  title: "Zumlo — Mental Wellbeing App Case Study · Shubham Sah",
   description:
-    "How Zumlo removes self-care friction with 30-second somatic resets, a 5-state affective mood spectrum, and guilt-free 5-minute daily habits.",
+    "Why Zumlo was founded, who it is for, and how it supports people on the days between appointments. A mental wellbeing product design case study.",
   path: "/works/zumlo",
   type: "article",
   keywords: [
     "Zumlo case study",
     "Mental health app UX",
     "Mobile wellbeing design",
-    "STAR case study",
     "Shubham Sah",
   ],
   image: {
@@ -27,7 +26,7 @@ export default function ZumloCaseStudyPage() {
   return (
     <>
       <CaseStudyJsonLd
-        title="Zumlo — Wellbeing App STAR Case Study"
+        title="Zumlo — Mental Wellbeing App Case Study"
         description="Designing an approachable mobile wellbeing app centered around 30-second resets, visual mood check-ins, and zero-guilt daily habits."
         path="/works/zumlo"
         imagePath="/images/projects/zumlo.png"

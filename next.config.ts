@@ -5,6 +5,8 @@ import type { NextConfig } from "next";
 const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  // The dev badge would cover the story character when presenting locally
+  devIndicators: false,
   outputFileTracingRoot: projectRoot,
   turbopack: {
     root: projectRoot,

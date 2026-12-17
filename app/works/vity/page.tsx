@@ -5,7 +5,7 @@ import { buildPageMetadata } from '@/lib/seo';
 
 const title = "Maximem Vity Case Study | Simplifying Personal AI Memory — Shubham Sah";
 const description =
-  "Redesigning Vity to make personal AI memory easier to set up, understand, and use. Full UX evolution comparing the original multi-step flow to the streamlined product.";
+  "Product design case study: the cost of re-explaining yourself to every AI, who it affects, and how Vity's redesigned setup gets people to their first recall sooner.";
 
 export const metadata: Metadata = buildPageMetadata({
   title,

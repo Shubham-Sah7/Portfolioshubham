@@ -1,6 +1,12 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { AnimatePresence, MotionConfig, motion } from "framer-motion"
@@ -23,21 +29,41 @@ import {
   InteractiveBreathingPacer,
   InteractiveCareFlowExplorer,
   InteractiveDesignSystem,
-  InteractiveImpactMetrics,
   InteractiveJournalStudio,
   InteractiveMoodSpectrum,
   InteractiveProcessEvolution,
 } from "@/components/portfolio/zumlo-interactive-widgets"
+import {
+  ZumloCompareChapter,
+  ZumloPeopleChapter,
+  ZumloSolutionChapter,
+  ZumloWhyChapter,
+} from "@/components/portfolio/zumlo-case-study-chapters"
+import {
+  MoreDetail,
+  ShortVersion,
+} from "@/components/portfolio/case-study-scan"
+import { CHAPTER_STYLES } from "@/components/portfolio/vity-case-study-chapters"
+import { ZUMLO_SUMMARY } from "@/lib/case-study-summary"
+import {
+  ZUMLO_CHAPTERS,
+  ZUMLO_CHAPTER_SCREENS,
+} from "@/lib/zumlo-case-study-chapters"
+import { CaseStudyStory } from "@/components/portfolio/case-study-story"
+import { ZUMLO_STORY } from "@/lib/case-study-story"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 import { ZUMLO_CASE_STUDY, type ZumloScreen } from "@/lib/zumlo-case-study-data"
 
+// False on the server, true in the browser: the lightbox needs document.body.
+const subscribeNever = () => () => {}
+
 export default function ZumloCaseStudy() {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
-  const [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  )
 
   const galleryItems = useMemo(() => {
     const raw: ZumloScreen[] = [
@@ -57,11 +83,12 @@ export default function ZumloCaseStudy() {
         src: "/images/projects/zumlo/somatic-sound-528hz.png",
         width: 375,
         height: 836,
-        alt: "Deep Resonance 528Hz Love Frequency sound therapy player",
-        title: "528Hz Acoustic Player",
-        caption: "Minimal sound therapy for immediate autonomic calm.",
+        alt: "Zumlo sound player with play, skip and a progress bar",
+        title: "Sound player",
+        caption: "A simple sound player with one control.",
       },
       ...ZUMLO_CASE_STUDY.result.systemHighlights,
+      ...ZUMLO_CHAPTER_SCREENS,
     ]
     const seen = new Set<string>()
     const deduped: ZumloScreen[] = []
@@ -80,7 +107,7 @@ export default function ZumloCaseStudy() {
       const idx = galleryItems.findIndex((item) => item.src === src)
       setLightboxIndex(idx >= 0 ? idx : 0)
     },
-    [galleryItems],
+    [galleryItems]
   )
 
   const closeLightbox = useCallback(() => setLightboxIndex(null), [])
@@ -92,7 +119,7 @@ export default function ZumloCaseStudy() {
         return (prev + delta + galleryItems.length) % galleryItems.length
       })
     },
-    [galleryItems.length],
+    [galleryItems.length]
   )
 
   useEffect(() => {
@@ -107,7 +134,7 @@ export default function ZumloCaseStudy() {
   }, [lightboxIndex, closeLightbox, stepLightbox])
 
   const activeScreen =
-    lightboxIndex !== null ? galleryItems[lightboxIndex] ?? null : null
+    lightboxIndex !== null ? (galleryItems[lightboxIndex] ?? null) : null
 
   return (
     <MotionConfig reducedMotion="user">
@@ -140,7 +167,7 @@ export default function ZumloCaseStudy() {
             </div>
 
             <div className="mx-auto mt-5 flex justify-start sm:justify-center">
-              <StarChapterNav theme="classic" />
+              <StarChapterNav theme="classic" chapters={ZUMLO_CHAPTERS} />
             </div>
           </div>
         </header>
@@ -194,7 +221,7 @@ export default function ZumloCaseStudy() {
               </div>
               <div>
                 <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#7A756B] uppercase">
-                  Target Surface
+                  Platform
                 </div>
                 <div className="mt-1 font-['geistPixel'] text-sm font-normal text-[#141414]">
                   {ZUMLO_CASE_STUDY.meta.surfaces}
@@ -202,32 +229,16 @@ export default function ZumloCaseStudy() {
               </div>
             </div>
 
-            {/* Scannable Impact Numbers */}
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-              {ZUMLO_CASE_STUDY.heroStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-[6px] border border-[#EAE7DF] bg-white p-4"
-                >
-                  <div className="font-['geistPixel'] text-2xl font-normal tracking-tight text-[#063F50]">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 font-['geistPixel'] text-xs font-normal text-[#141414]">
-                    {stat.label}
-                  </div>
-                  <p className="mt-1.5 font-['geistPixel'] text-xs leading-relaxed text-[#625E56]">
-                    {stat.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <ShortVersion s={CHAPTER_STYLES.classic} items={ZUMLO_SUMMARY} />
 
             {/* Hero Showcase */}
             <div className="space-y-8">
               <button
                 type="button"
-                onClick={() => openLightboxBySrc(ZUMLO_CASE_STUDY.heroShowcase.main.src)}
-                className="group block w-full text-left cursor-zoom-in"
+                onClick={() =>
+                  openLightboxBySrc(ZUMLO_CASE_STUDY.heroShowcase.main.src)
+                }
+                className="group block w-full cursor-zoom-in text-left"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-[#EAE7DF] bg-[#E8EFE8]">
                   <img
@@ -247,43 +258,22 @@ export default function ZumloCaseStudy() {
                   </span>
                 </div>
               </button>
-
-              {/* Trio Uncropped Mobile Preview Cards (Home, Journal, Activity) */}
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                {ZUMLO_CASE_STUDY.heroShowcase.trio.map((screen) => (
-                  <button
-                    key={screen.src}
-                    type="button"
-                    onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
-                  >
-                    <div className="aspect-[375/812] w-[180px] overflow-hidden rounded-[6px] border border-[#EAE7DF] bg-white p-1.5 transition-colors group-hover:border-[#C25E00]">
-                      <img
-                        src={screen.src}
-                        width={screen.width}
-                        height={screen.height}
-                        alt={screen.alt}
-                        className="h-full w-full rounded-[4px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                    <div className="mt-3 w-full text-center">
-                      <div className="font-['geistPixel'] text-xs font-normal text-[#141414]">
-                        {screen.title}
-                      </div>
-                      <p className="mt-0.5 font-['geistPixel'] text-[11px] leading-relaxed text-[#625E56]">
-                        {screen.caption}
-                      </p>
-                    </div>
-                  </button>
-                ))}
-              </div>
             </div>
           </MotionRevealBlock>
 
-          {/* 02 · S — SITUATION */}
+          {/* Why, people, solution and comparison */}
+          <ZumloWhyChapter theme="classic" />
+          <ZumloPeopleChapter theme="classic" />
+          <ZumloSolutionChapter
+            theme="classic"
+            onOpenLightbox={openLightboxBySrc}
+          />
+          <ZumloCompareChapter theme="classic" />
+
+          {/* V1 audit */}
           <MotionRevealBlock
             id="situation"
-            className="scroll-mt-24 mt-24 space-y-8"
+            className="mt-24 scroll-mt-24 space-y-8"
           >
             <div className="space-y-3">
               <div className="font-['geistPixel'] text-[11px] tracking-[0.14em] text-[#C25E00] uppercase">
@@ -303,9 +293,6 @@ export default function ZumloCaseStudy() {
                   key={problem.code}
                   className="rounded-[6px] border border-[#EAE7DF] bg-white p-5"
                 >
-                  <span className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#C25E00] uppercase">
-                    {problem.code} &middot; Friction Point
-                  </span>
                   <h3 className="mt-1.5 font-['SatishSans'] text-base font-normal text-[#141414]">
                     {problem.title}
                   </h3>
@@ -316,17 +303,18 @@ export default function ZumloCaseStudy() {
               ))}
             </div>
 
-            <div className="space-y-3">
-              <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#7A756B] uppercase">
-                First-Impression Onboarding Expectations
-              </div>
+            <MoreDetail
+              s={CHAPTER_STYLES.classic}
+              label="How V1 introduced itself"
+              hint="Three screens from the old welcome tour."
+            >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {ZUMLO_CASE_STUDY.situation.onboardingScreens.map((screen) => (
                   <button
                     key={screen.src}
                     type="button"
                     onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
+                    className="group flex cursor-zoom-in flex-col items-center text-left"
                   >
                     <div className="aspect-[375/812] w-[180px] overflow-hidden rounded-[6px] border border-[#EAE7DF] bg-white p-1.5 transition-colors group-hover:border-[#C25E00]">
                       <img
@@ -348,50 +336,13 @@ export default function ZumloCaseStudy() {
                   </button>
                 ))}
               </div>
-            </div>
-          </MotionRevealBlock>
-
-          {/* 03 · T — TASK */}
-          <MotionRevealBlock
-            id="task"
-            className="scroll-mt-24 mt-24 space-y-8"
-          >
-            <div className="space-y-3">
-              <div className="font-['geistPixel'] text-[11px] tracking-[0.14em] text-[#C25E00] uppercase">
-                {ZUMLO_CASE_STUDY.task.label}
-              </div>
-              <h2 className="font-['geistPixel'] text-2xl font-normal tracking-tight text-[#141414] sm:text-3xl">
-                {ZUMLO_CASE_STUDY.task.heading}
-              </h2>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48] sm:text-base">
-                {ZUMLO_CASE_STUDY.task.lead}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ZUMLO_CASE_STUDY.task.pillars.map((pillar) => (
-                <div
-                  key={pillar.code}
-                  className="rounded-[6px] border border-[#EAE7DF] bg-white p-4"
-                >
-                  <div className="font-['geistPixel'] text-[11px] text-[#C25E00]">
-                    {pillar.code}
-                  </div>
-                  <h3 className="mt-2 font-['SatishSans'] text-sm font-normal text-[#141414]">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1.5 font-['geistPixel'] text-xs leading-relaxed text-[#625E56]">
-                    {pillar.copy}
-                  </p>
-                </div>
-              ))}
-            </div>
+            </MoreDetail>
           </MotionRevealBlock>
 
           {/* 04 · A — ACTION */}
           <MotionRevealBlock
             id="action"
-            className="scroll-mt-24 mt-24 space-y-16"
+            className="mt-24 scroll-mt-24 space-y-16"
           >
             {/* 01 · Process & Previous Screens */}
             <div className="space-y-5">
@@ -412,92 +363,76 @@ export default function ZumloCaseStudy() {
               />
             </div>
 
-            {/* 02 · Mood Spectrum */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.moodHeading}
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                {ZUMLO_CASE_STUDY.action.moodLead}
-              </p>
-              <InteractiveMoodSpectrum
-                theme="classic"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+            <div className="-space-y-px">
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label={ZUMLO_CASE_STUDY.action.moodHeading}
+                hint={ZUMLO_CASE_STUDY.action.moodLead}
+              >
+                <InteractiveMoodSpectrum
+                  theme="classic"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 03 · Complete Guided Journaling Suite */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.journalHeading}
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                {ZUMLO_CASE_STUDY.action.journalLead}
-              </p>
-              <InteractiveJournalStudio
-                theme="classic"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label={ZUMLO_CASE_STUDY.action.journalHeading}
+                hint={ZUMLO_CASE_STUDY.action.journalLead}
+              >
+                <InteractiveJournalStudio
+                  theme="classic"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 04 · Activity, Habit & Goal Suite */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.activityHeading}
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                {ZUMLO_CASE_STUDY.action.activityLead}
-              </p>
-              <InteractiveActivitySuite
-                theme="classic"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label={ZUMLO_CASE_STUDY.action.activityHeading}
+                hint={ZUMLO_CASE_STUDY.action.activityLead}
+              >
+                <InteractiveActivitySuite
+                  theme="classic"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 05 · Companionship & Safe Circles */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.flowsHeading}
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                {ZUMLO_CASE_STUDY.action.flowsLead}
-              </p>
-              <InteractiveCareFlowExplorer
-                theme="classic"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label={ZUMLO_CASE_STUDY.action.flowsHeading}
+                hint={ZUMLO_CASE_STUDY.action.flowsLead}
+              >
+                <InteractiveCareFlowExplorer
+                  theme="classic"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 06 · Live 30s Somatic Pacer */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                06 / Live 30-Second Somatic Reset Prototype
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                Test the gentle box-breathing rhythm surfaced directly on Home, paired with Zumlo’s acoustic 528Hz player and breathwork canvas.
-              </p>
-              <InteractiveBreathingPacer
-                theme="classic"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label="Breathe for 30 seconds"
+                hint="This is the reset from the Home screen. Press start and follow the circle."
+              >
+                <InteractiveBreathingPacer
+                  theme="classic"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 07 · Zumlo Design System */}
-            <div className="space-y-4">
-              <h3 className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
-                {ZUMLO_CASE_STUDY.designSystem.heading}
-              </h3>
-              <p className="max-w-2xl font-['geistPixel'] text-sm leading-relaxed text-[#524F48]">
-                {ZUMLO_CASE_STUDY.designSystem.lead}
-              </p>
-              <InteractiveDesignSystem theme="classic" />
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label={ZUMLO_CASE_STUDY.designSystem.heading}
+                hint={ZUMLO_CASE_STUDY.designSystem.lead}
+              >
+                <InteractiveDesignSystem theme="classic" />
+              </MoreDetail>
             </div>
           </MotionRevealBlock>
 
           {/* 05 · R — RESULT */}
           <MotionRevealBlock
             id="result"
-            className="scroll-mt-24 mt-24 space-y-10"
+            className="mt-24 scroll-mt-24 space-y-10"
           >
             <div className="space-y-3">
               <div className="font-['geistPixel'] text-[11px] tracking-[0.14em] text-[#C25E00] uppercase">
@@ -511,13 +446,29 @@ export default function ZumloCaseStudy() {
               </p>
             </div>
 
-            {/* Interactive Design Impact Scorecard */}
-            <InteractiveImpactMetrics theme="classic" />
-
             {/* Verified Architecture Shifts */}
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+              {ZUMLO_CASE_STUDY.heroStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-[6px] border border-[#EAE7DF] bg-white p-4"
+                >
+                  <div className="font-['geistPixel'] text-2xl font-normal tracking-tight text-[#063F50]">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1 font-['geistPixel'] text-xs font-normal text-[#141414]">
+                    {stat.label}
+                  </div>
+                  <p className="mt-1.5 font-['geistPixel'] text-xs leading-relaxed text-[#625E56]">
+                    {stat.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
             <div className="space-y-4">
               <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#7A756B] uppercase">
-                Verified Architecture Shifts (Before &rarr; After)
+                What changed, before and after
               </div>
               <div className="space-y-3">
                 {ZUMLO_CASE_STUDY.result.verifiedShifts.map((row) => (
@@ -525,16 +476,16 @@ export default function ZumloCaseStudy() {
                     key={row.dimension}
                     className="grid grid-cols-1 gap-2 rounded-[6px] border border-[#EAE7DF] bg-white px-4 py-3 sm:grid-cols-12 sm:items-center sm:gap-4"
                   >
-                    <div className="sm:col-span-2 font-['geistPixel'] text-[11px] font-medium text-[#063F50]">
+                    <div className="font-['geistPixel'] text-[11px] font-medium text-[#063F50] sm:col-span-2">
                       {row.dimension}
                     </div>
-                    <div className="sm:col-span-3 font-['geistPixel'] text-xs text-[#7D7870] line-through">
+                    <div className="font-['geistPixel'] text-xs text-[#7D7870] line-through sm:col-span-3">
                       {row.before}
                     </div>
-                    <div className="sm:col-span-4 font-['geistPixel'] text-xs font-normal text-[#141414]">
+                    <div className="font-['geistPixel'] text-xs font-normal text-[#141414] sm:col-span-4">
                       {row.after}
                     </div>
-                    <div className="sm:col-span-3 font-['geistPixel'] text-xs text-[#5A564E]">
+                    <div className="font-['geistPixel'] text-xs text-[#5A564E] sm:col-span-3">
                       {row.effect}
                     </div>
                   </div>
@@ -543,17 +494,18 @@ export default function ZumloCaseStudy() {
             </div>
 
             {/* System Highlights Screens */}
-            <div className="space-y-4">
-              <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#7A756B] uppercase">
-                Supporting System &amp; Safety States
-              </div>
+            <MoreDetail
+              s={CHAPTER_STYLES.classic}
+              label="More screens"
+              hint="Breathing, circles, progress and offline."
+            >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {ZUMLO_CASE_STUDY.result.systemHighlights.map((screen) => (
                   <button
                     key={screen.src}
                     type="button"
                     onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
+                    className="group flex cursor-zoom-in flex-col items-center text-left"
                   >
                     <div className="aspect-[375/812] w-[160px] overflow-hidden rounded-[6px] border border-[#EAE7DF] bg-white p-1.5 transition-colors group-hover:border-[#C25E00]">
                       <img
@@ -575,15 +527,15 @@ export default function ZumloCaseStudy() {
                   </button>
                 ))}
               </div>
-            </div>
+            </MoreDetail>
 
-            {/* Validation Metrics & Color Tokens */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {/* What to measure next */}
+            <div>
               <div className="rounded-[8px] border border-[#EAE7DF] bg-white p-5">
                 <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#1E6E52] uppercase">
-                  Primary Validation Signals
+                  What to measure next
                 </div>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                   {ZUMLO_CASE_STUDY.result.metricsTracked.map((metric, idx) => (
                     <li
                       key={metric}
@@ -596,33 +548,6 @@ export default function ZumloCaseStudy() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="rounded-[8px] border border-[#EAE7DF] bg-white p-5">
-                <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#7A756B] uppercase">
-                  Atmospheric Color Tokens
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-3.5">
-                  {ZUMLO_CASE_STUDY.result.designTokens.map((token) => (
-                    <div
-                      key={token.hex}
-                      className="flex items-center gap-3"
-                    >
-                      <span
-                        className="h-8 w-8 shrink-0 rounded-[4px]"
-                        style={{ backgroundColor: token.hex }}
-                      />
-                      <div className="min-w-0">
-                        <div className="truncate font-['geistPixel'] text-xs font-normal text-[#141414]">
-                          {token.name}
-                        </div>
-                        <div className="font-['geistPixel'] text-[10px] text-[#6B665D]">
-                          {token.hex}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -643,10 +568,10 @@ export default function ZumloCaseStudy() {
               ))}
             </div>
 
-            {/* Flush-left Closing Reflection */}
-            <div className="rounded-[8px] border border-[#EAE7DF] bg-white p-6 sm:p-8 space-y-4">
+            {/* Flush-left In the end */}
+            <div className="space-y-4 rounded-[8px] border border-[#EAE7DF] bg-white p-6 sm:p-8">
               <div className="font-['geistPixel'] text-[10px] tracking-[0.12em] text-[#C25E00] uppercase">
-                Closing Reflection
+                In the end
               </div>
               <blockquote className="font-['geistPixel'] text-xl font-normal tracking-tight text-[#141414] sm:text-2xl">
                 “{ZUMLO_CASE_STUDY.outcome.closingLine}”
@@ -713,7 +638,7 @@ export default function ZumloCaseStudy() {
                         type="button"
                         onClick={closeLightbox}
                         aria-label="Close lightbox"
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-[4px] border border-white/15 bg-white/5 text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
+                        className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-white/15 bg-white/5 text-white/80 hover:bg-white/15 hover:text-white"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -727,7 +652,9 @@ export default function ZumloCaseStudy() {
                         alt={activeScreen.alt}
                         style={
                           activeScreen.width && activeScreen.width <= 450
-                            ? { maxWidth: `${Math.max(activeScreen.width, 390)}px` }
+                            ? {
+                                maxWidth: `${Math.max(activeScreen.width, 390)}px`,
+                              }
                             : undefined
                         }
                         className="max-h-[68vh] w-auto max-w-full rounded-[4px] object-contain"
@@ -743,7 +670,7 @@ export default function ZumloCaseStudy() {
                           type="button"
                           onClick={() => stepLightbox(-1)}
                           aria-label="Previous image"
-                          className="inline-flex items-center gap-1 rounded-[4px] border border-white/15 px-3 py-1 font-['geistPixel'] text-[11px] text-white/85 hover:bg-white/10 cursor-pointer"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-white/15 px-3 py-1 font-['geistPixel'] text-[11px] text-white/85 hover:bg-white/10"
                         >
                           <ChevronLeft className="h-3.5 w-3.5" /> Prev
                         </button>
@@ -751,7 +678,7 @@ export default function ZumloCaseStudy() {
                           type="button"
                           onClick={() => stepLightbox(1)}
                           aria-label="Next image"
-                          className="inline-flex items-center gap-1 rounded-[4px] border border-white/15 px-3 py-1 font-['geistPixel'] text-[11px] text-white/85 hover:bg-white/10 cursor-pointer"
+                          className="inline-flex cursor-pointer items-center gap-1 rounded-[4px] border border-white/15 px-3 py-1 font-['geistPixel'] text-[11px] text-white/85 hover:bg-white/10"
                         >
                           Next <ChevronRight className="h-3.5 w-3.5" />
                         </button>
@@ -761,8 +688,14 @@ export default function ZumloCaseStudy() {
                 </motion.div>
               )}
             </AnimatePresence>,
-            document.body,
+            document.body
           )}
+
+        <CaseStudyStory
+          theme="classic"
+          story={ZUMLO_STORY}
+          paused={lightboxIndex !== null}
+        />
       </div>
     </MotionConfig>
   )

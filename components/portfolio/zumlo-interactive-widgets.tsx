@@ -141,42 +141,6 @@ export function InteractiveProcessEvolution({
 
   return (
     <div className={`space-y-6 ${isClassic ? "classic-case-study font-['geistPixel']" : "studio-case-study font-sans"}`}>
-      {/* 4-Stage Design Process Strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {ZUMLO_CASE_STUDY.process.processTimeline.map((item) => (
-          <div
-            key={item.step}
-            className={`rounded-[6px] border p-4 ${
-              isClassic
-                ? "border-[#EAE7DF] bg-white"
-                : "border-border bg-card"
-            }`}
-          >
-            <div
-              className={`font-mono text-[10px] tracking-[0.12em] uppercase ${
-                isClassic ? "text-[#C25E00]" : "text-muted-foreground"
-              }`}
-            >
-              Phase {item.step}
-            </div>
-            <h4
-              className={`mt-1.5 text-sm ${
-                isClassic ? "font-['SatishSans'] font-normal text-[#141414]" : "font-medium text-foreground"
-              }`}
-            >
-              {item.phase}
-            </h4>
-            <p
-              className={`mt-1.5 text-xs leading-relaxed ${
-                isClassic ? "font-['geistPixel'] text-[#625E56]" : "text-muted-foreground"
-              }`}
-            >
-              {item.detail}
-            </p>
-          </div>
-        ))}
-      </div>
-
       {/* Interactive Before -> After Evolution (Flat Canvas) */}
       <div
         className={`space-y-6 ${
@@ -258,7 +222,7 @@ export function InteractiveProcessEvolution({
                     isClassic ? "text-[#7A756B]" : "text-muted-foreground"
                   }`}
                 >
-                  What Failed in Previous UI
+                  What was wrong
                 </div>
                 <p
                   className={`mt-1.5 text-xs leading-relaxed ${
@@ -281,7 +245,7 @@ export function InteractiveProcessEvolution({
                     isClassic ? "text-[#063F50]" : "text-foreground"
                   }`}
                 >
-                  How Final v2 Solved It
+                  What we did
                 </div>
                 <p
                   className={`mt-1.5 text-xs leading-relaxed ${
@@ -331,7 +295,7 @@ export function InteractiveProcessEvolution({
                     isClassic ? "text-[#7A756B]" : "text-muted-foreground"
                   }`}
                 >
-                  Previous v1 Friction
+                  Before
                 </span>
                 <ul className="mt-2 space-y-1.5">
                   {current.previousNotes.map((n) => (
@@ -352,7 +316,7 @@ export function InteractiveProcessEvolution({
                     isClassic ? "text-[#1E6E52]" : "text-foreground"
                   }`}
                 >
-                  Shipped Improvements
+                  Now
                 </span>
                 <ul className="mt-2 space-y-1.5">
                   {current.finalNotes.map((n) => (
@@ -396,23 +360,16 @@ export function InteractiveMoodSpectrum({ theme, onOpenLightbox }: WidgetBasePro
               isClassic ? "text-[#C25E00]" : "text-muted-foreground"
             }`}
           >
-            Interactive Affective Check-in
+            Try it
           </span>
           <p
             className={`mt-1 text-xs ${
               isClassic ? "font-['geistPixel'] text-[#666]" : "text-muted-foreground"
             }`}
           >
-            Tap any state below to preview how UI substrate and contrast adapt without numeric scoring.
+            Pick a feeling and watch the screen change.
           </p>
         </div>
-        <span
-          className={`font-mono text-[11px] ${
-            isClassic ? "text-[#555]" : "text-muted-foreground"
-          }`}
-        >
-          {activeMood.bg}
-        </span>
       </div>
 
       {/* Mood Tabs */}
@@ -470,8 +427,8 @@ export function InteractiveMoodSpectrum({ theme, onOpenLightbox }: WidgetBasePro
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.12em]">
-                  <span>Affective State</span>
-                  <span>1-Tap Entry</span>
+                  <span>Feeling</span>
+                  <span>One tap</span>
                 </div>
                 <h4 className="mt-4 text-3xl sm:text-4xl font-semibold tracking-tight">
                   {activeMood.label}
@@ -482,9 +439,6 @@ export function InteractiveMoodSpectrum({ theme, onOpenLightbox }: WidgetBasePro
               </div>
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em]">
-                  Canvas: {activeMood.bg} &middot; Ink: {activeMood.text}
-                </span>
                 <button
                   type="button"
                   onClick={() => {
@@ -494,7 +448,7 @@ export function InteractiveMoodSpectrum({ theme, onOpenLightbox }: WidgetBasePro
                   className="inline-flex items-center gap-1.5 rounded-[4px] border border-current px-3 py-1 text-[11px] font-medium cursor-pointer"
                 >
                   <Maximize2 className="h-3 w-3" />
-                  Inspect Screen
+                  See the screen
                 </button>
               </div>
             </div>
@@ -548,14 +502,7 @@ export function InteractiveJournalStudio({ theme, onOpenLightbox }: WidgetBasePr
             isClassic ? "text-[#C25E00]" : "text-muted-foreground"
           }`}
         >
-          Journal Theme &amp; Entry Explorer
-        </span>
-        <span
-          className={`font-mono text-[10px] ${
-            isClassic ? "text-[#666]" : "text-muted-foreground"
-          }`}
-        >
-          Canvas: {current.canvasHex}
+          Look inside the journal
         </span>
       </div>
 
@@ -640,8 +587,8 @@ export function InteractiveJournalStudio({ theme, onOpenLightbox }: WidgetBasePr
               style={{ backgroundColor: current.canvasHex, color: current.inkHex }}
             >
               <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.08em]">
-                <span>Live Prompt Preview</span>
-                <span>Voice + AI Assist Ready</span>
+                <span>Try a question</span>
+                <span>Voice or text</span>
               </div>
               <p className="mt-3 text-lg font-medium italic leading-snug">
                 “{JOURNAL_PROMPTS[promptIndex]}”
@@ -665,7 +612,7 @@ export function InteractiveJournalStudio({ theme, onOpenLightbox }: WidgetBasePr
                   }}
                   className="inline-flex items-center gap-1.5 rounded-[4px] border border-current px-3 py-1 text-[11px] font-medium cursor-pointer"
                 >
-                  <Maximize2 className="h-3 w-3" /> Zoom UI Screen
+                  <Maximize2 className="h-3 w-3" /> See the screen
                 </button>
               </div>
             </div>
@@ -876,7 +823,7 @@ export function InteractiveActivitySuite({ theme, onOpenLightbox }: WidgetBasePr
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Inspect {current.tabLabel} &rarr;
+                Open full screen
               </button>
             </div>
           </div>
@@ -1080,7 +1027,7 @@ export function InteractiveCareFlowExplorer({ theme, onOpenLightbox }: WidgetBas
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                Zoom {current.tabLabel} &rarr;
+                Open full screen
               </button>
             </div>
           </div>
@@ -1114,9 +1061,9 @@ export function InteractiveBreathingPacer({ theme, onOpenLightbox }: WidgetBaseP
     src: "/images/projects/zumlo/somatic-sound-528hz.png",
     width: 375,
     height: 836,
-    alt: "Deep Resonance 528Hz Love Frequency sound therapy player",
-    title: "528Hz Acoustic Player",
-    caption: "Minimal sound therapy for immediate autonomic calm.",
+    alt: "Zumlo sound player with play, skip and a progress bar",
+    title: "Sound player",
+    caption: "A simple sound player with one control.",
   }
 
   return (
@@ -1133,7 +1080,7 @@ export function InteractiveBreathingPacer({ theme, onOpenLightbox }: WidgetBaseP
                 isClassic ? "text-[#1E6E52]" : "text-muted-foreground"
               }`}
             >
-              Interactive 30s Somatic Reset
+              Try the 30-second reset
             </span>
             <div className="flex items-center gap-1.5">
               {([4, 3] as const).map((sec) => (
@@ -1189,7 +1136,7 @@ export function InteractiveBreathingPacer({ theme, onOpenLightbox }: WidgetBaseP
             </motion.div>
 
             <div className="mt-4 flex items-center gap-3 font-mono text-[11px]">
-              <span>{running ? phase.hint : "Down-regulates immediately"}</span>
+              <span>{running ? phase.hint : "Breathe along with the circle"}</span>
               <span>&middot;</span>
               <span>{remainingTotal}s left</span>
             </div>
@@ -1233,13 +1180,6 @@ export function InteractiveBreathingPacer({ theme, onOpenLightbox }: WidgetBaseP
             >
               <RotateCcw className="h-3 w-3" /> Reset
             </button>
-            <span
-              className={`ml-auto font-mono text-[10px] ${
-                isClassic ? "text-[#777]" : "text-muted-foreground"
-              }`}
-            >
-              Paired with 528Hz audio
-            </span>
           </div>
         </div>
 
@@ -1321,9 +1261,9 @@ export function InteractiveDesignSystem({ theme }: { theme: CaseStudyTheme }) {
       >
         {(
           [
-            { id: "palette", label: "01. Color Tokens" },
-            { id: "typography", label: "02. Type Scale" },
-            { id: "components", label: "03. Components & Rules" },
+            { id: "palette", label: "Colours" },
+            { id: "typography", label: "Type" },
+            { id: "components", label: "Buttons and rules" },
           ] as const
         ).map((tab) => {
           const active = activeTab === tab.id
@@ -1593,252 +1533,6 @@ export function InteractiveDesignSystem({ theme }: { theme: CaseStudyTheme }) {
                 </div>
               ))}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-export function InteractiveImpactMetrics({ theme }: { theme: CaseStudyTheme }) {
-  const [view, setView] = useState<"deltas" | "outcomes">("deltas")
-  const [compareState, setCompareState] = useState<"after" | "before">("after")
-  const isClassic = theme === "classic"
-  const { uiDeltas, behavioralImpacts } = ZUMLO_CASE_STUDY.result.impactScorecard
-
-  return (
-    <div
-      className={`space-y-5 ${
-        isClassic ? "classic-case-study font-['geistPixel']" : "studio-case-study font-sans"
-      }`}
-    >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div
-          role="tablist"
-          aria-label="Zumlo Design Impact Views"
-          className="flex flex-wrap gap-2"
-        >
-          {(
-            [
-              { id: "deltas", label: "01. UI & Friction Deltas" },
-              { id: "outcomes", label: "02. UX Outcomes & KPIs" },
-            ] as const
-          ).map((tab) => {
-            const active = view === tab.id
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  playInterfaceSound("tick")
-                  setView(tab.id)
-                }}
-                className={`relative rounded-[4px] border px-3 py-1.5 font-mono text-[11px] transition-colors cursor-pointer ${
-                  active
-                    ? isClassic
-                      ? "border-[#141414] bg-white text-[#141414]"
-                      : "border-foreground/40 bg-card text-foreground"
-                    : isClassic
-                      ? "border-[#E6E2D8] text-[#666] hover:border-[#C25E00] hover:text-[#141414]"
-                      : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground"
-                }`}
-              >
-                <span className="relative z-10">{tab.label}</span>
-              </button>
-            )
-          })}
-        </div>
-
-        {view === "deltas" && (
-          <div className="flex items-center gap-1.5">
-            {(
-              [
-                { id: "after", label: "Show Final v2 Load" },
-                { id: "before", label: "Compare Previous v1" },
-              ] as const
-            ).map((btn) => (
-              <button
-                key={btn.id}
-                type="button"
-                onClick={() => {
-                  playInterfaceSound("tick")
-                  setCompareState(btn.id)
-                }}
-                className={`rounded-[4px] border px-3 py-1 font-mono text-[10px] transition-colors cursor-pointer ${
-                  compareState === btn.id
-                    ? isClassic
-                      ? "border-[#063F50] bg-[#063F50] text-white"
-                      : "border-foreground bg-foreground text-background"
-                    : isClassic
-                      ? "border-[#E4E0D6] text-[#555] hover:border-[#063F50]"
-                      : "border-border text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <AnimatePresence mode="wait">
-        {view === "deltas" ? (
-          <motion.div
-            key="impact-deltas"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.22, ease: VITY_EASE }}
-            className="space-y-4"
-          >
-            {uiDeltas.map((item) => {
-              const targetPct =
-                compareState === "before" ? item.beforePct : item.afterPct
-              return (
-                <div
-                  key={item.id}
-                  className={`rounded-[6px] border p-4 ${
-                    isClassic
-                      ? "border-[#EAE7DF] bg-[#FAF9F5]"
-                      : "border-border bg-background"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span
-                        className={`text-sm ${
-                          isClassic
-                            ? "font-['geistPixel'] font-normal text-[#141414]"
-                            : "font-medium text-foreground"
-                        }`}
-                      >
-                        {item.metric}
-                      </span>
-                      <span
-                        className={`font-mono text-[10.5px] uppercase ${
-                          isClassic ? "text-[#1E6E52]" : "text-foreground"
-                        }`}
-                      >
-                        [{item.deltaBadge}]
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 font-mono text-[11px]">
-                      <span
-                        className={
-                          compareState === "before"
-                            ? isClassic
-                              ? "text-[#141414]"
-                              : "text-foreground"
-                            : isClassic
-                              ? "text-[#8A8378] line-through"
-                              : "text-muted-foreground line-through"
-                        }
-                      >
-                        {item.beforeValue}
-                      </span>
-                      <span>&rarr;</span>
-                      <span
-                        className={
-                          compareState === "after"
-                            ? isClassic
-                              ? "text-[#063F50]"
-                              : "text-foreground"
-                            : isClassic
-                              ? "text-[#666]"
-                              : "text-muted-foreground"
-                        }
-                      >
-                        {item.afterValue}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Visual Friction Bar */}
-                  <div
-                    className={`mt-3 h-2 w-full overflow-hidden rounded-full ${
-                      isClassic ? "bg-[#E6E2D8]" : "bg-secondary"
-                    }`}
-                  >
-                    <motion.div
-                      initial={false}
-                      animate={{ width: `${targetPct}%` }}
-                      transition={{ duration: 0.45, ease: VITY_EASE }}
-                      className="h-full rounded-full"
-                      style={{
-                        backgroundColor:
-                          compareState === "before" ? "#715A7D" : "#4EA08B",
-                      }}
-                    />
-                  </div>
-
-                  <p
-                    className={`mt-2.5 text-xs leading-relaxed ${
-                      isClassic
-                        ? "font-['geistPixel'] text-[#5A564E]"
-                        : "text-muted-foreground"
-                    }`}
-                  >
-                    {item.impact}
-                  </p>
-                </div>
-              )
-            })}
-          </motion.div>
-        ) : (
-          <motion.div
-            key="impact-outcomes"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.22, ease: VITY_EASE }}
-            className="grid grid-cols-1 gap-4 md:grid-cols-2"
-          >
-            {behavioralImpacts.map((row) => (
-              <div
-                key={row.pillar}
-                className={`rounded-[6px] border p-4 space-y-2.5 ${
-                  isClassic
-                    ? "border-[#EAE7DF] bg-[#FAF9F5]"
-                    : "border-border bg-background"
-                }`}
-              >
-                <span
-                  className={`block font-mono text-[10px] tracking-[0.1em] uppercase ${
-                    isClassic ? "text-[#C25E00]" : "text-muted-foreground"
-                  }`}
-                >
-                  {row.pillar}
-                </span>
-                <div
-                  className={`text-sm ${
-                    isClassic
-                      ? "font-['geistPixel'] font-normal text-[#141414]"
-                      : "font-medium text-foreground"
-                  }`}
-                >
-                  {row.improved}
-                </div>
-                <p
-                  className={`text-xs leading-relaxed ${
-                    isClassic
-                      ? "font-['geistPixel'] text-[#5A564E]"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {row.userImpact}
-                </p>
-                <div
-                  className={`pt-1 font-mono text-[10.5px] ${
-                    isClassic ? "text-[#063F50]" : "text-foreground"
-                  }`}
-                >
-                  Tracked KPI: {row.kpi}
-                </div>
-              </div>
-            ))}
           </motion.div>
         )}
       </AnimatePresence>

@@ -20,11 +20,28 @@ import {
   InteractiveBreathingPacer,
   InteractiveCareFlowExplorer,
   InteractiveDesignSystem,
-  InteractiveImpactMetrics,
   InteractiveJournalStudio,
   InteractiveMoodSpectrum,
   InteractiveProcessEvolution,
 } from "@/components/portfolio/zumlo-interactive-widgets"
+import {
+  ZumloCompareChapter,
+  ZumloPeopleChapter,
+  ZumloSolutionChapter,
+  ZumloWhyChapter,
+} from "@/components/portfolio/zumlo-case-study-chapters"
+import {
+  MoreDetail,
+  ShortVersion,
+} from "@/components/portfolio/case-study-scan"
+import { CHAPTER_STYLES } from "@/components/portfolio/vity-case-study-chapters"
+import { ZUMLO_SUMMARY } from "@/lib/case-study-summary"
+import {
+  ZUMLO_CHAPTERS,
+  ZUMLO_CHAPTER_SCREENS,
+} from "@/lib/zumlo-case-study-chapters"
+import { CaseStudyStory } from "@/components/portfolio/case-study-story"
+import { ZUMLO_STORY } from "@/lib/case-study-story"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 import { ZUMLO_CASE_STUDY, type ZumloScreen } from "@/lib/zumlo-case-study-data"
 
@@ -49,11 +66,12 @@ export function ZumloCaseStudyClient() {
         src: "/images/projects/zumlo/somatic-sound-528hz.png",
         width: 375,
         height: 836,
-        alt: "Deep Resonance 528Hz Love Frequency sound therapy player",
-        title: "528Hz Acoustic Player",
-        caption: "Minimal sound therapy for immediate autonomic calm.",
+        alt: "Zumlo sound player with play, skip and a progress bar",
+        title: "Sound player",
+        caption: "A simple sound player with one control.",
       },
       ...ZUMLO_CASE_STUDY.result.systemHighlights,
+      ...ZUMLO_CHAPTER_SCREENS,
     ]
     const seen = new Set<string>()
     const deduped: ZumloScreen[] = []
@@ -89,7 +107,7 @@ export function ZumloCaseStudyClient() {
               <span>Portfolio</span>
             </Link>
 
-            <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
+            <div className="hidden items-center gap-2 font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase sm:flex">
               <span>Zumlo</span>
               <span>/</span>
               <span>Case Study</span>
@@ -100,7 +118,7 @@ export function ZumloCaseStudyClient() {
                 href={ZUMLO_CASE_STUDY.meta.figmaUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="hidden sm:inline-flex items-center gap-1 rounded-[4px] border border-border bg-card px-3 py-1 text-[11.5px] font-medium text-foreground transition-colors hover:border-foreground/40"
+                className="hidden items-center gap-1 rounded-[4px] border border-border bg-card px-3 py-1 text-[11.5px] font-medium text-foreground transition-colors hover:border-foreground/40 sm:inline-flex"
               >
                 Figma <ArrowUpRight className="h-3 w-3" />
               </a>
@@ -113,7 +131,7 @@ export function ZumloCaseStudyClient() {
         <article className="mx-auto max-w-[880px] px-5 pt-10 pb-24 sm:px-8 sm:pt-14">
           {/* Chapter Pill Rail */}
           <div className="sticky top-16 z-30 mb-10 flex justify-start sm:justify-center">
-            <StarChapterNav theme="studio" />
+            <StarChapterNav theme="studio" chapters={ZUMLO_CHAPTERS} />
           </div>
 
           {/* 01 · OVERVIEW */}
@@ -164,7 +182,7 @@ export function ZumloCaseStudyClient() {
               </div>
               <div>
                 <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                  Target Surface
+                  Platform
                 </div>
                 <div className="mt-1 text-sm font-medium text-foreground">
                   {ZUMLO_CASE_STUDY.meta.surfaces}
@@ -172,32 +190,16 @@ export function ZumloCaseStudyClient() {
               </div>
             </div>
 
-            {/* Scannable Impact Numbers */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {ZUMLO_CASE_STUDY.heroStats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-[6px] border border-border bg-card p-4"
-                >
-                  <div className="font-sans text-2xl font-medium tracking-tight text-foreground">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-xs font-medium text-foreground">
-                    {stat.label}
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {stat.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <ShortVersion s={CHAPTER_STYLES.studio} items={ZUMLO_SUMMARY} />
 
             {/* Hero Showcase Composite */}
             <div className="space-y-8">
               <button
                 type="button"
-                onClick={() => openLightboxBySrc(ZUMLO_CASE_STUDY.heroShowcase.main.src)}
-                className="group block w-full text-left cursor-zoom-in"
+                onClick={() =>
+                  openLightboxBySrc(ZUMLO_CASE_STUDY.heroShowcase.main.src)
+                }
+                className="group block w-full cursor-zoom-in text-left"
               >
                 <div className="aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-border bg-[#E8EFE8]">
                   <img
@@ -215,43 +217,22 @@ export function ZumloCaseStudyClient() {
                   </span>
                 </div>
               </button>
-
-              {/* Trio Uncropped Mobile Preview Cards (Home, Journal, Activity) */}
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-                {ZUMLO_CASE_STUDY.heroShowcase.trio.map((screen) => (
-                  <button
-                    key={screen.src}
-                    type="button"
-                    onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
-                  >
-                    <div className="aspect-[375/812] w-[180px] overflow-hidden rounded-[6px] border border-border bg-card p-1.5 transition-colors group-hover:border-foreground/40">
-                      <img
-                        src={screen.src}
-                        width={screen.width}
-                        height={screen.height}
-                        alt={screen.alt}
-                        className="h-full w-full rounded-[4px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                    <div className="mt-3 w-full text-center">
-                      <div className="text-xs font-medium text-foreground">
-                        {screen.title}
-                      </div>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-muted-foreground">
-                        {screen.caption}
-                      </p>
-                    </div>
-                  </button>
-                ))}
-              </div>
             </div>
           </MotionRevealBlock>
 
-          {/* 02 · S — SITUATION (PROBLEM FIRST) */}
+          {/* Why, people, solution and comparison */}
+          <ZumloWhyChapter theme="studio" />
+          <ZumloPeopleChapter theme="studio" />
+          <ZumloSolutionChapter
+            theme="studio"
+            onOpenLightbox={openLightboxBySrc}
+          />
+          <ZumloCompareChapter theme="studio" />
+
+          {/* V1 audit */}
           <MotionRevealBlock
             id="situation"
-            className="scroll-mt-32 mt-24 space-y-8"
+            className="mt-24 scroll-mt-32 space-y-8"
           >
             <div className="space-y-3">
               <div className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
@@ -271,9 +252,6 @@ export function ZumloCaseStudyClient() {
                   key={problem.code}
                   className="rounded-[6px] border border-border bg-card p-5"
                 >
-                  <span className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                    {problem.code} &middot; Friction Point
-                  </span>
                   <h3 className="mt-1.5 text-base font-medium text-foreground">
                     {problem.title}
                   </h3>
@@ -284,17 +262,18 @@ export function ZumloCaseStudyClient() {
               ))}
             </div>
 
-            <div className="space-y-3">
-              <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                First-Impression Onboarding Expectations
-              </div>
+            <MoreDetail
+              s={CHAPTER_STYLES.studio}
+              label="How V1 introduced itself"
+              hint="Three screens from the old welcome tour."
+            >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
                 {ZUMLO_CASE_STUDY.situation.onboardingScreens.map((screen) => (
                   <button
                     key={screen.src}
                     type="button"
                     onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
+                    className="group flex cursor-zoom-in flex-col items-center text-left"
                   >
                     <div className="aspect-[375/812] w-[180px] overflow-hidden rounded-[6px] border border-border bg-card p-1.5 transition-colors group-hover:border-foreground/40">
                       <img
@@ -316,50 +295,13 @@ export function ZumloCaseStudyClient() {
                   </button>
                 ))}
               </div>
-            </div>
-          </MotionRevealBlock>
-
-          {/* 03 · T — TASK */}
-          <MotionRevealBlock
-            id="task"
-            className="scroll-mt-32 mt-24 space-y-8"
-          >
-            <div className="space-y-3">
-              <div className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-                {ZUMLO_CASE_STUDY.task.label}
-              </div>
-              <h2 className="font-sans text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
-                {ZUMLO_CASE_STUDY.task.heading}
-              </h2>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                {ZUMLO_CASE_STUDY.task.lead}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ZUMLO_CASE_STUDY.task.pillars.map((pillar) => (
-                <div
-                  key={pillar.code}
-                  className="rounded-[6px] border border-border bg-card p-4"
-                >
-                  <div className="font-mono text-[11px] text-muted-foreground">
-                    {pillar.code}
-                  </div>
-                  <h3 className="mt-2 text-sm font-medium text-foreground">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                    {pillar.copy}
-                  </p>
-                </div>
-              ))}
-            </div>
+            </MoreDetail>
           </MotionRevealBlock>
 
           {/* 04 · A — ACTION */}
           <MotionRevealBlock
             id="action"
-            className="scroll-mt-32 mt-24 space-y-16"
+            className="mt-24 scroll-mt-32 space-y-16"
           >
             {/* 01 · Design Process & Previous Screens */}
             <div className="space-y-5">
@@ -380,92 +322,76 @@ export function ZumloCaseStudyClient() {
               />
             </div>
 
-            {/* 02 · Mood Spectrum */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.moodHeading}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {ZUMLO_CASE_STUDY.action.moodLead}
-              </p>
-              <InteractiveMoodSpectrum
-                theme="studio"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+            <div className="-space-y-px">
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label={ZUMLO_CASE_STUDY.action.moodHeading}
+                hint={ZUMLO_CASE_STUDY.action.moodLead}
+              >
+                <InteractiveMoodSpectrum
+                  theme="studio"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 03 · Complete Guided Journaling Suite */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.journalHeading}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {ZUMLO_CASE_STUDY.action.journalLead}
-              </p>
-              <InteractiveJournalStudio
-                theme="studio"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label={ZUMLO_CASE_STUDY.action.journalHeading}
+                hint={ZUMLO_CASE_STUDY.action.journalLead}
+              >
+                <InteractiveJournalStudio
+                  theme="studio"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 04 · Activity, Habit & Goal Suite */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.activityHeading}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {ZUMLO_CASE_STUDY.action.activityLead}
-              </p>
-              <InteractiveActivitySuite
-                theme="studio"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label={ZUMLO_CASE_STUDY.action.activityHeading}
+                hint={ZUMLO_CASE_STUDY.action.activityLead}
+              >
+                <InteractiveActivitySuite
+                  theme="studio"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 05 · Core Companionship & Safe Circles */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                {ZUMLO_CASE_STUDY.action.flowsHeading}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {ZUMLO_CASE_STUDY.action.flowsLead}
-              </p>
-              <InteractiveCareFlowExplorer
-                theme="studio"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label={ZUMLO_CASE_STUDY.action.flowsHeading}
+                hint={ZUMLO_CASE_STUDY.action.flowsLead}
+              >
+                <InteractiveCareFlowExplorer
+                  theme="studio"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 06 · Live 30s Somatic Pacer */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                06 / Live 30-Second Somatic Reset Prototype
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Try the paced breathing rhythm surfaced directly on Zumlo’s Home dashboard, alongside the real breathwork and 528Hz audio therapy UI.
-              </p>
-              <InteractiveBreathingPacer
-                theme="studio"
-                onOpenLightbox={openLightboxBySrc}
-              />
-            </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label="Breathe for 30 seconds"
+                hint="This is the reset from the Home screen. Press start and follow the circle."
+              >
+                <InteractiveBreathingPacer
+                  theme="studio"
+                  onOpenLightbox={openLightboxBySrc}
+                />
+              </MoreDetail>
 
-            {/* 07 · Zumlo Design System */}
-            <div className="space-y-4">
-              <h3 className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
-                {ZUMLO_CASE_STUDY.designSystem.heading}
-              </h3>
-              <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                {ZUMLO_CASE_STUDY.designSystem.lead}
-              </p>
-              <InteractiveDesignSystem theme="studio" />
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label={ZUMLO_CASE_STUDY.designSystem.heading}
+                hint={ZUMLO_CASE_STUDY.designSystem.lead}
+              >
+                <InteractiveDesignSystem theme="studio" />
+              </MoreDetail>
             </div>
           </MotionRevealBlock>
 
           {/* 05 · R — RESULT */}
           <MotionRevealBlock
             id="result"
-            className="scroll-mt-32 mt-24 space-y-10"
+            className="mt-24 scroll-mt-32 space-y-10"
           >
             <div className="space-y-3">
               <div className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
@@ -479,13 +405,29 @@ export function ZumloCaseStudyClient() {
               </p>
             </div>
 
-            {/* Interactive Design Impact Scorecard */}
-            <InteractiveImpactMetrics theme="studio" />
-
             {/* Verified Architecture Shifts Table */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {ZUMLO_CASE_STUDY.heroStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-[6px] border border-border bg-card p-4"
+                >
+                  <div className="font-sans text-2xl font-medium tracking-tight text-foreground">
+                    {stat.value}
+                  </div>
+                  <div className="mt-1 text-xs font-medium text-foreground">
+                    {stat.label}
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {stat.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
             <div className="space-y-4">
               <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                Verified Architecture Shifts (Before &rarr; After)
+                What changed, before and after
               </div>
               <div className="space-y-3">
                 {ZUMLO_CASE_STUDY.result.verifiedShifts.map((row) => (
@@ -493,16 +435,16 @@ export function ZumloCaseStudyClient() {
                     key={row.dimension}
                     className="grid grid-cols-1 gap-2 rounded-[6px] border border-border bg-card px-4 py-3 sm:grid-cols-12 sm:items-center sm:gap-4"
                   >
-                    <div className="sm:col-span-2 font-mono text-[11px] font-medium text-foreground">
+                    <div className="font-mono text-[11px] font-medium text-foreground sm:col-span-2">
                       {row.dimension}
                     </div>
-                    <div className="sm:col-span-3 text-xs text-muted-foreground line-through">
+                    <div className="text-xs text-muted-foreground line-through sm:col-span-3">
                       {row.before}
                     </div>
-                    <div className="sm:col-span-4 text-xs font-medium text-foreground">
+                    <div className="text-xs font-medium text-foreground sm:col-span-4">
                       {row.after}
                     </div>
-                    <div className="sm:col-span-3 text-xs text-muted-foreground">
+                    <div className="text-xs text-muted-foreground sm:col-span-3">
                       {row.effect}
                     </div>
                   </div>
@@ -511,17 +453,18 @@ export function ZumloCaseStudyClient() {
             </div>
 
             {/* System Highlights Screens */}
-            <div className="space-y-4">
-              <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                Supporting System &amp; Safety States
-              </div>
+            <MoreDetail
+              s={CHAPTER_STYLES.studio}
+              label="More screens"
+              hint="Breathing, circles, progress and offline."
+            >
               <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {ZUMLO_CASE_STUDY.result.systemHighlights.map((screen) => (
                   <button
                     key={screen.src}
                     type="button"
                     onClick={() => openLightboxBySrc(screen.src)}
-                    className="group flex flex-col items-center text-left cursor-zoom-in"
+                    className="group flex cursor-zoom-in flex-col items-center text-left"
                   >
                     <div className="aspect-[375/812] w-[160px] overflow-hidden rounded-[6px] border border-border bg-card p-1.5 transition-colors group-hover:border-foreground/40">
                       <img
@@ -543,15 +486,15 @@ export function ZumloCaseStudyClient() {
                   </button>
                 ))}
               </div>
-            </div>
+            </MoreDetail>
 
-            {/* Validation Metrics & Color Tokens */}
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {/* What to measure next */}
+            <div>
               <div className="rounded-[8px] border border-border bg-card p-5">
                 <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                  Primary Validation Signals
+                  What to measure next
                 </div>
-                <ul className="mt-4 space-y-2.5">
+                <ul className="mt-4 grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
                   {ZUMLO_CASE_STUDY.result.metricsTracked.map((metric, idx) => (
                     <li
                       key={metric}
@@ -564,33 +507,6 @@ export function ZumloCaseStudyClient() {
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <div className="rounded-[8px] border border-border bg-card p-5">
-                <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                  Atmospheric Color Tokens
-                </div>
-                <div className="mt-4 grid grid-cols-2 gap-3.5">
-                  {ZUMLO_CASE_STUDY.result.designTokens.map((token) => (
-                    <div
-                      key={token.hex}
-                      className="flex items-center gap-3"
-                    >
-                      <span
-                        className="h-8 w-8 shrink-0 rounded-[4px]"
-                        style={{ backgroundColor: token.hex }}
-                      />
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-medium text-foreground">
-                          {token.name}
-                        </div>
-                        <div className="font-mono text-[10px] text-muted-foreground">
-                          {token.hex}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
 
@@ -611,10 +527,10 @@ export function ZumloCaseStudyClient() {
               ))}
             </div>
 
-            {/* Flush-left Closing Reflection */}
-            <div className="rounded-[8px] border border-border bg-card p-6 sm:p-8 space-y-4">
+            {/* Flush-left In the end */}
+            <div className="space-y-4 rounded-[8px] border border-border bg-card p-6 sm:p-8">
               <div className="font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase">
-                Closing Reflection
+                In the end
               </div>
               <blockquote className="font-sans text-xl font-medium tracking-tight text-foreground sm:text-2xl">
                 “{ZUMLO_CASE_STUDY.outcome.closingLine}”
@@ -654,6 +570,12 @@ export function ZumloCaseStudyClient() {
             onChangeIndex={setLightboxIndex}
           />
         )}
+
+        <CaseStudyStory
+          theme="studio"
+          story={ZUMLO_STORY}
+          paused={lightboxIndex !== null}
+        />
       </div>
     </MotionConfig>
   )

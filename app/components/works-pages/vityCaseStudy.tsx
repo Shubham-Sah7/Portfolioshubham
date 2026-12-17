@@ -1,6 +1,12 @@
 "use client"
 
-import React, { useState, useEffect, useMemo, useCallback } from "react"
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  useSyncExternalStore,
+} from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
 import Link from "next/link"
@@ -22,6 +28,24 @@ import {
   StarScrollProgress,
   VITY_EASE,
 } from "@/components/portfolio/vity-interactive-widgets"
+import {
+  CHAPTER_STYLES,
+  VityGoalsChapter,
+  VityProblemChapter,
+  VityUsersChapter,
+  VitySolutionChapter,
+} from "@/components/portfolio/vity-case-study-chapters"
+import {
+  MoreDetail,
+  ShortVersion,
+} from "@/components/portfolio/case-study-scan"
+import { VITY_SUMMARY } from "@/lib/case-study-summary"
+import {
+  VITY_CHAPTERS,
+  VITY_SOLUTION_SHOTS,
+} from "@/lib/vity-case-study-chapters"
+import { CaseStudyStory } from "@/components/portfolio/case-study-story"
+import { VITY_STORY } from "@/lib/case-study-story"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 import {
   VITY_CASE_STUDY_STORY,
@@ -57,19 +81,13 @@ function buildClassicGallery(): LightboxItem[] {
   }
 
   add(STORY.heroImage)
+  VITY_SOLUTION_SHOTS.forEach(add)
   STORY.situation.originalScreens.forEach((s) => add(s.screenshot))
-  STORY.task.productScreens.forEach(add)
   add(STORY.action.boardScreenshot)
   STORY.action.options.forEach((opt) => add(opt.screenshot))
   STORY.action.comparisons.forEach((c) => {
     add(c.before)
     add(c.after)
-  })
-  STORY.result.shippedBlocks.forEach((block) => {
-    if ("pair" in block && block.pair) block.pair.forEach(add)
-    if ("listScreenshot" in block && block.listScreenshot) {
-      add(block.listScreenshot)
-    }
   })
 
   return list
@@ -98,7 +116,7 @@ function ClassicScreenshot({
     <figure className="space-y-2">
       {badge ? (
         <span
-          className="inline-block text-[10px] font-semibold uppercase tracking-widest text-orange-600"
+          className="inline-block text-[10px] font-semibold tracking-widest text-orange-600 uppercase"
           style={{ fontFamily: "geistPixel, sans-serif" }}
         >
           {badge}
@@ -110,7 +128,7 @@ function ClassicScreenshot({
           playInterfaceSound("tick")
           onOpen(shot.src)
         }}
-        className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-zinc-200 text-left transition-transform duration-300 hover:scale-[1.008] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 ${
+        className={`group relative block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-zinc-200 text-left transition-transform duration-300 hover:scale-[1.008] focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:outline-none ${
           isLightShot ? "bg-white" : "bg-[#121212]"
         }`}
       >
@@ -127,7 +145,7 @@ function ClassicScreenshot({
               : "h-auto w-full object-contain"
           }
         />
-        <span className="pointer-events-none absolute bottom-3 right-3 rounded-[4px] bg-zinc-950 px-2.5 py-1 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+        <span className="pointer-events-none absolute right-3 bottom-3 rounded-[4px] bg-zinc-950 px-2.5 py-1 text-[10px] text-white opacity-0 transition-opacity group-hover:opacity-100">
           Zoom
         </span>
       </button>
@@ -143,9 +161,16 @@ function ClassicScreenshot({
   )
 }
 
+// False on the server, true in the browser: the lightbox needs document.body.
+const subscribeNever = () => () => {}
+
 export default function VityCaseStudy() {
   const [activeLightbox, setActiveLightbox] = useState<number | null>(null)
-  const [mounted, setMounted] = useState(false)
+  const mounted = useSyncExternalStore(
+    subscribeNever,
+    () => true,
+    () => false
+  )
   const [expFilter, setExpFilter] = useState<"all" | "kept" | "rejected">("all")
 
   const galleryItems = useMemo(() => buildClassicGallery(), [])
@@ -173,10 +198,6 @@ export default function VityCaseStudy() {
   }, [expFilter])
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveLightbox(null)
       if (e.key === "ArrowRight" && activeLightbox !== null) {
@@ -201,11 +222,11 @@ export default function VityCaseStudy() {
         <StarScrollProgress theme="classic" />
 
         {/* Top Navigation & External Links Strip (clears fixed global pill navbar) */}
-        <header className="border-b border-zinc-200/70 bg-[#FAF9F5] px-4 pb-3.5 pt-20 sm:px-8">
+        <header className="border-b border-zinc-200/70 bg-[#FAF9F5] px-4 pt-20 pb-3.5 sm:px-8">
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-3">
             <Link
               href="/#work"
-              className="group inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-950"
+              className="group inline-flex shrink-0 items-center gap-1.5 text-xs font-medium whitespace-nowrap text-zinc-500 transition-colors hover:text-zinc-950"
               style={{ fontFamily: "geistPixel, sans-serif" }}
             >
               <ArrowLeft className="h-3.5 w-3.5 text-zinc-400 transition-transform group-hover:-translate-x-1 group-hover:text-zinc-950" />
@@ -218,7 +239,7 @@ export default function VityCaseStudy() {
                 href={STORY.meta.liveProductUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 whitespace-nowrap px-2 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:text-zinc-950 sm:px-3"
+                className="inline-flex items-center gap-1 px-2 py-1.5 text-xs font-medium whitespace-nowrap text-zinc-700 transition-colors hover:text-zinc-950 sm:px-3"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 <span className="hidden sm:inline">Live Product</span>
@@ -229,7 +250,7 @@ export default function VityCaseStudy() {
                 href={STORY.meta.prototypeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 whitespace-nowrap rounded-sm bg-zinc-950 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-orange-600 sm:px-3.5"
+                className="inline-flex items-center gap-1 rounded-sm bg-zinc-950 px-3 py-1.5 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-orange-600 sm:px-3.5"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 <span className="hidden sm:inline">See Prototype</span>
@@ -242,10 +263,10 @@ export default function VityCaseStudy() {
 
         {/* Inline STAR Section Navigation Bar (sits cleanly below Classic pill) */}
         <div className="mx-auto mt-5 flex max-w-5xl justify-center px-4 sm:px-6 md:px-8">
-          <StarChapterNav theme="classic" />
+          <StarChapterNav theme="classic" chapters={VITY_CHAPTERS} />
         </div>
 
-        <main className="mx-auto max-w-5xl px-4 pb-28 pt-8 sm:px-6 md:px-8">
+        <main className="mx-auto max-w-5xl px-4 pt-8 pb-28 sm:px-6 md:px-8">
           {/* 01 — OVERVIEW */}
           <section id="overview" className="mb-16 scroll-mt-24 sm:mb-20">
             <motion.div
@@ -255,38 +276,32 @@ export default function VityCaseStudy() {
               className="mb-7 max-w-3xl"
             >
               <span
-                className="mb-3 block text-[11px] font-semibold uppercase tracking-widest text-orange-600"
+                className="mb-3 block text-[11px] font-semibold tracking-widest text-orange-600 uppercase"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 {STORY.meta.eyebrow}
               </span>
 
               <h1
-                className="mb-4 text-4xl font-light leading-[1.08] tracking-tight text-zinc-950 sm:text-5xl md:text-6xl"
+                className="mb-4 text-4xl leading-[1.08] font-light tracking-tight text-zinc-950 sm:text-5xl md:text-6xl"
                 style={{ fontFamily: "SatishSans, sans-serif" }}
               >
                 {STORY.meta.title}
               </h1>
 
               <p
-                className="mb-5 text-base font-light leading-relaxed text-zinc-600 sm:text-lg md:text-xl"
+                className="mb-5 text-base leading-relaxed font-light text-zinc-600 sm:text-lg md:text-xl"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 {STORY.meta.subtitle}
               </p>
 
-              <p
-                className="text-sm font-medium text-zinc-900 sm:text-base"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.meta.narrativeTag}
-              </p>
             </motion.div>
 
             <dl className="mb-8 grid grid-cols-2 gap-6 py-2 sm:grid-cols-4">
               <div>
                 <dt
-                  className="text-[10px] uppercase tracking-widest text-zinc-400"
+                  className="text-[10px] tracking-widest text-zinc-400 uppercase"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   Product
@@ -300,7 +315,7 @@ export default function VityCaseStudy() {
               </div>
               <div>
                 <dt
-                  className="text-[10px] uppercase tracking-widest text-zinc-400"
+                  className="text-[10px] tracking-widest text-zinc-400 uppercase"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   Role
@@ -314,7 +329,7 @@ export default function VityCaseStudy() {
               </div>
               <div>
                 <dt
-                  className="text-[10px] uppercase tracking-widest text-zinc-400"
+                  className="text-[10px] tracking-widest text-zinc-400 uppercase"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   Timeline
@@ -328,7 +343,7 @@ export default function VityCaseStudy() {
               </div>
               <div>
                 <dt
-                  className="text-[10px] uppercase tracking-widest text-zinc-400"
+                  className="text-[10px] tracking-widest text-zinc-400 uppercase"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   Surfaces
@@ -341,6 +356,295 @@ export default function VityCaseStudy() {
                 </dd>
               </div>
             </dl>
+
+            <ShortVersion s={CHAPTER_STYLES.classic} items={VITY_SUMMARY} />
+
+            <ClassicScreenshot
+              shot={STORY.heroImage}
+              onOpen={openBySrc}
+              priority
+              badge="Redesigned Workspace"
+            />
+          </section>
+
+          {/* Problem, users, solution and goals */}
+          <VityProblemChapter theme="classic" />
+          <VityUsersChapter theme="classic" />
+          <VitySolutionChapter
+            theme="classic"
+            prototypeUrl={STORY.meta.prototypeUrl}
+            onOpenLightbox={openBySrc}
+          />
+          <VityGoalsChapter theme="classic" />
+
+          {/* V1 audit */}
+          <MotionRevealBlock id="situation" className="mt-20 mb-16 sm:mb-20">
+            <div className="mb-8 max-w-2xl">
+              <span
+                className="mb-2 block text-[11px] font-semibold tracking-widest text-orange-600 uppercase"
+                style={{ fontFamily: "geistPixel, sans-serif" }}
+              >
+                {STORY.situation.label}
+              </span>
+              <h2
+                className="mb-3 text-2xl leading-tight font-light tracking-tight text-zinc-950 sm:text-3xl"
+                style={{ fontFamily: "SatishSans, sans-serif" }}
+              >
+                {STORY.situation.heading}
+              </h2>
+              <p
+                className="text-sm leading-relaxed font-light text-zinc-600 sm:text-base"
+                style={{ fontFamily: "geistPixel, sans-serif" }}
+              >
+                {STORY.situation.lead}
+              </p>
+            </div>
+
+            <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {STORY.situation.problems.map((p) => (
+                <motion.div
+                  key={p.code}
+                  whileHover={{ y: -2 }}
+                  transition={{ duration: 0.18 }}
+                  className="rounded-[6px] border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
+                >
+                  <span
+                    className="block text-[10px] font-semibold tracking-widest text-orange-600 uppercase"
+                    style={{ fontFamily: "geistPixel, sans-serif" }}
+                  >
+                    Problem {p.code}
+                  </span>
+                  <h3
+                    className="mt-1 text-base font-light text-zinc-950"
+                    style={{ fontFamily: "SatishSans, sans-serif" }}
+                  >
+                    {p.title}
+                  </h3>
+                  <p
+                    className="mt-1.5 text-xs leading-relaxed font-light text-zinc-600"
+                    style={{ fontFamily: "geistPixel, sans-serif" }}
+                  >
+                    {p.detail}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
+
+            <MoreDetail
+              s={CHAPTER_STYLES.classic}
+              label="Compare both setups, step by step"
+              hint="Six old screens against four new ones."
+            >
+              <InteractiveFlowSimulator
+                theme="classic"
+                onOpenLightbox={openBySrc}
+              />
+            </MoreDetail>
+          </MotionRevealBlock>
+
+          {/* A — ACTION (EXPLORATIONS, REJECTED FLOWS & INTERACTIVE SPLIT DIFF) */}
+          <MotionRevealBlock id="action" className="mt-20 mb-16 sm:mb-20">
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div className="max-w-2xl">
+                <span
+                  className="mb-2 block text-[11px] font-semibold tracking-widest text-orange-600 uppercase"
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
+                >
+                  {STORY.action.label}
+                </span>
+                <h2
+                  className="mb-3 text-2xl leading-tight font-light tracking-tight text-zinc-950 sm:text-3xl"
+                  style={{ fontFamily: "SatishSans, sans-serif" }}
+                >
+                  {STORY.action.explorationsHeading}
+                </h2>
+                <p
+                  className="text-sm leading-relaxed font-light text-zinc-600 sm:text-base"
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
+                >
+                  {STORY.action.explorationsLead}
+                </p>
+              </div>
+            </div>
+
+            <MoreDetail
+              s={CHAPTER_STYLES.classic}
+              label="See all five directions"
+              hint="Two ideas were kept. Three were not, and why."
+            >
+              <div
+                role="tablist"
+                aria-label="Filter exploration directions"
+                className="flex flex-wrap gap-2"
+              >
+                {(
+                  [
+                    { id: "all", label: "All (5)" },
+                    { id: "kept", label: "Adopted (2)" },
+                    { id: "rejected", label: "Rejected (3)" },
+                  ] as const
+                ).map((tab) => {
+                  const active = expFilter === tab.id
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        playInterfaceSound("tick")
+                        setExpFilter(tab.id)
+                      }}
+                      className={`cursor-pointer rounded-[4px] border px-2.5 py-1 text-[10.5px] transition-colors ${
+                        active
+                          ? "border-zinc-950 bg-zinc-950 text-white"
+                          : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950"
+                      }`}
+                      style={{ fontFamily: "geistPixel, sans-serif" }}
+                    >
+                      {tab.label}
+                    </button>
+                  )
+                })}
+              </div>
+              <figure className="mb-8 space-y-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playInterfaceSound("tick")
+                    openBySrc(STORY.action.boardScreenshot.src)
+                  }}
+                  className="mx-auto block w-full max-w-[829px] cursor-zoom-in overflow-hidden rounded-[8px] border border-zinc-200 bg-[#6F6F6F] p-2 text-left focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none sm:p-3"
+                >
+                  <Image
+                    src={STORY.action.boardScreenshot.src}
+                    alt={STORY.action.boardScreenshot.alt}
+                    width={STORY.action.boardScreenshot.width}
+                    height={STORY.action.boardScreenshot.height}
+                    unoptimized
+                    className="h-auto w-full rounded-[4px] object-contain"
+                  />
+                </button>
+                <figcaption
+                  className="text-xs leading-relaxed text-zinc-500"
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
+                >
+                  {STORY.action.boardScreenshot.caption} Click any strip below
+                  to zoom.
+                </figcaption>
+              </figure>
+
+              <motion.div layout className="mb-12 space-y-5">
+                <AnimatePresence initial={false}>
+                  {filteredOptions.map((opt) => (
+                    <motion.div
+                      key={opt.code}
+                      layout
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="grid items-center gap-5 md:grid-cols-[1fr_1.15fr]"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playInterfaceSound("tick")
+                          openBySrc(opt.screenshot.src)
+                        }}
+                        className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-zinc-200 bg-[#6F6F6F] p-2 text-left focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:outline-none"
+                      >
+                        <Image
+                          src={opt.screenshot.src}
+                          alt={opt.screenshot.alt}
+                          width={opt.screenshot.width}
+                          height={opt.screenshot.height}
+                          unoptimized
+                          className="h-auto w-full rounded-[2px] object-contain"
+                        />
+                      </button>
+
+                      <div className="space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span
+                            className="text-[10px] font-semibold tracking-widest text-orange-600 uppercase"
+                            style={{ fontFamily: "geistPixel, sans-serif" }}
+                          >
+                            {opt.code}
+                          </span>
+                          <span
+                            className="text-[10.5px] font-medium text-zinc-600"
+                            style={{ fontFamily: "geistPixel, sans-serif" }}
+                          >
+                            {opt.status}
+                          </span>
+                        </div>
+                        <h3
+                          className="text-lg font-light text-zinc-950"
+                          style={{ fontFamily: "SatishSans, sans-serif" }}
+                        >
+                          {opt.name}
+                        </h3>
+                        <p
+                          className="text-xs leading-relaxed font-light text-zinc-600 sm:text-sm"
+                          style={{ fontFamily: "geistPixel, sans-serif" }}
+                        >
+                          {opt.detail}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
+              </motion.div>
+            </MoreDetail>
+
+            {/* Interactive Before / After Curtain Split Deck */}
+            <div className="mt-16 space-y-5">
+              <div className="max-w-2xl">
+                <h3
+                  className="mb-2 text-2xl leading-tight font-light tracking-tight text-zinc-950 sm:text-3xl"
+                  style={{ fontFamily: "SatishSans, sans-serif" }}
+                >
+                  {STORY.action.comparisonsHeading}
+                </h3>
+                <p
+                  className="text-sm leading-relaxed font-light text-zinc-600 sm:text-base"
+                  style={{ fontFamily: "geistPixel, sans-serif" }}
+                >
+                  {STORY.action.comparisonsLead}
+                </p>
+              </div>
+
+              <InteractiveBeforeAfterDeck
+                comparisons={STORY.action.comparisons}
+                theme="classic"
+                onOpenLightbox={openBySrc}
+              />
+            </div>
+          </MotionRevealBlock>
+
+          {/* Results */}
+          <MotionRevealBlock id="result" className="mt-20">
+            <div className="mb-8 max-w-2xl">
+              <span
+                className="mb-2 block text-[11px] font-semibold tracking-widest text-orange-600 uppercase"
+                style={{ fontFamily: "geistPixel, sans-serif" }}
+              >
+                {STORY.result.label}
+              </span>
+              <h2
+                className="mb-3 text-2xl leading-tight font-light tracking-tight text-zinc-950 sm:text-3xl"
+                style={{ fontFamily: "SatishSans, sans-serif" }}
+              >
+                {STORY.result.heading}
+              </h2>
+              <p
+                className="text-sm leading-relaxed font-light text-zinc-600 sm:text-base"
+                style={{ fontFamily: "geistPixel, sans-serif" }}
+              >
+                {STORY.result.lead}
+              </p>
+            </div>
 
             <div className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {STORY.heroStats.map((stat, i) => (
@@ -378,375 +682,33 @@ export default function VityCaseStudy() {
               ))}
             </div>
 
-            <ClassicScreenshot
-              shot={STORY.heroImage}
-              onOpen={openBySrc}
-              priority
-              badge="Redesigned Workspace"
-            />
-          </section>
-
-          {/* S — SITUATION (THE PROBLEM FIRST) */}
-          <MotionRevealBlock
-            id="situation"
-            className="mt-20 mb-16 sm:mb-20"
-          >
-            <div className="mb-8 max-w-2xl">
-              <span
-                className="mb-2 block text-[11px] font-semibold uppercase tracking-widest text-orange-600"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.situation.label}
-              </span>
-              <h2
-                className="mb-3 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
-                style={{ fontFamily: "SatishSans, sans-serif" }}
-              >
-                {STORY.situation.heading}
-              </h2>
-              <p
-                className="text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.situation.lead}
-              </p>
-            </div>
-
-            <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {STORY.situation.problems.map((p) => (
-                <motion.div
-                  key={p.code}
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: 0.18 }}
-                  className="rounded-[6px] border border-zinc-200 bg-white p-5 transition-colors hover:border-zinc-300"
-                >
-                  <span
-                    className="block text-[10px] font-semibold uppercase tracking-widest text-orange-600"
-                    style={{ fontFamily: "geistPixel, sans-serif" }}
-                  >
-                    Problem {p.code}
-                  </span>
-                  <h3
-                    className="mt-1 text-base font-light text-zinc-950"
-                    style={{ fontFamily: "SatishSans, sans-serif" }}
-                  >
-                    {p.title}
-                  </h3>
-                  <p
-                    className="mt-1.5 text-xs font-light leading-relaxed text-zinc-600"
-                    style={{ fontFamily: "geistPixel, sans-serif" }}
-                  >
-                    {p.detail}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-
-            <div className="mb-8 space-y-2">
-              <span
-                className="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                INTERACTIVE FLOW WALKTHROUGH · TOGGLE V1 VS. REDESIGN
-              </span>
-              <InteractiveFlowSimulator
-                theme="classic"
-                onOpenLightbox={openBySrc}
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {STORY.situation.originalScreens.map((item) => (
-                <div key={item.step} className="space-y-2">
-                  <ClassicScreenshot
-                    shot={item.screenshot}
-                    onOpen={openBySrc}
-                    badge={`V1 · ${item.step} ${item.label}`}
-                    compact
-                  />
-                  <p
-                    className="text-xs font-light leading-relaxed text-zinc-600"
-                    style={{ fontFamily: "geistPixel, sans-serif" }}
-                  >
-                    {item.note}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </MotionRevealBlock>
-
-          {/* T — TASK (DESIGN GOAL) */}
-          <MotionRevealBlock
-            id="task"
-            className="mt-20 mb-16 sm:mb-20"
-          >
-            <div className="mb-8 max-w-2xl">
-              <span
-                className="mb-2 block text-[11px] font-semibold uppercase tracking-widest text-orange-600"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.task.label}
-              </span>
-              <h2
-                className="mb-3 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
-                style={{ fontFamily: "SatishSans, sans-serif" }}
-              >
-                {STORY.task.heading}
-              </h2>
-              <p
-                className="text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.task.lead}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-              {STORY.task.productScreens.map((screen) => (
-                <div key={screen.src} className="space-y-1.5">
-                  <ClassicScreenshot shot={screen} onOpen={openBySrc} />
-                  <h3
-                    className="text-sm font-medium text-zinc-900"
-                    style={{ fontFamily: "geistPixel, sans-serif" }}
-                  >
-                    {screen.title}
-                  </h3>
-                </div>
-              ))}
-            </div>
-          </MotionRevealBlock>
-
-          {/* A — ACTION (EXPLORATIONS, REJECTED FLOWS & INTERACTIVE SPLIT DIFF) */}
-          <MotionRevealBlock
-            id="action"
-            className="mt-20 mb-16 sm:mb-20"
-          >
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-              <div className="max-w-2xl">
-                <span
-                  className="mb-2 block text-[11px] font-semibold uppercase tracking-widest text-orange-600"
-                  style={{ fontFamily: "geistPixel, sans-serif" }}
-                >
-                  {STORY.action.label}
-                </span>
-                <h2
-                  className="mb-3 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
-                  style={{ fontFamily: "SatishSans, sans-serif" }}
-                >
-                  {STORY.action.explorationsHeading}
-                </h2>
-                <p
-                  className="text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
-                  style={{ fontFamily: "geistPixel, sans-serif" }}
-                >
-                  {STORY.action.explorationsLead}
-                </p>
-              </div>
-
-              <div
-                role="tablist"
-                aria-label="Filter exploration directions"
-                className="flex flex-wrap gap-2"
-              >
-                {(
-                  [
-                    { id: "all", label: "All (5)" },
-                    { id: "kept", label: "Adopted (2)" },
-                    { id: "rejected", label: "Rejected (3)" },
-                  ] as const
-                ).map((tab) => {
-                  const active = expFilter === tab.id
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => {
-                        playInterfaceSound("tick")
-                        setExpFilter(tab.id)
-                      }}
-                      className={`rounded-[4px] border px-2.5 py-1 text-[10.5px] transition-colors cursor-pointer ${
-                        active
-                          ? "border-zinc-950 bg-zinc-950 text-white"
-                          : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-950"
-                      }`}
-                      style={{ fontFamily: "geistPixel, sans-serif" }}
-                    >
-                      {tab.label}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-
-            <figure className="mb-8 space-y-2">
-              <button
-                type="button"
-                onClick={() => {
-                  playInterfaceSound("tick")
-                  openBySrc(STORY.action.boardScreenshot.src)
-                }}
-                className="mx-auto block w-full max-w-[829px] cursor-zoom-in overflow-hidden rounded-[8px] border border-zinc-200 bg-[#6F6F6F] p-2 sm:p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-              >
-                <Image
-                  src={STORY.action.boardScreenshot.src}
-                  alt={STORY.action.boardScreenshot.alt}
-                  width={STORY.action.boardScreenshot.width}
-                  height={STORY.action.boardScreenshot.height}
-                  unoptimized
-                  className="h-auto w-full rounded-[4px] object-contain"
-                />
-              </button>
-              <figcaption
-                className="text-xs leading-relaxed text-zinc-500"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.action.boardScreenshot.caption} Click any strip below to zoom.
-              </figcaption>
-            </figure>
-
-            <motion.div
-              layout
-              className="mb-12 space-y-5"
-            >
-              <AnimatePresence initial={false}>
-                {filteredOptions.map((opt) => (
-                  <motion.div
-                    key={opt.code}
-                    layout
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="grid items-center gap-5 md:grid-cols-[1fr_1.15fr]"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        playInterfaceSound("tick")
-                        openBySrc(opt.screenshot.src)
-                      }}
-                      className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-zinc-200 bg-[#6F6F6F] p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-                    >
-                      <Image
-                        src={opt.screenshot.src}
-                        alt={opt.screenshot.alt}
-                        width={opt.screenshot.width}
-                        height={opt.screenshot.height}
-                        unoptimized
-                        className="h-auto w-full rounded-[2px] object-contain"
-                      />
-                    </button>
-
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span
-                          className="text-[10px] font-semibold uppercase tracking-widest text-orange-600"
-                          style={{ fontFamily: "geistPixel, sans-serif" }}
-                        >
-                          {opt.code}
-                        </span>
-                        <span
-                          className="text-[10.5px] font-medium text-zinc-600"
-                          style={{ fontFamily: "geistPixel, sans-serif" }}
-                        >
-                          {opt.status}
-                        </span>
-                      </div>
-                      <h3
-                        className="text-lg font-light text-zinc-950"
-                        style={{ fontFamily: "SatishSans, sans-serif" }}
-                      >
-                        {opt.name}
-                      </h3>
-                      <p
-                        className="text-xs font-light leading-relaxed text-zinc-600 sm:text-sm"
-                        style={{ fontFamily: "geistPixel, sans-serif" }}
-                      >
-                        {opt.detail}
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-
-            {/* Interactive Before / After Curtain Split Deck */}
-            <div className="mt-16 space-y-5">
-              <div className="max-w-2xl">
-                <h3
-                  className="mb-2 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
-                  style={{ fontFamily: "SatishSans, sans-serif" }}
-                >
-                  {STORY.action.comparisonsHeading}
-                </h3>
-                <p
-                  className="text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
-                  style={{ fontFamily: "geistPixel, sans-serif" }}
-                >
-                  {STORY.action.comparisonsLead}
-                </p>
-              </div>
-
-              <InteractiveBeforeAfterDeck
-                comparisons={STORY.action.comparisons}
-                theme="classic"
-                onOpenLightbox={openBySrc}
-              />
-            </div>
-          </MotionRevealBlock>
-
-          {/* R — RESULT (IMPACT & SHIPPED PRODUCT + INTERACTIVE RECALL SIMULATOR) */}
-          <MotionRevealBlock id="result" className="mt-20">
-            <div className="mb-8 max-w-2xl">
-              <span
-                className="mb-2 block text-[11px] font-semibold uppercase tracking-widest text-orange-600"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.result.label}
-              </span>
-              <h2
-                className="mb-3 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
-                style={{ fontFamily: "SatishSans, sans-serif" }}
-              >
-                {STORY.result.heading}
-              </h2>
-              <p
-                className="text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
-                style={{ fontFamily: "geistPixel, sans-serif" }}
-              >
-                {STORY.result.lead}
-              </p>
-            </div>
-
             <div className="mb-6 overflow-x-auto rounded-[8px] border border-zinc-200 bg-white">
               <table className="w-full min-w-[620px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-zinc-200 bg-zinc-50">
                     <th
-                      className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-zinc-500"
+                      className="px-4 py-3 text-[10px] font-semibold tracking-widest text-zinc-500 uppercase"
                       style={{ fontFamily: "geistPixel, sans-serif" }}
                     >
                       Dimension
                     </th>
                     <th
-                      className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-zinc-500"
+                      className="px-4 py-3 text-[10px] font-semibold tracking-widest text-zinc-500 uppercase"
                       style={{ fontFamily: "geistPixel, sans-serif" }}
                     >
                       Before (V1)
                     </th>
                     <th
-                      className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-zinc-500"
+                      className="px-4 py-3 text-[10px] font-semibold tracking-widest text-zinc-500 uppercase"
                       style={{ fontFamily: "geistPixel, sans-serif" }}
                     >
                       After (Redesigned)
                     </th>
                     <th
-                      className="px-4 py-3 text-[10px] font-semibold uppercase tracking-widest text-zinc-500"
+                      className="px-4 py-3 text-[10px] font-semibold tracking-widest text-zinc-500 uppercase"
                       style={{ fontFamily: "geistPixel, sans-serif" }}
                     >
-                      Impact
+                      What it means
                     </th>
                   </tr>
                 </thead>
@@ -779,18 +741,18 @@ export default function VityCaseStudy() {
 
             <div className="mb-10 space-y-2 pt-2">
               <span
-                className="block text-[10px] font-semibold uppercase tracking-widest text-orange-600"
+                className="block text-[10px] font-semibold tracking-widest text-orange-600 uppercase"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
-                TRACKED CONVERSION SIGNALS
+                What to measure next
               </span>
               <p
-                className="max-w-2xl text-xs font-light leading-relaxed text-zinc-700 sm:text-sm"
+                className="max-w-2xl text-xs leading-relaxed font-light text-zinc-700 sm:text-sm"
                 style={{ fontFamily: "geistPixel, sans-serif" }}
               >
                 {STORY.result.conversionNarrative}
               </p>
-              <div className="pt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-1">
                 {STORY.result.metricsTracked.map((metric, idx) => (
                   <span
                     key={metric}
@@ -805,53 +767,13 @@ export default function VityCaseStudy() {
             </div>
 
             <div className="mb-12">
-              <InteractiveRecallPlayground theme="classic" />
-            </div>
-
-            {/* Shipped Product Visual Proof */}
-            <div className="mt-16 mb-12 space-y-10">
-              <h3
-                className="text-xl font-light text-zinc-950 sm:text-2xl"
-                style={{ fontFamily: "SatishSans, sans-serif" }}
+              <MoreDetail
+                s={CHAPTER_STYLES.classic}
+                label="Try it: switch memories on and off"
+                hint="See how an answer changes with what the AI remembers."
               >
-                {STORY.result.shippedHeading}
-              </h3>
-
-              {STORY.result.shippedBlocks.map((block) => (
-                <div key={block.code} className="space-y-4">
-                  <div>
-                    <span
-                      className="mb-1 block text-[10px] font-semibold uppercase tracking-widest text-orange-600"
-                      style={{ fontFamily: "geistPixel, sans-serif" }}
-                    >
-                      {block.code}
-                    </span>
-                    <h4
-                      className="text-lg font-light text-zinc-950"
-                      style={{ fontFamily: "SatishSans, sans-serif" }}
-                    >
-                      {block.title}
-                    </h4>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                    {block.pair.map((shot) => (
-                      <ClassicScreenshot
-                        key={shot.src}
-                        shot={shot}
-                        onOpen={openBySrc}
-                      />
-                    ))}
-                  </div>
-
-                  {"listScreenshot" in block && block.listScreenshot ? (
-                    <ClassicScreenshot
-                      shot={block.listScreenshot}
-                      onOpen={openBySrc}
-                    />
-                  ) : null}
-                </div>
-              ))}
+                <InteractiveRecallPlayground theme="classic" />
+              </MoreDetail>
             </div>
 
             {/* Takeaways & Close */}
@@ -871,7 +793,7 @@ export default function VityCaseStudy() {
                       {item.title}
                     </h3>
                     <p
-                      className="text-xs font-light leading-relaxed text-zinc-600"
+                      className="text-xs leading-relaxed font-light text-zinc-600"
                       style={{ fontFamily: "geistPixel, sans-serif" }}
                     >
                       {item.copy}
@@ -882,21 +804,21 @@ export default function VityCaseStudy() {
 
               <div className="max-w-2xl">
                 <h3
-                  className="mb-4 text-2xl font-light leading-tight tracking-tight text-zinc-950 sm:text-3xl"
+                  className="mb-4 text-2xl leading-tight font-light tracking-tight text-zinc-950 sm:text-3xl"
                   style={{ fontFamily: "SatishSans, sans-serif" }}
                 >
                   {STORY.outcome.heading}
                 </h3>
 
                 <blockquote
-                  className="mb-4 text-xl font-light leading-snug text-zinc-950 sm:text-2xl"
+                  className="mb-4 text-xl leading-snug font-light text-zinc-950 sm:text-2xl"
                   style={{ fontFamily: "SatishSans, sans-serif" }}
                 >
                   “{STORY.outcome.closingLine}”
                 </blockquote>
 
                 <p
-                  className="mb-8 text-sm font-light leading-relaxed text-zinc-600 sm:text-base"
+                  className="mb-8 text-sm leading-relaxed font-light text-zinc-600 sm:text-base"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   {STORY.outcome.summary}
@@ -908,7 +830,7 @@ export default function VityCaseStudy() {
                   href={STORY.meta.prototypeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-zinc-950 px-8 py-4 text-xs font-semibold uppercase tracking-wider text-white transition-all hover:bg-orange-600 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-zinc-950 px-8 py-4 text-xs font-semibold tracking-wider text-white uppercase transition-all hover:bg-orange-600 sm:w-auto"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   <span>OPEN VITY PROTOTYPE</span>
@@ -919,7 +841,7 @@ export default function VityCaseStudy() {
                   href={STORY.meta.liveProductUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-zinc-200 bg-white px-8 py-4 text-xs font-semibold uppercase tracking-wider text-zinc-950 transition-all hover:bg-zinc-100 sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-sm border border-zinc-200 bg-white px-8 py-4 text-xs font-semibold tracking-wider text-zinc-950 uppercase transition-all hover:bg-zinc-100 sm:w-auto"
                   style={{ fontFamily: "geistPixel, sans-serif" }}
                 >
                   <span>VIEW LIVE PRODUCT</span>
@@ -1037,6 +959,12 @@ export default function VityCaseStudy() {
             </AnimatePresence>,
             document.body
           )}
+
+        <CaseStudyStory
+          theme="classic"
+          story={VITY_STORY}
+          paused={activeLightbox !== null}
+        />
       </article>
     </MotionConfig>
   )

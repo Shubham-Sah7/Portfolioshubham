@@ -18,7 +18,6 @@ import {
 import { playInterfaceSound } from "@/lib/interface-sounds"
 import type {
   VityComparisonItem,
-  VityScreenshot,
 } from "@/lib/vity-case-study-data"
 import { cn } from "@/lib/utils"
 
@@ -60,12 +59,24 @@ const STAR_CHAPTERS = [
   { id: "result", short: "R · Result", mobile: "Result" },
 ] as const
 
-export function StarChapterNav({ theme }: { theme: CaseStudyTheme }) {
+export interface CaseStudyChapter {
+  id: string
+  short: string
+  mobile: string
+}
+
+export function StarChapterNav({
+  theme,
+  chapters = STAR_CHAPTERS,
+}: {
+  theme: CaseStudyTheme
+  chapters?: readonly CaseStudyChapter[]
+}) {
   const [activeId, setActiveId] = React.useState<string>("overview")
 
   React.useEffect(() => {
     const observers: IntersectionObserver[] = []
-    STAR_CHAPTERS.forEach(({ id }) => {
+    chapters.forEach(({ id }) => {
       const el = document.getElementById(id)
       if (!el) return
       const obs = new IntersectionObserver(
@@ -78,7 +89,7 @@ export function StarChapterNav({ theme }: { theme: CaseStudyTheme }) {
       observers.push(obs)
     })
     return () => observers.forEach((o) => o.disconnect())
-  }, [])
+  }, [chapters])
 
   const jumpTo = (id: string) => {
     playInterfaceSound("tick")
@@ -89,7 +100,7 @@ export function StarChapterNav({ theme }: { theme: CaseStudyTheme }) {
 
   return (
     <nav
-      aria-label="STAR case study sections"
+      aria-label="Case study sections"
       className={cn(
         "flex items-center gap-1 overflow-x-auto rounded-[6px] border p-1",
         theme === "classic"
@@ -97,7 +108,7 @@ export function StarChapterNav({ theme }: { theme: CaseStudyTheme }) {
           : "studio-case-study border-border bg-surface font-sans"
       )}
     >
-      {STAR_CHAPTERS.map((chapter) => {
+      {chapters.map((chapter) => {
         const isActive = activeId === chapter.id
         return (
           <button
@@ -168,12 +179,12 @@ export function MotionRevealBlock({
 const INTERACTIVE_FLOW_DATA = {
   v1: {
     badge: "Original V1",
-    stepCountLabel: "6 screens · 9 sidebar links · 2 data gates",
+    stepCountLabel: "4 setup steps · 9 sidebar links · 2 data requests",
     steps: [
       {
         label: "01 Login",
         metrics: { friction: "High", distractors: "4 competing blocks" },
-        note: "Preview cards, 3 checkboxes, Google card & FAQ accordion on screen zero.",
+        note: "Cards, checkboxes, the Google login and an FAQ share the first screen.",
         src: "/images/projects/vity/original/01-welcome.jpg",
         width: 1024,
         height: 639,
@@ -181,7 +192,7 @@ const INTERACTIVE_FLOW_DATA = {
       {
         label: "02 OAuth",
         metrics: { friction: "Medium", distractors: "Sidebar loads immediately" },
-        note: "Google account selection dropped directly into full navigation shell.",
+        note: "After choosing a Google account, people land in the full app menu.",
         src: "/images/projects/vity/original/02-google-auth.png",
         width: 1024,
         height: 514,
@@ -189,7 +200,7 @@ const INTERACTIVE_FLOW_DATA = {
       {
         label: "03 Path",
         metrics: { friction: "High", distractors: "9 sidebar tabs + warning" },
-        note: "Extension vs. API jargon surrounded by empty tabs and an error banner.",
+        note: "A technical choice, surrounded by empty pages and an error banner.",
         src: "/images/projects/vity/original/03-onboarding-path.jpg",
         width: 1024,
         height: 613,
@@ -197,23 +208,23 @@ const INTERACTIVE_FLOW_DATA = {
       {
         label: "04 AI Apps",
         metrics: { friction: "High", distractors: "Keep browser tabs open" },
-        note: "Multi-tab ingestion notice before explaining memory privacy.",
+        note: "It asks people to keep tabs open before explaining what it reads.",
         src: "/images/projects/vity/original/04-connect-apps.jpg",
         width: 1024,
         height: 625,
       },
       {
-        label: "05 Tools Gate",
-        metrics: { friction: "Critical drop-off", distractors: "Inbox & Calendar gate" },
-        note: "Asked for Chrome, X, Gmail & Calendar access ahead of first recall.",
+        label: "05 Tools",
+        metrics: { friction: "Highest", distractors: "Asks for inbox and calendar" },
+        note: "It asks for Chrome, X, Gmail and Calendar before memory has worked once.",
         src: "/images/projects/vity/original/05-context-tools.jpg",
         width: 1024,
         height: 830,
       },
       {
         label: "06 Credits",
-        metrics: { friction: "Dead end", distractors: "Referral box, no prompt" },
-        note: "Ended on 400 credits & referral input—forcing manual dashboard hunt.",
+        metrics: { friction: "High", distractors: "Referral box, no prompt" },
+        note: "It ends on 400 credits. People have to find the next step themselves.",
         src: "/images/projects/vity/original/06-completion.jpg",
         width: 1024,
         height: 865,
@@ -222,36 +233,36 @@ const INTERACTIVE_FLOW_DATA = {
   },
   redesign: {
     badge: "Redesigned Vity",
-    stepCountLabel: "3 core stages · 0 sidebar noise · instant prompt",
+    stepCountLabel: "3 setup stages · 0 sidebar links · 1 data request",
     steps: [
       {
         label: "Entry · Where AI",
         metrics: { friction: "Low", distractors: "0 sidebar links" },
-        note: "Clean workflow choice ('Browser & desktop' vs 'App or agent')—zero tabs.",
+        note: "One question: do you use AI in a browser, or are you building with it?",
         src: "/images/projects/vity/redesign/redesign-02-where-ai.png",
         width: 2880,
         height: 1800,
       },
       {
         label: "Stage 1 · Connect",
-        metrics: { friction: "Low", distractors: "Preview + plain consent" },
-        note: "Shows memory injection bar in Claude first, then optional AI import with Skip.",
+        metrics: { friction: "Low", distractors: "A preview and plain consent" },
+        note: "It shows memory working in Claude first. Importing chats is optional.",
         src: "/images/projects/vity/redesign/redesign-04-connect-llms.png",
         width: 2880,
         height: 1800,
       },
       {
         label: "Stage 2 · Profile",
-        metrics: { friction: "Zero blocking", distractors: "Live fact stream" },
-        note: "Real-time LEARNED FACTS populate visibly with background continuation.",
+        metrics: { friction: "None", distractors: "Facts appear live" },
+        note: "Facts appear as Vity learns them, and people can carry on meanwhile.",
         src: "/images/projects/vity/redesign/redesign-05-build-memory.png",
         width: 2880,
         height: 1800,
       },
       {
         label: "Stage 3 · Use It",
-        metrics: { friction: "Immediate win", distractors: "1-click ChatGPT & Playground" },
-        note: "Launchpad delivers copyable starter prompt and live sandbox right away.",
+        metrics: { friction: "None", distractors: "Open ChatGPT in one click" },
+        note: "A starter prompt to copy, and a place to try it straight away.",
         src: "/images/projects/vity/redesign/redesign-06-everywhere.png",
         width: 2880,
         height: 1800,
@@ -299,7 +310,7 @@ export function InteractiveFlowSimulator({
             const active = mode === key
             const label =
               key === "v1"
-                ? "Original V1 (6 screens)"
+                ? "Original V1 (4 steps)"
                 : "Redesigned (3 stages)"
             return (
               <button
@@ -413,7 +424,7 @@ export function InteractiveFlowSimulator({
                       : "font-medium text-foreground"
                 )}
               >
-                Friction: {activeStep.metrics.friction}
+                Effort: {activeStep.metrics.friction}
               </span>
               <span className="text-muted-foreground">·</span>
               <span
@@ -729,7 +740,7 @@ export function InteractiveBeforeAfterDeck({
                 </div>
               </div>
               <p className="font-mono text-[10.5px] text-muted-foreground">
-                Drag slider left/right (or use arrow keys) to reveal V1 vs. Redesigned Vity.
+                Drag the slider, or use the arrow keys, to compare.
               </p>
             </div>
           ) : (
@@ -802,7 +813,7 @@ export function InteractiveBeforeAfterDeck({
                   theme === "classic" ? "text-orange-600" : "text-foreground/80"
                 )}
               >
-                Conversion Fix
+                What changed
               </p>
               <p
                 className={cn(
@@ -837,7 +848,7 @@ const DEMO_MEMORIES = [
   {
     id: "goal",
     tag: "Current Focus",
-    text: "Improve onboarding completion by cutting early permission gates",
+    text: "Improve onboarding completion by asking for fewer permissions early",
   },
 ] as const
 
@@ -866,7 +877,7 @@ export function InteractiveRecallPlayground({ theme }: { theme: CaseStudyTheme }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-          Interactive Simulator · Toggle Memories in Chat
+          Try it: switch memories on and off
         </span>
         <span
           className={cn(
@@ -943,11 +954,11 @@ export function InteractiveRecallPlayground({ theme }: { theme: CaseStudyTheme }
                 ? "For Maximem Vity's first-run workflow, "
                 : "For your AI product onboarding, "}
               {hasGoal
-                ? "deferring high-trust Inbox/Calendar asks until after Stage 2 cuts early signup drop-off while building recall confidence. "
-                : "keep setup focused on a single primary action before exposing workspace chrome. "}
+                ? "ask for inbox and calendar access later, once people have seen memory work. "
+                : "keep setup to one main action before showing the full app. "}
               {hasStack
-                ? "In Next.js + Tailwind, keep surfaces monochrome with direct micro-copy and an interactive recall check before the dashboard."
-                : "Pair this with a runnable starter prompt so users feel immediate value."}
+                ? "In Next.js + Tailwind, keep it monochrome with short copy, and let people try a recall before the dashboard."
+                : "Add a starter prompt so people can try it right away."}
             </>
           )}
         </motion.p>

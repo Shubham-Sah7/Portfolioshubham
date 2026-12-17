@@ -20,6 +20,24 @@ import {
   StarScrollProgress,
   VITY_EASE,
 } from "@/components/portfolio/vity-interactive-widgets"
+import {
+  CHAPTER_STYLES,
+  VityGoalsChapter,
+  VityProblemChapter,
+  VityUsersChapter,
+  VitySolutionChapter,
+} from "@/components/portfolio/vity-case-study-chapters"
+import {
+  MoreDetail,
+  ShortVersion,
+} from "@/components/portfolio/case-study-scan"
+import { VITY_SUMMARY } from "@/lib/case-study-summary"
+import {
+  VITY_CHAPTERS,
+  VITY_SOLUTION_SHOTS,
+} from "@/lib/vity-case-study-chapters"
+import { CaseStudyStory } from "@/components/portfolio/case-study-story"
+import { VITY_STORY } from "@/lib/case-study-story"
 import { playInterfaceSound } from "@/lib/interface-sounds"
 import { PROFILE } from "@/lib/portfolio-data"
 import {
@@ -47,19 +65,13 @@ function buildLightboxList(): LightboxImage[] {
   }
 
   add(STORY.heroImage)
+  VITY_SOLUTION_SHOTS.forEach(add)
   STORY.situation.originalScreens.forEach((s) => add(s.screenshot))
-  STORY.task.productScreens.forEach(add)
   add(STORY.action.boardScreenshot)
   STORY.action.options.forEach((opt) => add(opt.screenshot))
   STORY.action.comparisons.forEach((c) => {
     add(c.before)
     add(c.after)
-  })
-  STORY.result.shippedBlocks.forEach((block) => {
-    if ("pair" in block && block.pair) block.pair.forEach(add)
-    if ("listScreenshot" in block && block.listScreenshot) {
-      add(block.listScreenshot)
-    }
   })
 
   return list
@@ -87,7 +99,7 @@ function StudioScreenshotButton({
   return (
     <figure className="space-y-2">
       {badge ? (
-        <span className="inline-block font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+        <span className="inline-block font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
           {badge}
         </span>
       ) : null}
@@ -97,7 +109,7 @@ function StudioScreenshotButton({
           playInterfaceSound("tick")
           onOpen(shot.src)
         }}
-        className={`group/shot relative block w-full cursor-zoom-in overflow-hidden rounded-[8px] border border-border text-left transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/25 ${
+        className={`group/shot relative block w-full cursor-zoom-in overflow-hidden rounded-[8px] border border-border text-left transition-colors hover:border-foreground/30 focus-visible:ring-2 focus-visible:ring-foreground/25 focus-visible:outline-none ${
           isLightShot ? "bg-white" : "bg-[#121212]"
         }`}
       >
@@ -129,7 +141,7 @@ function StudioScreenshotButton({
 
 function StarBadge({ label }: { label: string }) {
   return (
-    <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">
+    <p className="font-mono text-[11px] tracking-[0.09em] text-muted-foreground uppercase">
       {label}
     </p>
   )
@@ -137,7 +149,9 @@ function StarBadge({ label }: { label: string }) {
 
 export function VityCaseStudyClient() {
   const [lightboxIdx, setLightboxIdx] = React.useState<number | null>(null)
-  const [expFilter, setExpFilter] = React.useState<"all" | "kept" | "rejected">("all")
+  const [expFilter, setExpFilter] = React.useState<"all" | "kept" | "rejected">(
+    "all"
+  )
   const galleryImages = React.useMemo(() => buildLightboxList(), [])
 
   const openBySrc = React.useCallback(
@@ -168,10 +182,10 @@ export function VityCaseStudyClient() {
         <StarScrollProgress theme="studio" />
 
         {/* Top Bar */}
-        <header className="mx-auto flex w-full max-w-[880px] items-center justify-between gap-3 border-b border-border px-6 pb-4 pt-10 sm:pt-14">
+        <header className="mx-auto flex w-full max-w-[880px] items-center justify-between gap-3 border-b border-border px-6 pt-10 pb-4 sm:pt-14">
           <Link
             href="/#projects"
-            className="group/back inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[12.5px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="group/back inline-flex shrink-0 items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-3.5 transition-transform duration-150 group-hover/back:-translate-x-[2px]" />
             <span className="hidden sm:inline">Back to Selected Works</span>
@@ -183,7 +197,7 @@ export function VityCaseStudyClient() {
               href={STORY.meta.liveProductUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 text-[12px] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
             >
               <span className="hidden sm:inline">Live Product</span>
               <span className="sm:hidden">Live</span>
@@ -193,7 +207,7 @@ export function VityCaseStudyClient() {
               href={STORY.meta.prototypeUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
+              className="inline-flex items-center gap-1 text-[12px] font-medium whitespace-nowrap text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"
             >
               <span className="hidden sm:inline">See Prototype</span>
               <span className="sm:hidden">Prototype</span>
@@ -205,7 +219,7 @@ export function VityCaseStudyClient() {
 
         {/* Sticky STAR Section Switcher */}
         <div className="sticky top-3 z-30 mx-auto mt-4 flex max-w-[880px] justify-center px-6">
-          <StarChapterNav theme="studio" />
+          <StarChapterNav theme="studio" chapters={VITY_CHAPTERS} />
         </div>
 
         <main className="mx-auto w-full max-w-[880px] px-6 py-8 sm:py-12">
@@ -218,23 +232,20 @@ export function VityCaseStudyClient() {
                 transition={{ duration: 0.45, ease: VITY_EASE }}
                 className="max-w-[66ch] space-y-3.5"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.09em] text-muted-foreground">
+                <p className="font-mono text-[11px] tracking-[0.09em] text-muted-foreground uppercase">
                   {STORY.meta.eyebrow}
                 </p>
-                <h1 className="font-sans text-[32px] font-medium leading-[1.08] tracking-[-0.03em] text-foreground sm:text-[42px]">
+                <h1 className="font-sans text-[32px] leading-[1.08] font-medium tracking-[-0.03em] text-foreground sm:text-[42px]">
                   {STORY.meta.title}
                 </h1>
                 <p className="text-[16.5px] leading-[1.58] text-muted-foreground sm:text-[18px]">
                   {STORY.meta.subtitle}
                 </p>
-                <p className="text-[13px] tracking-[0.01em] text-foreground/85">
-                  {STORY.meta.narrativeTag}
-                </p>
               </motion.div>
 
               <dl className="grid grid-cols-2 gap-4 py-2 sm:grid-cols-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                  <dt className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                     Product
                   </dt>
                   <dd className="mt-1 text-[13px] font-medium text-foreground">
@@ -242,7 +253,7 @@ export function VityCaseStudyClient() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                  <dt className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                     Role
                   </dt>
                   <dd className="mt-1 text-[13px] font-medium text-foreground">
@@ -250,7 +261,7 @@ export function VityCaseStudyClient() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                  <dt className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                     Timeline
                   </dt>
                   <dd className="mt-1 text-[13px] font-medium text-foreground">
@@ -258,7 +269,7 @@ export function VityCaseStudyClient() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                  <dt className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                     Surfaces
                   </dt>
                   <dd className="mt-1 text-[13px] font-medium text-foreground">
@@ -267,32 +278,7 @@ export function VityCaseStudyClient() {
                 </div>
               </dl>
 
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {STORY.heroStats.map((stat, i) => (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{
-                      duration: 0.4,
-                      delay: 0.08 + i * 0.05,
-                      ease: VITY_EASE,
-                    }}
-                    whileHover={{ y: -2 }}
-                    className="rounded-[8px] border border-border bg-surface p-4 transition-colors hover:border-foreground/25"
-                  >
-                    <p className="font-sans text-[24px] font-medium tracking-[-0.02em] text-foreground sm:text-[26px]">
-                      {stat.value}
-                    </p>
-                    <p className="mt-1 text-[12px] font-medium text-foreground/90">
-                      {stat.label}
-                    </p>
-                    <p className="mt-1 text-[12px] leading-[1.45] text-muted-foreground">
-                      {stat.detail}
-                    </p>
-                  </motion.div>
-                ))}
-              </div>
+              <ShortVersion s={CHAPTER_STYLES.studio} items={VITY_SUMMARY} />
 
               <StudioScreenshotButton
                 shot={STORY.heroImage}
@@ -302,11 +288,18 @@ export function VityCaseStudyClient() {
               />
             </section>
 
-            {/* S — SITUATION (THE PROBLEM FIRST) */}
-            <MotionRevealBlock
-              id="situation"
-              className="mt-16 space-y-7 pt-2"
-            >
+            {/* Problem, users, solution and goals */}
+            <VityProblemChapter theme="studio" />
+            <VityUsersChapter theme="studio" />
+            <VitySolutionChapter
+              theme="studio"
+              prototypeUrl={STORY.meta.prototypeUrl}
+              onOpenLightbox={openBySrc}
+            />
+            <VityGoalsChapter theme="studio" />
+
+            {/* V1 audit */}
+            <MotionRevealBlock id="situation" className="mt-16 space-y-7 pt-2">
               <div className="max-w-[66ch] space-y-2">
                 <StarBadge label={STORY.situation.label} />
                 <h2 className="font-sans text-[23px] font-medium tracking-[-0.02em] text-foreground">
@@ -323,9 +316,9 @@ export function VityCaseStudyClient() {
                     key={p.code}
                     whileHover={{ y: -2 }}
                     transition={{ duration: 0.18 }}
-                    className="rounded-[8px] border border-border bg-surface p-4 transition-colors hover:border-foreground/25"
+                    className="bg-surface rounded-[8px] border border-border p-4 transition-colors hover:border-foreground/25"
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                       Problem {p.code}
                     </p>
                     <h3 className="mt-1 font-sans text-[14.5px] font-medium text-foreground">
@@ -339,65 +332,20 @@ export function VityCaseStudyClient() {
               </div>
 
               {/* Interactive step-by-step simulator: V1 (6 screens) vs Redesigned (3 stages) */}
-              <div className="space-y-2">
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.09em] text-muted-foreground">
-                  Interactive Flow Walkthrough · Toggle V1 vs. Redesign
-                </p>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label="Compare both setups, step by step"
+                hint="Six old screens against four new ones."
+              >
                 <InteractiveFlowSimulator
                   theme="studio"
                   onOpenLightbox={openBySrc}
                 />
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {STORY.situation.originalScreens.map((item) => (
-                  <div key={item.step} className="space-y-2">
-                    <StudioScreenshotButton
-                      shot={item.screenshot}
-                      onOpen={openBySrc}
-                      badge={`V1 · ${item.step} ${item.label}`}
-                      compact
-                    />
-                    <p className="text-[12.5px] leading-[1.5] text-muted-foreground">
-                      {item.note}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </MotionRevealBlock>
-
-            {/* T — TASK (DESIGN GOAL) */}
-            <MotionRevealBlock
-              id="task"
-              className="mt-16 space-y-6 pt-2"
-            >
-              <div className="max-w-[66ch] space-y-2">
-                <StarBadge label={STORY.task.label} />
-                <h2 className="font-sans text-[23px] font-medium tracking-[-0.02em] text-foreground">
-                  {STORY.task.heading}
-                </h2>
-                <p className="text-[14.5px] leading-[1.64] text-muted-foreground">
-                  {STORY.task.lead}
-                </p>
-              </div>
-
-              <div className="grid gap-5 md:grid-cols-2">
-                {STORY.task.productScreens.map((screen) => (
-                  <div key={screen.src} className="space-y-1.5">
-                    <StudioScreenshotButton shot={screen} onOpen={openBySrc} />
-                    <h3 className="font-sans text-[14.5px] font-medium text-foreground">
-                      {screen.title}
-                    </h3>
-                  </div>
-                ))}
-              </div>
+              </MoreDetail>
             </MotionRevealBlock>
 
             {/* A — ACTION (EXPLORATIONS, REJECTED FLOWS & INTERACTIVE SPLIT DIFF) */}
-            <MotionRevealBlock
-              id="action"
-              className="mt-16 space-y-10 pt-2"
-            >
+            <MotionRevealBlock id="action" className="mt-16 space-y-10 pt-2">
               <div className="space-y-6">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <div className="max-w-[60ch] space-y-2">
@@ -409,8 +357,13 @@ export function VityCaseStudyClient() {
                       {STORY.action.explorationsLead}
                     </p>
                   </div>
+                </div>
 
-                  {/* Interactive Filter Pills */}
+                <MoreDetail
+                  s={CHAPTER_STYLES.studio}
+                  label="See all five directions"
+                  hint="Two ideas were kept. Three were not, and why."
+                >
                   <div
                     role="tablist"
                     aria-label="Filter exploration directions"
@@ -434,7 +387,7 @@ export function VityCaseStudyClient() {
                             playInterfaceSound("tick")
                             setExpFilter(tab.id)
                           }}
-                          className={`rounded-[4px] border px-2.5 py-1 font-mono text-[10.5px] transition-colors cursor-pointer ${
+                          className={`cursor-pointer rounded-[4px] border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
                             active
                               ? "border-foreground bg-foreground text-background"
                               : "border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground"
@@ -445,84 +398,81 @@ export function VityCaseStudyClient() {
                       )
                     })}
                   </div>
-                </div>
+                  <figure className="space-y-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playInterfaceSound("tick")
+                        openBySrc(STORY.action.boardScreenshot.src)
+                      }}
+                      className="mx-auto block w-full max-w-[829px] cursor-zoom-in overflow-hidden rounded-[8px] border border-border bg-[#6F6F6F] p-2 text-left focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none sm:p-3"
+                    >
+                      <Image
+                        src={STORY.action.boardScreenshot.src}
+                        alt={STORY.action.boardScreenshot.alt}
+                        width={STORY.action.boardScreenshot.width}
+                        height={STORY.action.boardScreenshot.height}
+                        unoptimized
+                        className="h-auto w-full rounded-[4px] object-contain"
+                      />
+                    </button>
+                    <figcaption className="font-mono text-[11px] leading-[1.45] text-muted-foreground">
+                      {STORY.action.boardScreenshot.caption} Click any strip
+                      below to zoom.
+                    </figcaption>
+                  </figure>
 
-                <figure className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playInterfaceSound("tick")
-                      openBySrc(STORY.action.boardScreenshot.src)
-                    }}
-                    className="mx-auto block w-full max-w-[829px] cursor-zoom-in overflow-hidden rounded-[8px] border border-border bg-[#6F6F6F] p-2 sm:p-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-                  >
-                    <Image
-                      src={STORY.action.boardScreenshot.src}
-                      alt={STORY.action.boardScreenshot.alt}
-                      width={STORY.action.boardScreenshot.width}
-                      height={STORY.action.boardScreenshot.height}
-                      unoptimized
-                      className="h-auto w-full rounded-[4px] object-contain"
-                    />
-                  </button>
-                  <figcaption className="font-mono text-[11px] leading-[1.45] text-muted-foreground">
-                    {STORY.action.boardScreenshot.caption} Click any strip below to zoom.
-                  </figcaption>
-                </figure>
-
-                <motion.div
-                  layout
-                  className="space-y-5"
-                >
-                  <AnimatePresence initial={false}>
-                    {filteredOptions.map((opt) => (
-                      <motion.div
-                        key={opt.code}
-                        layout
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="grid items-center gap-5 md:grid-cols-[1fr_1.15fr]"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => {
-                            playInterfaceSound("tick")
-                            openBySrc(opt.screenshot.src)
-                          }}
-                          className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-border bg-[#6F6F6F] p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                  <motion.div layout className="space-y-5">
+                    <AnimatePresence initial={false}>
+                      {filteredOptions.map((opt) => (
+                        <motion.div
+                          key={opt.code}
+                          layout
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="grid items-center gap-5 md:grid-cols-[1fr_1.15fr]"
                         >
-                          <Image
-                            src={opt.screenshot.src}
-                            alt={opt.screenshot.alt}
-                            width={opt.screenshot.width}
-                            height={opt.screenshot.height}
-                            unoptimized
-                            className="h-auto w-full rounded-[2px] object-contain"
-                          />
-                        </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              playInterfaceSound("tick")
+                              openBySrc(opt.screenshot.src)
+                            }}
+                            className="block w-full cursor-zoom-in overflow-hidden rounded-[6px] border border-border bg-[#6F6F6F] p-2 text-left focus-visible:ring-2 focus-visible:ring-white/40 focus-visible:outline-none"
+                          >
+                            <Image
+                              src={opt.screenshot.src}
+                              alt={opt.screenshot.alt}
+                              width={opt.screenshot.width}
+                              height={opt.screenshot.height}
+                              unoptimized
+                              className="h-auto w-full rounded-[2px] object-contain"
+                            />
+                          </button>
 
-                        <div className="space-y-1.5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                              {opt.code}
-                            </span>
-                            <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-foreground">
-                              {opt.status}
-                            </span>
+                          <div className="space-y-1.5">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+                                {opt.code}
+                              </span>
+                              <span className="font-mono text-[10px] tracking-[0.06em] text-foreground uppercase">
+                                {opt.status}
+                              </span>
+                            </div>
+                            <h3 className="font-sans text-[15px] font-medium text-foreground">
+                              {opt.name}
+                            </h3>
+                            <p className="text-[13px] leading-[1.55] text-muted-foreground">
+                              {opt.detail}
+                            </p>
                           </div>
-                          <h3 className="font-sans text-[15px] font-medium text-foreground">
-                            {opt.name}
-                          </h3>
-                          <p className="text-[13px] leading-[1.55] text-muted-foreground">
-                            {opt.detail}
-                          </p>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                </motion.div>
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                </MoreDetail>
               </div>
 
               {/* Interactive Drag-Split & Side-by-Side Before/After Deck */}
@@ -544,10 +494,10 @@ export function VityCaseStudyClient() {
               </div>
             </MotionRevealBlock>
 
-            {/* R — RESULT (IMPACT & SHIPPED PRODUCT + INTERACTIVE RECALL SIMULATOR) */}
+            {/* Results */}
             <MotionRevealBlock
               id="result"
-              className="mt-16 space-y-8 pb-8 pt-2"
+              className="mt-16 space-y-8 pt-2 pb-8"
             >
               <div className="space-y-6">
                 <div className="max-w-[66ch] space-y-2">
@@ -560,21 +510,48 @@ export function VityCaseStudyClient() {
                   </p>
                 </div>
 
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  {STORY.heroStats.map((stat, i) => (
+                    <motion.div
+                      key={stat.label}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{
+                        duration: 0.4,
+                        delay: 0.08 + i * 0.05,
+                        ease: VITY_EASE,
+                      }}
+                      whileHover={{ y: -2 }}
+                      className="bg-surface rounded-[8px] border border-border p-4 transition-colors hover:border-foreground/25"
+                    >
+                      <p className="font-sans text-[24px] font-medium tracking-[-0.02em] text-foreground sm:text-[26px]">
+                        {stat.value}
+                      </p>
+                      <p className="mt-1 text-[12px] font-medium text-foreground/90">
+                        {stat.label}
+                      </p>
+                      <p className="mt-1 text-[12px] leading-[1.45] text-muted-foreground">
+                        {stat.detail}
+                      </p>
+                    </motion.div>
+                  ))}
+                </div>
+
                 <div className="overflow-x-auto rounded-[8px] border border-border">
                   <table className="w-full min-w-[600px] border-collapse text-left">
                     <thead>
-                      <tr className="border-b border-border bg-surface">
-                        <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                      <tr className="bg-surface border-b border-border">
+                        <th className="px-4 py-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                           Dimension
                         </th>
-                        <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                        <th className="px-4 py-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                           Before (V1)
                         </th>
-                        <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
+                        <th className="px-4 py-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
                           After (Redesigned)
                         </th>
-                        <th className="px-4 py-3 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                          Impact
+                        <th className="px-4 py-3 font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+                          What it means
                         </th>
                       </tr>
                     </thead>
@@ -582,7 +559,7 @@ export function VityCaseStudyClient() {
                       {STORY.result.verifiedReductions.map((row) => (
                         <tr
                           key={row.dimension}
-                          className="transition-colors hover:bg-surface/60"
+                          className="hover:bg-surface/60 transition-colors"
                         >
                           <td className="px-4 py-3 font-medium text-foreground">
                             {row.dimension}
@@ -603,19 +580,20 @@ export function VityCaseStudyClient() {
                 </div>
 
                 <div className="space-y-1.5 pt-2">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                    Tracked Conversion Signals
+                  <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+                    What to measure next
                   </p>
                   <p className="max-w-[66ch] text-[13px] leading-[1.55] text-muted-foreground">
                     {STORY.result.conversionNarrative}
                   </p>
-                  <div className="pt-1.5 flex flex-wrap gap-x-4 gap-y-1.5">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1.5 pt-1.5">
                     {STORY.result.metricsTracked.map((metric, idx) => (
                       <span
                         key={metric}
                         className="font-mono text-[11px] text-foreground"
                       >
-                        {idx > 0 ? "/ " : ""}{metric}
+                        {idx > 0 ? "/ " : ""}
+                        {metric}
                       </span>
                     ))}
                   </div>
@@ -623,44 +601,13 @@ export function VityCaseStudyClient() {
               </div>
 
               {/* Interactive Live Memory Toggle Simulator */}
-              <InteractiveRecallPlayground theme="studio" />
-
-              {/* Shipped live product proof */}
-              <div className="space-y-8 pt-4">
-                <h3 className="font-sans text-[20px] font-medium tracking-[-0.015em] text-foreground">
-                  {STORY.result.shippedHeading}
-                </h3>
-
-                {STORY.result.shippedBlocks.map((block) => (
-                  <div key={block.code} className="space-y-3.5">
-                    <div>
-                      <p className="font-mono text-[10.5px] uppercase tracking-[0.09em] text-muted-foreground">
-                        {block.code}
-                      </p>
-                      <h4 className="mt-1 font-sans text-[16.5px] font-medium text-foreground">
-                        {block.title}
-                      </h4>
-                    </div>
-
-                    <div className="grid gap-4 md:grid-cols-2">
-                      {block.pair.map((shot) => (
-                        <StudioScreenshotButton
-                          key={shot.src}
-                          shot={shot}
-                          onOpen={openBySrc}
-                        />
-                      ))}
-                    </div>
-
-                    {"listScreenshot" in block && block.listScreenshot ? (
-                      <StudioScreenshotButton
-                        shot={block.listScreenshot}
-                        onOpen={openBySrc}
-                      />
-                    ) : null}
-                  </div>
-                ))}
-              </div>
+              <MoreDetail
+                s={CHAPTER_STYLES.studio}
+                label="Try it: switch memories on and off"
+                hint="See how an answer changes with what the AI remembers."
+              >
+                <InteractiveRecallPlayground theme="studio" />
+              </MoreDetail>
 
               {/* Takeaways & Close */}
               <div className="space-y-6 pt-4">
@@ -670,7 +617,7 @@ export function VityCaseStudyClient() {
                       key={item.title}
                       whileHover={{ y: -2 }}
                       transition={{ duration: 0.18 }}
-                      className="rounded-[8px] border border-border bg-surface p-4"
+                      className="bg-surface rounded-[8px] border border-border p-4"
                     >
                       <h3 className="font-sans text-[14.5px] font-medium text-foreground">
                         {item.title}
@@ -686,7 +633,7 @@ export function VityCaseStudyClient() {
                   <h3 className="font-sans text-[22px] font-medium tracking-[-0.02em] text-foreground">
                     {STORY.outcome.heading}
                   </h3>
-                  <blockquote className="font-sans text-[18px] font-medium leading-[1.45] text-foreground sm:text-[20px]">
+                  <blockquote className="font-sans text-[18px] leading-[1.45] font-medium text-foreground sm:text-[20px]">
                     “{STORY.outcome.closingLine}”
                   </blockquote>
                   <p className="text-[14px] leading-[1.6] text-muted-foreground">
@@ -708,7 +655,7 @@ export function VityCaseStudyClient() {
                     href={STORY.meta.liveProductUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-border bg-surface px-4 text-[12.5px] font-medium text-foreground transition-colors hover:border-foreground/30"
+                    className="bg-surface inline-flex h-10 items-center gap-1.5 rounded-[4px] border border-border px-4 text-[12.5px] font-medium text-foreground transition-colors hover:border-foreground/30"
                   >
                     <span>Open Live Product</span>
                     <ArrowUpRight className="size-3.5" />
@@ -740,6 +687,12 @@ export function VityCaseStudyClient() {
           index={lightboxIdx}
           onClose={() => setLightboxIdx(null)}
           onChangeIndex={setLightboxIdx}
+        />
+
+        <CaseStudyStory
+          theme="studio"
+          story={VITY_STORY}
+          paused={lightboxIdx !== null}
         />
       </div>
     </MotionConfig>
