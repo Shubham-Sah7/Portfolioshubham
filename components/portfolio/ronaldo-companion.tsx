@@ -3,7 +3,10 @@
 import * as React from "react"
 import { createPortal } from "react-dom"
 import { Moon, Play, Eye, EyeOff, Zap, X, CircleDot } from "lucide-react"
+import { AnimatePresence, motion } from "framer-motion"
 import { cn } from "@/lib/utils"
+import { festiveNewYear, isFestiveSeason } from "@/lib/festive-season"
+import { SANTA_CAP_BRIM, SantaCap } from "@/components/portfolio/santa-cap"
 import {
   isInterfaceSoundsEnabled,
   playInterfaceSound,
@@ -145,6 +148,9 @@ export function RonaldoCompanion() {
   const [pickerOpen, setPickerOpen] = React.useState(false)
   const [celebrating, setCelebrating] = React.useState(false)
   const [isDragging, setIsDragging] = React.useState(false)
+  // Festive season: Santa cap and a holiday greeting bubble
+  const [festive] = React.useState(isFestiveSeason)
+  const [greetSide, setGreetSide] = React.useState<"left" | "right" | null>(null)
 
   const actorRef = React.useRef<HTMLDivElement>(null)
   const spriteWrapRef = React.useRef<HTMLDivElement>(null)
@@ -508,6 +514,23 @@ export function RonaldoCompanion() {
     window.addEventListener("pointercancel", onPointerUp)
   }
 
+  // Every so often Ronaldo wishes visitors a merry Christmas and happy New Year
+  React.useEffect(() => {
+    if (!festive) return
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const show = (forMs: number) => {
+      // Open the bubble on whichever side has more room
+      setGreetSide(posRef.current.x > window.innerWidth / 2 ? "left" : "right")
+      timers.push(setTimeout(() => setGreetSide(null), forMs))
+    }
+    timers.push(setTimeout(() => show(7000), 1400))
+    const repeat = setInterval(() => show(5500), 28000)
+    return () => {
+      timers.forEach(clearTimeout)
+      clearInterval(repeat)
+    }
+  }, [festive])
+
   const activeVariant =
     RONALDO_VARIANTS.find((v) => v.id === variantId) ?? RONALDO_VARIANTS[0]
 
@@ -628,7 +651,52 @@ export function RonaldoCompanion() {
                 className="pointer-events-none drop-shadow-[0_3px_6px_rgba(0,0,0,0.28)]"
               />
             </span>
+
+            {festive ? (
+              <SantaCap
+                cell={activeVariant.id === "retro-dot" ? 2.2 : 0.95}
+                className="pointer-events-none absolute"
+                style={
+                  activeVariant.id === "retro-dot"
+                    ? { left: 16.3 - SANTA_CAP_BRIM.col * 2.2, top: 6 - SANTA_CAP_BRIM.row * 2.2, transform: "rotate(-6deg)" }
+                    : { left: 24.8 - SANTA_CAP_BRIM.col * 0.95, top: 4.2 - SANTA_CAP_BRIM.row * 0.95, transform: "rotate(-8deg)" }
+                }
+              />
+            ) : null}
           </div>
+
+          {/* Holiday greeting, with a pointer aimed at Ronaldo */}
+          <AnimatePresence>
+            {festive && greetSide && !celebrating && !resting && !isDragging ? (
+              <motion.div
+                key={greetSide}
+                aria-live="polite"
+                initial={{ opacity: 0, y: 4, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 2, scale: 0.96 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className={cn(
+                  "pointer-events-none absolute top-0 z-10 w-max",
+                  greetSide === "right" ? "left-full ml-2.5 origin-left" : "right-full mr-2.5 origin-right"
+                )}
+              >
+                <div className="relative rounded-[10px] border border-border bg-card px-2.5 py-1.5 text-foreground shadow-md">
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute top-3 size-2 rotate-45 border-border bg-card",
+                      greetSide === "right" ? "-left-[5px] border-b border-l" : "-right-[5px] border-t border-r"
+                    )}
+                  />
+                  <p className="font-mono text-[10.5px] leading-[1.45] font-medium tracking-wide whitespace-nowrap">
+                    <span className="text-[#E5484D]">Merry Christmas</span>
+                    <br />
+                    <span>&amp; Happy New Year {festiveNewYear()}</span>
+                  </p>
+                </div>
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
 
           {/* Dribbling soccer ball beside Ronaldo's boots */}
           {withBall ? (

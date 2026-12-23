@@ -283,6 +283,7 @@ export function IntroSection() {
         <button
           type="button"
           onClick={copy}
+          data-snow-ledge="top"
           className="inline-flex h-8.5 cursor-pointer items-center gap-1.5 rounded-full bg-foreground px-3.5 text-[13px] font-medium text-background transition-transform duration-150 hover:opacity-90 active:scale-[0.98]"
         >
           {copied ? (
@@ -300,6 +301,7 @@ export function IntroSection() {
 
         <a
           href="#projects"
+          data-snow-ledge="top"
           className="group/work inline-flex h-8.5 items-center gap-1.5 rounded-full border border-border px-3.5 text-[13px] text-foreground transition-colors hover:border-foreground/35 hover:bg-surface"
         >
           <span>See the work</span>

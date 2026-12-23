@@ -113,6 +113,7 @@ export default function HeroLetsConnect() {
       <div
         data-sound-custom
         data-sound-hover
+        data-snow-ledge="top"
         className={`relative border cursor-pointer transition-all duration-500 group/card ${copied ? 'border-zinc-950' : 'border-zinc-300 hover:border-zinc-950'}`}
         style={{
           position: 'relative',

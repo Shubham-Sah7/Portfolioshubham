@@ -87,6 +87,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2.5">
             <nav
+              data-snow-ledge="top"
               aria-label="Primary navigation"
               className="hidden items-center gap-3 text-[13px] text-muted-foreground sm:flex"
             >

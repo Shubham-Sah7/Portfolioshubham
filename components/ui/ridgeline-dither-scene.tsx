@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { isFestiveSeason } from "@/lib/festive-season"
 import {
   rdfHex,
   rdfPack,
@@ -299,6 +300,7 @@ export default function RidgelineDitherScene({
   const opts = React.useRef({ mist, drift, radius, interactive, altimeter })
   opts.current = { mist, drift, radius, interactive, altimeter }
   const key = [seed, layers, pixel, tones.join(",")].join("|")
+  const winterSnow = isFestiveSeason()
 
   React.useEffect(() => {
     const root = rootRef.current
@@ -327,6 +329,13 @@ export default function RidgelineDitherScene({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const pal = new Uint32Array(tones.map((t) => rdfPack(rdfHex(t) || [128, 128, 128])))
     const nTones = pal.length
+    // Alpine snow ramp (crisp white -> glacier ice -> sky-contrast cornice tint) for Bayer dithered peak caps
+    const snowPal = new Uint32Array(
+      ["#ffffff", "#f5f8fc", "#dfe9f5", "#bfd0e4", "#96abc4"].map((t) =>
+        rdfPack(rdfHex(t) || [240, 246, 255])
+      )
+    )
+    const nSnowTones = snowPal.length
 
     let p = 2
     let cols = 1
@@ -336,9 +345,11 @@ export default function RidgelineDitherScene({
     let buf = new Uint32Array(0)
     let tops: Float32Array[] = []
     let pools: Float32Array[] = []
+    let snowCaps: Float32Array[] = []
     let colTop = new Float32Array(0)
     let colSlope = new Float32Array(0)
     let colPool = new Float32Array(0)
+    let colSnow = new Float32Array(0)
     let fog = new Float32Array(0)
     let fw = 1
     let fh = 1
@@ -379,17 +390,51 @@ export default function RidgelineDitherScene({
       fadeTo = Math.max(rows * 0.28, 95 / p)
       tops = []
       pools = []
+      snowCaps = []
+      const peakWin = Math.max(8, Math.round(cols * 0.055))
       for (let i = 0; i < layers; i++) {
+        const kLayer = layers > 1 ? i / (layers - 1) : 1
         const t = rdfRidgeline(cols, rows, i, layers, seed, margin)
         for (let x = 0; x < t.length; x++) if (t[x] < ceil) t[x] = ceil - (ceil - t[x]) * 0.2
         const pool = new Float32Array(t.length)
-        for (let x = 0; x < t.length; x++) pool[x] = 0.45 + 1.1 * rdfFbm(((x - margin) / cols) * 4, i * 5.3, seed + 9, 2)
+        const snow = new Float32Array(t.length)
+
+        let layerMinY = Infinity
+        let layerMaxY = -Infinity
+        for (let x = 0; x < t.length; x++) {
+          pool[x] = 0.45 + 1.1 * rdfFbm(((x - margin) / cols) * 4, i * 5.3, seed + 9, 2)
+          if (t[x] < layerMinY) layerMinY = t[x]
+          if (t[x] > layerMaxY) layerMaxY = t[x]
+        }
+
+        if (winterSnow) {
+          const spanY = Math.max(12, layerMaxY - layerMinY)
+          for (let x = 0; x < t.length; x++) {
+            const leftH = t[Math.max(0, x - peakWin)]
+            const rightH = t[Math.min(t.length - 1, x + peakWin)]
+            const prominence = Math.max(0, (leftH + rightH) * 0.5 - t[x])
+            const summitScore = rdfSmooth(0.8, 12, prominence)
+            const elevationScore = rdfSmooth(layerMinY + spanY * 0.62, layerMinY + spanY * 0.06, t[x])
+            const slope = Math.abs(t[Math.min(t.length - 1, x + 2)] - t[Math.max(0, x - 2)])
+            const shelfRetention = 1 - rdfSmooth(2.4, 7.5, slope) * 0.55
+            const couloir = rdfFbm(((x - margin) / cols) * 10.5, i * 6.3, seed + 141, 3)
+
+            // Peak caps cover upper summits & ridges, tapering cleanly in lower valleys
+            const capSignal = Math.max(elevationScore * 0.85, summitScore * (0.45 + 0.55 * elevationScore))
+            const baseDepth = rows * (0.04 + 0.095 * kLayer)
+            const rawDepth = baseDepth * capSignal * (0.45 + 0.95 * couloir) * shelfRetention
+            snow[x] = rawDepth > 1.8 ? rawDepth : 0
+          }
+        }
+
         tops.push(t)
         pools.push(pool)
+        snowCaps.push(snow)
       }
       colTop = new Float32Array(layers * cols)
       colSlope = new Float32Array(layers * cols)
       colPool = new Float32Array(layers * cols)
+      colSnow = new Float32Array(layers * cols)
       fw = (cols >> 1) + 2
       fh = (rows >> 1) + 2
       fog = new Float32Array(fw * fh)
@@ -482,12 +527,14 @@ export default function RidgelineDitherScene({
         const rise = (1 - rev[i]) * rows * 0.09
         const shift = Math.round(pe * (0.25 + k[i]) * 0.75 * (margin - 3))
         const t = tops[i]
+        const sc = snowCaps[i]
         const last = t.length - 1
         for (let x = 0; x < cols; x++) {
           const at = x + margin + shift
           colTop[i * cols + x] = t[at] + rise
           colSlope[i * cols + x] = t[Math.min(last, at + 2)] - t[Math.max(0, at - 2)]
           colPool[i * cols + x] = fogDepth[i] * pools[i][at]
+          colSnow[i * cols + x] = sc[at] * rev[i]
         }
       }
       const lift = age < 0 ? 1 : 1 - rdfEase((age - 900) / 1800)
@@ -540,10 +587,50 @@ export default function RidgelineDitherScene({
           if (m > 1) m = 1
           tone = (tone * (1 - m) + 0.09 * m * (1 - lift)) * fade
 
-          buf[y * cols + x] = pal[rdfDither(tone, nTones, RDF_BAYER[by + (x & 7)])]
+          const bayer = RDF_BAYER[by + (x & 7)]
+
+          if (winterSnow && L >= 0) {
+            const cap = colSnow[L * cols + x]
+            if (cap > 1.5) {
+              const d = y - colTop[L * cols + x]
+              if (d < cap) {
+                const micro = rdfHash(x + (L * 19), y, seed + 211)
+                const raggedEdge = cap * (0.62 + 0.38 * micro)
+                if (d < raggedEdge) {
+                  const snowFade = 1 - rdfSmooth(cap * 0.25, raggedEdge, d)
+                  const slp = colSlope[L * cols + x]
+                  // Cool alpine snow shade on leeward facets + delicate cornice rim against cream sky
+                  const facetShade = slp < -0.6 ? 0.36 : slp > 0.8 ? 0.06 : 0.18
+                  const nearRim = d < 1.3 && L <= 2 ? 0.42 : 0
+                  const snowTone = Math.min(1, Math.max(nearRim, facetShade + (1 - snowFade) * 0.38) * (1 - m * 0.45))
+                  const prob = snowFade * (0.96 - m * 0.55) * rev[L]
+                  if (bayer < prob && fade > 0.25) {
+                    buf[y * cols + x] = snowPal[rdfDither(snowTone, nSnowTones, bayer)]
+                    continue
+                  }
+                }
+              }
+            }
+          }
+
+          buf[y * cols + x] = pal[rdfDither(tone, nTones, bayer)]
         }
       }
       ctx.putImageData(img, 0, 0)
+
+      if (winterSnow && layers > 0) {
+        // Expose highest mountain crest profile at each column so falling flakes can settle on peaks
+        const crestCurve = new Float32Array(cols)
+        for (let x = 0; x < cols; x++) {
+          let topY = rows
+          for (let i = 0; i < layers; i++) {
+            const yVal = colTop[i * cols + x]
+            if (yVal < topY) topY = yVal
+          }
+          crestCurve[x] = topY * p
+        }
+        ;(root as HTMLDivElement & { __mountainCrestCurve?: Float32Array }).__mountainCrestCurve = crestCurve
+      }
 
       const alt = altRef.current
       const label = altTextRef.current
@@ -798,6 +885,7 @@ export default function RidgelineDitherScene({
       {/* ── Mountain Canvas & Summit Markers Container ───────────── */}
       <div
         ref={rootRef}
+        data-mountain-snow={winterSnow ? "true" : undefined}
         className="relative w-full overflow-hidden cursor-crosshair"
         style={{
           height,

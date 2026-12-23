@@ -225,6 +225,7 @@ export default function Navbar() {
     <div className="fixed top-0 left-0 right-0 flex justify-center px-3 py-3 md:py-4 pointer-events-none" style={{ zIndex: 10005 }}>
       <nav
         ref={navRef}
+        data-snow-ledge="top"
         className={`flex items-center rounded-none py-1.5 relative transition-all duration-300 pointer-events-auto w-auto max-w-[calc(100vw-24px)] justify-center ${
           isMounted
             ? "gap-1.5 sm:gap-3 md:gap-4 px-3.5 sm:px-5 md:px-6"

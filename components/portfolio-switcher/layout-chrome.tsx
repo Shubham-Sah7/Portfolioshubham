@@ -13,6 +13,7 @@ import { ClassicSoundEngine } from "@/app/components/layout/ClassicSoundEngine"
 import { usePortfolioEdition } from "@/components/portfolio-switcher/edition-provider"
 import { PortfolioSwitcher } from "@/components/portfolio-switcher/portfolio-switcher"
 import { RonaldoCompanion } from "@/components/portfolio/ronaldo-companion"
+import { FestiveSnow } from "@/components/portfolio/festive-snow"
 import { StudioSoundEngine } from "@/components/portfolio/studio-sound-engine"
 
 export function LayoutChrome({ children }: { children: React.ReactNode }) {
@@ -42,6 +43,7 @@ export function LayoutChrome({ children }: { children: React.ReactNode }) {
       {isClassic ? <ClassicSoundEngine /> : null}
       {!isClassic ? <StudioSoundEngine /> : null}
       {!isClassic && isHome ? <RonaldoCompanion /> : null}
+      <FestiveSnow />
       <PortfolioSwitcher />
     </>
   )
